@@ -5945,6 +5945,24 @@ level wins ... That number should be tested and built a smart manner";
   in its situation), and football against nflWAR, PFF, Approximate Value
   and DYAR / QBR.
 
+## MLB headshots out of season (2026-12-09)
+
+Why (user: "player pictures are no longer coming in on the mlb side",
+the day of the design pass). Not the redesign: on 2026-12-02 MLB replaced
+every player's `headshot/67/current` on its image server with one
+placeholder, a white home plate on navy stripes (Trout, Ohtani and Judge
+returned the same file, with no "not found" header - it is the stored
+picture now). Every other headshot variant on that server gives a
+placeholder too, so there is no other address to ask. A column of
+identical plates reads as broken, so `mlb_render.js` now asks for the
+picture with CORS, draws it into 8 x 12 pixels and drops it when it is
+navy in all four corners and white in the middle
+(`mlbIsPlaceholderHeadshot`); the initials underneath show instead. Faces
+come back by themselves as MLB restores them. If the CORS request is
+ever refused the picture is asked for the plain way and shown unchecked.
+Checked against the real server (12 of 12 placeholders dropped), a
+stand-in face with CORS and one without (both shown).
+
 ## Design pass: plain sections, column rows, one green (2026-12-09)
 
 Why (user: "enhance the look and feel of the data so it feels ground

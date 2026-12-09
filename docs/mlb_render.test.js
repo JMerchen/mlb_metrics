@@ -12,7 +12,7 @@ test("pictures: MLB CDN urls by id / team, nothing for unknowns, text fallback u
   assert.match(r.mlbLogoUrl("tb"), /team-cap-on-dark\/139\.svg$/)
   assert.equal(r.mlbLogoUrl("XYZ"), "")
   const avatar = r.mlbAvatar(666018, "Jonathan Aranda")
-  assert.ok(avatar.includes(">JA<") && avatar.includes('onerror="this.remove()"'))
+  assert.ok(avatar.includes(">JA<") && avatar.includes('onerror="mlbPictureFailed(this)"'))
   assert.ok(!r.mlbAvatar("", "Nobody Known").includes("<img"))
 })
 
@@ -234,4 +234,20 @@ test("schedule: a unit a game on the opponent and on the team, with the last ten
   assert.equal(r.seasonBetsHtml(r.seasonBets([], 10), "Padres", "game"), "")
   // Ten or fewer games: the last ten would repeat the season, so it isn't shown.
   assert.ok(!text(r.scheduleSheetHtml(games.slice(0, 10), "SD")).includes("last 10 games"))
+})
+
+test("MLB's off-season placeholder headshot is told apart from a face", () => {
+  // The placeholder shrunk to 8 x 12: navy at the edges, a white plate in the middle.
+  const pixels = rows => Uint8ClampedArray.from(rows.flatMap(row => row.flatMap(hex => [parseInt(hex.slice(0, 2), 16), parseInt(hex.slice(2, 4), 16), parseInt(hex.slice(4, 6), 16), 255])))
+  const navyRow = Array(8).fill("10265c")
+  const plateRow = ["2b365e", "3f4567", "a8aab6", "fdfdfd", "fdfdfd", "a9abb7", "3f4567", "2b355e"]
+  const placeholder = [navyRow, navyRow, navyRow, navyRow, navyRow, plateRow, navyRow, navyRow, navyRow, navyRow, navyRow, navyRow]
+  assert.equal(r.mlbIsPlaceholderHeadshot(pixels(placeholder), 8, 12), true)
+  // A real headshot: light grey backdrop, a face in the middle, a dark jersey below.
+  const grey = Array(8).fill("c9ccd1"), face = ["c9ccd1", "c9ccd1", "b98d72", "c99a7d", "c99a7d", "b98d72", "c9ccd1", "c9ccd1"], jersey = Array(8).fill("10265c")
+  assert.equal(r.mlbIsPlaceholderHeadshot(pixels([grey, grey, grey, face, face, face, face, grey, jersey, jersey, jersey, jersey]), 8, 12), false)
+  // Navy all round but no white plate (a dark action shot) is not it either.
+  assert.equal(r.mlbIsPlaceholderHeadshot(pixels(Array(12).fill(navyRow)), 8, 12), false)
+  // The picture is requested so its pixels can be read, and checked when it arrives.
+  assert.match(r.mlbAvatar(545361, "Mike Trout"), /crossorigin="anonymous" onload="mlbPictureLoaded\(this\)" onerror="mlbPictureFailed\(this\)"/)
 })
