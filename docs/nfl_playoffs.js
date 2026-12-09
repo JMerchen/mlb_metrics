@@ -1,8 +1,11 @@
 // NFL playoff odds (docs/data/nfl_playoff_odds.json, built by
-// scripts/build_nfl_playoff_odds.py from src/mlb_metrics/nfl_playoffs.py):
-// every team's chance of the playoffs, its division, the top seed and the
-// title from the rest of the season played out many times, and this
-// week's games by how much each moves the playoff picture. Pure functions
+// scripts/build_nfl_playoff_odds.py from src/mlb_metrics/nfl_playoffs.py).
+// The Playoffs tab is one list of teams in order of their chances; a team
+// opens into where it could finish (its seed, or its draft slot) and its
+// rooting guide - this week's games, each with what a win by either side
+// does to the team's chances (2026-12-09, user request: "a collapsed list
+// of the teams in their respective order (by odds) that expands to see
+// every team whose win would impact their odds"). Pure functions
 // returning HTML strings, so node tests can check them; nfl.js and
 // today.js put them on the page.
 
@@ -23,48 +26,47 @@ return `${Math.round(v * 100)}%`
 
 function poRecord(t){ return `${t.wins}-${t.losses}${t.ties ? `-${t.ties}` : ""}` }
 
-// [key, long heading, short heading, what it is, Deep dive only]
-const PO_COLUMNS = [
-["projected_wins", "Projected wins", "Wins", "Wins at the end of the season, averaged over the simulated seasons", true],
-["playoffs", "Make the playoffs", "Playoffs", "Seasons in which it was one of its conference's playoff teams", false],
-["division_title", "Win the division", "Division", "Seasons in which it won its division", false],
-["top_seed", "Top seed", "Top seed", "Seasons in which it was its conference's first seed, with the week off", true],
-["conference_title", "Reach the Super Bowl", "Conf.", "Seasons in which it won its conference's playoffs", true],
-["super_bowl", "Win the Super Bowl", "Title", "Seasons in which it won the Super Bowl", false],
+// What a team can be asked about: [key in a game's stakes, the team's own
+// field, the question, the words for a guide's heading].
+const PO_QUESTIONS = [
+["playoffs", "playoffs", "Make the playoffs", "to make the playoffs"],
+["division", "division_title", "Win the division", "to win the division"],
+["top_seed", "top_seed", "Top seed", "to be the top seed"],
+["top5", "top5_pick", "Top-five pick", "to pick in the top five"],
 ]
 
-function poSort(teams, key, dir){
-const value = t => key === "team" ? String(t.name || t.team) : Number(t[key])
-return teams.slice().sort((a, b) => {
-const x = value(a), y = value(b)
-const order = key === "team" ? x.localeCompare(y) : x - y
-return (order || Number(b.playoffs) - Number(a.playoffs) || String(a.team).localeCompare(String(b.team))) * (order ? dir : 1)
-})
+function poOrdinal(n){
+const v = Number(n), tens = v % 100
+return v + (tens >= 11 && tens <= 13 ? "th" : ["th", "st", "nd", "rd"][v % 10] || "th")
 }
 
-// opts: {conference: "all" | "AFC" | "NFC", sort, dir, name: code => name, logo: code => html}
-function poOddsHtml(data, opts = {}){
-const teams = data && data.teams
-if(!teams || !teams.length){ return "" }
-const name = opts.name || (code => code), logo = opts.logo || (() => "")
-const conference = opts.conference === "AFC" || opts.conference === "NFC" ? opts.conference : "all"
-const key = opts.sort === "team" || PO_COLUMNS.some(c => c[0] === opts.sort) ? opts.sort : "playoffs"
-const dir = opts.dir === 1 ? 1 : -1
-const arrow = dir < 0 ? " ▼" : " ▲"
-const settled = Number(data.games_left) === 0
-const rows = poSort(teams.filter(t => conference === "all" || t.conference === conference).map(t => ({...t, name: name(t.team)})), key, dir)
-const head = `<th><button class="sortHead${key === "team" ? " sorted" : ""}" data-po-sort="team">Team${key === "team" ? arrow : ""}</button></th>`
-+ PO_COLUMNS.map(([col, label, short, tip, deep]) => `<th class="num${deep ? " deep-only" : ""}"><button class="sortHead${key === col ? " sorted" : ""}" data-po-sort="${col}" data-tip="${poEsc(tip)}"><span class="headLong">${label}</span><span class="headShort">${short}</span>${key === col ? arrow : ""}</button></th>`).join("")
-const body = rows.map((t, i) => `<tr>
-<td><span class="statWho pvWho"><span class="rankNo">${i + 1}</span><span class="rankWho"><b>${logo(t.team)} ${poEsc(t.name)}</b><small>${poEsc(poRecord(t))} &middot; ${poEsc(t.division)}</small></span></span></td>
-${PO_COLUMNS.map(([col, , , , deep]) => {
-const v = Number(t[col])
-const text = col === "projected_wins" ? v.toFixed(1) : poPct(v, settled)
-const bar = col === "playoffs" ? `<span class="cellBar" style="--v:${Math.max(0, Math.min(1, v)).toFixed(3)}"></span>` : ""
-return `<td class="num${deep ? " deep-only" : ""}${col === "playoffs" ? " pvWar" : ""}">${bar}${col === "playoffs" ? `<b>${text}</b>` : text}</td>`
-}).join("")}
-</tr>`).join("")
-return `<div class="scrollbox statTableBox"><table class="statTable pvTable poTable"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`
+// The teams in order: playoff chance, then division, then the title, then
+// projected wins - so teams all but in sort by how far they might go and
+// teams all but out by how close they came.
+function poOrder(teams){
+return teams.slice().sort((a, b) => Number(b.playoffs) - Number(a.playoffs) || Number(b.division_title) - Number(a.division_title)
+|| Number(b.super_bowl || 0) - Number(a.super_bowl || 0) || Number(b.projected_wins) - Number(a.projected_wins) || String(a.team).localeCompare(String(b.team)))
+}
+
+// The question still most open for a team - the one whose chance sits
+// nearest 50% - which is the one its guide opens on. A team safely in is
+// asked about its seed, a team all but out about its draft slot.
+function poOpenQuestion(t){
+const open = p => { const v = Number(p); return Number.isFinite(v) ? v * (1 - v) : 0 }
+return PO_QUESTIONS.slice().sort((a, b) => open(t[b[1]]) - open(t[a[1]]))[0][0]
+}
+
+// Where it could finish: its chance of each seed, or of a draft slot.
+function poFinishHtml(t){
+const seeds = (t.seeds || []).map((p, i) => [i + 1, Number(p)]).filter(([, p]) => p >= 0.005)
+const out = 1 - Number(t.playoffs)
+const parts = seeds.map(([seed, p]) => `<span class="poSeed"><b>${poPct(p)}</b> ${poOrdinal(seed)} seed</span>`)
+if(out >= 0.005){ parts.push(`<span class="poSeed poSeedOut"><b>${poPct(out)}</b> miss the playoffs</span>`) }
+// The draft line is for a team with a real shot at an early pick, or one all but out.
+const draft = Number(t.top5_pick) >= 0.005 || (t.projected_pick !== null && t.projected_pick !== undefined && out >= 0.9)
+? `<div class="poDraft">If it misses: <b>${poPct(t.first_pick)}</b> first pick, <b>${poPct(t.top5_pick)}</b> a top-five pick${t.projected_pick !== null && t.projected_pick !== undefined ? `, about the <b>${poOrdinal(Math.round(t.projected_pick))}</b> pick on average` : ""}. Its own first-round pick; trades aren't tracked.</div>`
+: ""
+return `<div class="poFinish"><div class="poSeeds">${parts.join("")}</div>${draft}</div>`
 }
 
 // "with a win" for a team in the game, "if the Bears win" for one watching.
@@ -74,36 +76,80 @@ if(team === game.home || team === game.away){ return team === winner ? "with a w
 return `if the ${name(winner)} win`
 }
 
-// One team's line in a game: its two chances and the stretch between them.
-function poSwingRowHtml(t, game, name){
-const home = Number(t.with_home_win), away = Number(t.with_away_win)
+// One game in a team's guide: who to pull for and the team's chance either way.
+function poGuideRowHtml(team, game, pair, question, name){
+const home = Number(pair[0]), away = Number(pair[1])
 const low = Math.min(home, away), high = Math.max(home, away)
-const better = home >= away                                     // which result helps this team
-const label = `${name(t.team)}: ${poPct(better ? home : away)} ${poIfText(t.team, game, better, name)}, ${poPct(better ? away : home)} ${poIfText(t.team, game, !better, name)}`
-return `<div class="poSwing">
-<span class="poSwingTeam">${poEsc(name(t.team))}</span>
-<span class="poSwingTrack" role="img" aria-label="${poEsc(label)}"><span class="poSwingSpan" style="left:${(low * 100).toFixed(1)}%;width:${((high - low) * 100).toFixed(1)}%"></span><span class="poSwingDot poSwingLow" style="left:${(low * 100).toFixed(1)}%"></span><span class="poSwingDot" style="left:${(high * 100).toFixed(1)}%"></span></span>
-<span class="poSwingText"><b>${poPct(better ? home : away)}</b> ${poEsc(poIfText(t.team, game, better, name))}, <b>${poPct(better ? away : home)}</b> ${poEsc(poIfText(t.team, game, !better, name))}</span>
+const homeBetter = home >= away
+const inGame = team === game.home || team === game.away
+const helper = homeBetter ? game.home : game.away
+// A higher draft pick is not everyone's idea of good news: say what happens, not who to cheer.
+const lead = inGame ? "Its own game" : question === "top5" ? `A ${name(helper)} win helps the pick` : `Root for the ${name(helper)}`
+const better = `<b>${poPct(homeBetter ? home : away)}</b> ${poEsc(poIfText(team, game, homeBetter, name))}`
+const worse = `<b>${poPct(homeBetter ? away : home)}</b> ${poEsc(poIfText(team, game, !homeBetter, name))}`
+return `<div class="poSwing${inGame ? " poOwnGame" : ""}">
+<span class="poSwingTeam">${poEsc(name(game.away))} at ${poEsc(name(game.home))}<small>${poEsc(lead)}</small></span>
+<span class="poSwingTrack" aria-hidden="true"><span class="poSwingSpan" style="left:${(low * 100).toFixed(1)}%;width:${((high - low) * 100).toFixed(1)}%"></span><span class="poSwingDot poSwingLow" style="left:${(low * 100).toFixed(1)}%"></span><span class="poSwingDot" style="left:${(high * 100).toFixed(1)}%"></span></span>
+<span class="poSwingText">${better}, ${worse}</span>
 </div>`
 }
 
-// This week's games, the one that moves the playoff picture most first.
-// opts: {name, limit (games), teams (lines a game), minimum (a team's move to be listed)}
-function poStakesHtml(data, opts = {}){
-const games = data && data.games
-if(!games || !games.length){ return "" }
-const name = opts.name || (code => code)
-const perGame = opts.teams || 4, minimum = opts.minimum === undefined ? 0.03 : opts.minimum
-const shown = games.slice(0, opts.limit || games.length).map(game => {
-const teams = game.teams.filter(t => Math.abs(Number(t.with_home_win) - Number(t.with_away_win)) >= minimum).slice(0, perGame)
-if(!teams.length){ return "" }
-return `<div class="poGame">
-<div class="poGameHead"><b>${poEsc(name(game.away))} at ${poEsc(name(game.home))}</b><span class="poGameMeta">We say ${poEsc(name(Number(game.home_win_probability) >= 0.5 ? game.home : game.away))} ${poPct(Math.max(Number(game.home_win_probability), 1 - Number(game.home_win_probability)))}</span></div>
-${teams.map(t => poSwingRowHtml(t, game, name)).join("")}
-</div>`
-}).filter(Boolean)
-if(!shown.length){ return `<p class="poNone">No game this week moves any team's playoff chance by much.</p>` }
-return `<div class="poScale" aria-hidden="true"><span></span><span class="poScaleTrack"><i>0%</i><i>50%</i><i>100%</i></span><span>Chance to make the playoffs</span></div>${shown.join("")}`
+// A team's rooting guide for one question: this week's games that move
+// its chance by a point or more, its own game first, then by how much.
+function poGuideHtml(data, team, question, name = code => code){
+const q = PO_QUESTIONS.find(x => x[0] === question) || PO_QUESTIONS[0]
+const rows = []
+let quiet = 0
+;(data.games || []).forEach(game => {
+const row = (game.teams || []).find(x => x.team === team)
+const pair = row && row[q[0]]
+if(!pair || Math.abs(Number(pair[0]) - Number(pair[1])) < 0.01){ quiet += 1; return }
+rows.push({game, pair, own: team === game.home || team === game.away, move: Math.abs(Number(pair[0]) - Number(pair[1]))})
+})
+rows.sort((a, b) => (b.own - a.own) || b.move - a.move)
+if(!rows.length){
+return `<p class="poNone">No game this week moves its chance ${q[3]} by a point.</p>`
+}
+return rows.map(r => poGuideRowHtml(team, r.game, r.pair, q[0], name)).join("")
++ (quiet ? `<p class="poQuiet">The other ${quiet === 1 ? "game moves" : `${quiet} games move`} it by less than a point.</p>` : "")
+}
+
+// What a team opens into: where it could finish, the questions to choose
+// from, and the guide for one of them.
+function poTeamBodyHtml(data, t, question, name = code => code){
+const settled = Number(data.games_left) === 0
+const chosen = PO_QUESTIONS.some(q => q[0] === question) ? question : poOpenQuestion(t)
+const q = PO_QUESTIONS.find(x => x[0] === chosen)
+const chips = PO_QUESTIONS.map(([key, field, label]) =>
+`<button type="button" class="tabButton${key === chosen ? " active" : ""}" data-po-question="${key}">${label} <span>${poPct(t[field], settled)}</span></button>`).join("")
+const games = (data.games || []).length
+return `${poFinishHtml(t)}
+${games ? `<div class="poGuideHead">This week, for the ${poEsc(name(t.team))} ${q[3]}</div>
+<div class="tabGroup poQuestions">${chips}</div>
+<div class="poGuide">${poGuideHtml(data, t.team, chosen, name)}</div>` : ""}`
+}
+
+// opts: {conference: "all" | "AFC" | "NFC", name: code => name, logo: code => html, open: {team: question}}
+function poListHtml(data, opts = {}){
+const teams = data && data.teams
+if(!teams || !teams.length){ return "" }
+const name = opts.name || (code => code), logo = opts.logo || (() => "")
+const conference = opts.conference === "AFC" || opts.conference === "NFC" ? opts.conference : "all"
+const settled = Number(data.games_left) === 0
+const open = opts.open || {}
+const rows = poOrder(teams).filter(t => conference === "all" || t.conference === conference)
+const head = `<div class="gameListHead poListHead" aria-hidden="true"><span>Team</span><span>Playoffs</span><span>Division</span><span class="deep-only">Top seed</span><span>Title</span><span></span></div>`
+return head + rows.map((t, i) => `<details class="game poTeam" data-po-team="${poEsc(t.team)}"${t.team in open ? " open" : ""}>
+<summary>
+<div class="poTeamName"><span class="rankNo">${i + 1}</span>${logo(t.team)}<b>${poEsc(name(t.team))}</b><small>${poEsc(poRecord(t))} &middot; ${poEsc(t.division)}</small></div>
+<span class="prob"><span class="srOnly">Playoffs </span><b class="probFig">${poPct(t.playoffs, settled)}</b></span>
+<span class="mkt"><span class="srOnly">Division </span>${poPct(t.division_title, settled)}</span>
+<span class="mkt deep-only"><span class="srOnly">Top seed </span>${poPct(t.top_seed, settled)}</span>
+<span class="mkt"><span class="srOnly">Title </span>${poPct(t.super_bowl, settled)}</span>
+<span class="gameMore" aria-hidden="true"></span>
+</summary>
+<div class="gameDetail poTeamBody">${poTeamBodyHtml(data, t, open[t.team], name)}</div>
+</details>`).join("")
 }
 
 // The Today page's short list: the games with the most at stake, one line each.
@@ -111,15 +157,17 @@ function poTodayHtml(data, opts = {}){
 const games = data && data.games
 if(!games || !games.length){ return "" }
 const name = opts.name || (code => code)
+const move = t => t.playoffs ? Math.abs(Number(t.playoffs[0]) - Number(t.playoffs[1])) : 0
 const lines = games.slice(0, opts.limit || 3).map(game => {
-const t = game.teams.slice().sort((a, b) => Math.abs(b.with_home_win - b.with_away_win) - Math.abs(a.with_home_win - a.with_away_win))[0]
-if(!t || Math.abs(t.with_home_win - t.with_away_win) < 0.05){ return "" }
-const better = Number(t.with_home_win) >= Number(t.with_away_win)
-return `<div class="poLine"><b>${poEsc(name(game.away))} at ${poEsc(name(game.home))}</b><span>${poEsc(name(t.team))} make the playoffs <b>${poPct(better ? t.with_home_win : t.with_away_win)}</b> ${poEsc(poIfText(t.team, game, better, name))}, <b>${poPct(better ? t.with_away_win : t.with_home_win)}</b> ${poEsc(poIfText(t.team, game, !better, name))}</span></div>`
+const t = (game.teams || []).slice().sort((a, b) => move(b) - move(a))[0]
+if(!t || move(t) < 0.05){ return "" }
+const [home, away] = t.playoffs.map(Number)
+const better = home >= away
+return `<div class="poLine"><b>${poEsc(name(game.away))} at ${poEsc(name(game.home))}</b><span>${poEsc(name(t.team))} make the playoffs <b>${poPct(better ? home : away)}</b> ${poEsc(poIfText(t.team, game, better, name))}, <b>${poPct(better ? away : home)}</b> ${poEsc(poIfText(t.team, game, !better, name))}</span></div>`
 }).filter(Boolean)
 return lines.join("")
 }
 
 if (typeof module !== "undefined" && module.exports) {
-module.exports = { PO_COLUMNS, poPct, poRecord, poSort, poOddsHtml, poIfText, poSwingRowHtml, poStakesHtml, poTodayHtml }
+module.exports = { PO_QUESTIONS, poPct, poRecord, poOrdinal, poOrder, poOpenQuestion, poFinishHtml, poIfText, poGuideRowHtml, poGuideHtml, poTeamBodyHtml, poListHtml, poTodayHtml }
 }

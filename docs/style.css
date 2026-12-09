@@ -2674,35 +2674,55 @@ small{font-size:12px;}
 td .dim{font-size:12px;}
 .mlbBoxNotes{font-size:13px;}
 
-/* ---- NFL playoff odds (nfl_playoffs.js): the odds table reuses the WAR
-   table's styles; a game's stakes are a line per team, from its playoff
-   chance if the game goes against it to its chance if it goes its way. */
+/* ---- NFL playoff odds (nfl_playoffs.js): a list of teams, each opening
+   into where it could finish and its rooting guide - a line per game from
+   the team's chance if the game goes against it to its chance if it goes
+   its way. The rows reuse the game list's. */
 #nflPlayoffConference{margin:0 0 12px;}
-.poGame{padding:14px 0 12px;border-bottom:1px solid var(--border);}
-.poGameHead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 16px;margin-bottom:8px;font-size:15px;}
-.poGameHead b{font-family:var(--font-display);font-size:18px;}
-.poGameMeta{font-size:13px;color:var(--text-dim);}
-.poSwing,.poScale{display:grid;grid-template-columns:112px minmax(90px,300px) minmax(0,1fr);align-items:center;gap:4px 16px;padding:4px 0;}
-.poSwingTeam{font-size:15px;font-weight:600;}
+.poListHead,.poTeam>summary{grid-template-columns:minmax(0,1fr) 76px 76px 76px 16px;}
+:root[data-mode="deep"] :is(.poListHead,.poTeam>summary){grid-template-columns:minmax(0,1fr) 76px 76px 76px 76px 16px;}
+.poListHead span:nth-child(n+2){text-align:right;}
+.poTeamName{display:flex;align-items:center;gap:8px;min-width:0;font-size:15px;}
+.poTeamName .rankNo{flex:none;width:20px;text-align:right;font-size:13px;color:var(--text-dim);font-variant-numeric:tabular-nums;}
+.poTeamName b{font-weight:700;}
+.poTeamName small{font-size:13px;color:var(--text-dim);white-space:nowrap;}
+.poTeam[open]>summary{background:var(--bg-hover);}
+.poTeamBody{padding:14px 12px 22px 40px;}
+.poFinish{margin:0 0 16px;}
+.poSeeds{display:flex;flex-wrap:wrap;gap:6px 8px;}
+.poSeed{font-size:13px;color:var(--text-dim);padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--text) 6%,transparent);white-space:nowrap;}
+.poSeed b{color:var(--text);font-weight:700;font-variant-numeric:tabular-nums;}
+.poSeedOut{background:none;border:1px dashed var(--border-strong);}
+.poDraft{margin-top:10px;font-size:13px;color:var(--text-dim);}
+.poDraft b{color:var(--text);font-weight:600;}
+.poGuideHead{font-family:var(--font-display);font-size:18px;font-weight:700;margin:0 0 8px;}
+.poQuestions{margin:0 0 10px;gap:6px;}
+.poQuestions .tabButton{margin:0;padding:6px 12px;font-size:13px;}
+.poQuestions .tabButton span{font-weight:700;font-variant-numeric:tabular-nums;margin-left:4px;}
+.poSwing{display:grid;grid-template-columns:minmax(0,230px) minmax(90px,280px) minmax(0,1fr);align-items:center;gap:4px 18px;padding:9px 0;border-top:1px solid var(--border);}
+.poSwingTeam{font-size:15px;font-weight:600;display:grid;}
+.poSwingTeam small{font-size:13px;font-weight:400;color:var(--text-dim);}
+.poOwnGame .poSwingTeam small{color:var(--accent);font-weight:600;}
 .poSwingTrack{position:relative;height:8px;border-radius:4px;background:color-mix(in srgb,var(--text) 9%,transparent);}
 .poSwingSpan{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--mlb-better) 45%,transparent);}
 .poSwingDot{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--mlb-better);border:2px solid var(--bg);}
 .poSwingDot.poSwingLow{background:var(--bg);border-color:var(--mlb-better);}
 .poSwingText{font-size:13px;color:var(--text-dim);}
 .poSwingText b{color:var(--text);font-weight:600;font-variant-numeric:tabular-nums;}
-.poScale{padding:0 0 2px;font-size:12px;color:var(--text-dim);border-bottom:1px solid var(--border);}
-.poScaleTrack{display:flex;justify-content:space-between;}
-.poScaleTrack i{font-style:normal;}
-.poNone{color:var(--text-dim);}
+.poNone,.poQuiet{margin:8px 0 0;font-size:13px;color:var(--text-dim);}
 .poLine{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:2px 16px;align-items:baseline;padding:13px 12px;border-bottom:1px solid var(--border);font-size:15px;}
 .poLine:first-child{border-top:1px solid var(--border);}
 .poLine span{color:var(--text-dim);}
 .poLine span b{color:var(--text);font-weight:600;}
 @media (max-width:700px){
-.poSwing{grid-template-columns:92px minmax(0,1fr);}
+.poListHead,.poTeam>summary,:root[data-mode="deep"] :is(.poListHead,.poTeam>summary){grid-template-columns:minmax(0,1fr) 48px 48px 44px 12px;}
+:is(.poListHead,.poTeam>summary) .deep-only{display:none !important;}
+.poTeamName{flex-wrap:wrap;gap:2px 6px;}
+.poTeamName small{flex-basis:100%;padding-left:26px;}
+.poTeam .gameMore{grid-column:5;grid-row:1;}
+.poTeamBody{padding:12px 4px 20px;}
+.poSwing{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
 .poSwingText{grid-column:1 / -1;}
-.poScale{grid-template-columns:92px minmax(0,1fr);}
-.poScale span:last-child{display:none;}
 .poLine{grid-template-columns:1fr;padding:12px 4px;}
 }
 

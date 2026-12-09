@@ -6025,15 +6025,31 @@ input to any pick.
   `NFL_PLAYOFF_SIM_K = 0`. The test is Elo only; the live page's use of
   our picks for the current week could not be replayed.
 - **Stakes** (`stakes`): no second simulation. The seasons are split by
-  who won a game; a team's playoff chance in each half is "with a win /
-  with a loss" (or "if the Bears win" for a team watching). A game's
-  swing is the sum of every team's gap, which is how the list is sorted.
-- **Page**: a Playoffs tab on the NFL page (odds table; Basic shows
-  playoffs, division and title, Deep dive adds projected wins, top seed
-  and conference title) with the week's games by stakes, and "Most at
-  stake this week" - the top three, one line each - above the football
-  picks on Today. While games remain a chance never reads 100% or 0%
-  (">99%", "<1%"): the simulation does not work out clinching.
+  who won a game; a team's chance in each half is "with a win / with a
+  loss" (or "if the Bears win" for a team watching), for four questions
+  (`STAKES`): the playoffs, the division, the top seed, a top-five draft
+  pick. A game's swing is the sum of every team's playoff gap, which is
+  how Today's list is sorted.
+- **Seeds and picks**: each team's chance of every seed, and for the
+  clubs that miss a draft slot (`draft_picks`: worst record first, ties
+  to the weaker schedule, then a coin; its own first-round pick, trades
+  not tracked).
+- **Page** (2026-12-09, user: "a collapsed list of the teams in their
+  respective order (by odds) that expands to see every team whose win
+  would impact their odds ... seeding implications, especially for teams
+  who've already clinched, or draft pick odds ... group it by games ...
+  for the selected expanded team"): the Playoffs tab is one list of
+  teams by playoff chance. A team opens into where it could finish and
+  its rooting guide - this week's games that move it a point or more,
+  its own first, each with its chance either way. The guide opens on the
+  question most in doubt for that team (`poOpenQuestion`: the chance
+  nearest 50%), so a team safely in is asked about its seed and one all
+  but out about its pick; buttons switch it. This replaced the first
+  version's sortable odds table and separate games-by-stakes list.
+  "Most at stake this week" - the top three games, one line each -
+  stays above the football picks on Today. While games remain a chance
+  never reads 100% or 0% (">99%", "<1%"): the simulation does not work
+  out clinching.
 - **Weekly**: `nfl_weekly_update.yml` builds
   `docs/data/nfl_playoff_odds.json` after the picks are written (so the
   injury-report run reprices the stakes too); the `docs/data/nfl_*`
