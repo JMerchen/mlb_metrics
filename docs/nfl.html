@@ -293,6 +293,39 @@ Loading...
 <div id="nflTeamProfile">
 </div>
 
+<div id="nflFormSection" style="display:none">
+
+<h3>
+Team form since 2020
+</h3>
+
+<p class="sectionIntro">One running score for each team. Everyone starts 2020 at zero, an average team. Each game moves a team by how far it beat or fell short of what its rating and its opponent's said to expect, measured in EPA per play on offense less what it allowed, so beating a good team counts for more. Between seasons every team is pulled halfway back to average - the dashed drop on the chart - because rosters turn over. The number is points per 100 plays against an average team. The trend score says how the last six games compare with every six-game stretch since 2020: 50 is flat, 90 is rising faster than nine in ten. A trend shows where a team has come from; in testing, once a team's rating is known its trend said nothing more about its next game. <a href="./methodology.html#nfl-form">How it works</a>.</p>
+
+<div class="nfControls">
+<label for="nflFormTeam">Team</label>
+<select id="nflFormTeam" aria-label="Pick a team"></select>
+<div class="tabGroup" id="nflFormRange">
+<button class="tabButton active" data-nf-range="all">Since 2020</button>
+<button class="tabButton" data-nf-range="two">Last two seasons</button>
+<button class="tabButton" data-nf-range="season">This season</button>
+</div>
+</div>
+
+<p class="recordLine" id="nflFormHeadline"></p>
+
+<div class="vizCard nfChart" id="nflFormChart"></div>
+<div class="vizKey nfKey"><i class="nfKeyLine"></i>The team <i class="nfKeyOther"></i>The other 31 <i class="nfKeyDrop"></i>The offseason pull toward average</div>
+
+<h4 class="matchupHeading" id="nflFormChangesTitle">Change by season</h4>
+<div id="nflFormChanges"></div>
+
+<h4 class="matchupHeading">Every team: where it stands and where it is heading</h4>
+<div id="nflFormTable"></div>
+
+<hr>
+
+</div>
+
 <h3>
 Wins above replacement
 </h3>
@@ -479,6 +512,8 @@ Loading...
 <script src="./nfl_player_value.js"></script>
 
 <script src="./nfl_playoffs.js"></script>
+
+<script src="./nfl_form.js"></script>
 
 <script src="./war_teams.js"></script>
 

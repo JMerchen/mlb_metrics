@@ -2745,3 +2745,46 @@ td .dim{font-size:12px;}
 /* The division chance waits for a wider screen. */
 .mpTable .mpWide{display:none;}
 }
+
+/* ---- NFL team form over time (nfl_form.js): one team's rating as a line
+   over the other 31 in grey, a dashed drop for each offseason's pull
+   toward average, and its change by season or month as bars. */
+.nfControls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 10px;font-size:15px;}
+.nfControls label{color:var(--text-dim);font-size:13px;}
+.nfControls select{margin:0;}
+.nfControls .tabGroup{margin:0;}
+.nfChart{padding:12px;margin-bottom:8px;overflow:hidden;}
+.nfSvg{display:block;max-width:100%;height:auto;}
+.nfGrid{stroke:var(--border);stroke-width:1;}
+.nfZero{stroke:var(--border-strong);stroke-width:1;}
+.nfTick{fill:var(--text-dim);font-size:12px;font-family:var(--font);}
+.nfOther{fill:none;stroke:var(--text);stroke-opacity:.11;stroke-width:1;}
+.nfLine{fill:none;stroke:var(--mlb-better);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;}
+.nfDrop{fill:none;stroke:var(--mlb-better);stroke-width:2;stroke-dasharray:3 4;stroke-opacity:.6;}
+.nfDot{fill:var(--mlb-better);stroke:var(--bg-card);stroke-width:2;}
+.nfEnd{fill:var(--text);font-size:13px;font-weight:700;font-family:var(--font-display);}
+.nfHit{fill:transparent;outline:none;}
+.nfHit:hover,.nfHit:focus{fill:color-mix(in srgb,var(--text) 7%,transparent);}
+.nfKey{margin:0 0 6px;}
+.nfKey i{width:18px;height:0;border-top:2px solid var(--mlb-better);vertical-align:middle;}
+.nfKey .nfKeyOther{border-top:1px solid color-mix(in srgb,var(--text) 35%,transparent);}
+.nfKey .nfKeyDrop{border-top:2px dashed var(--mlb-better);opacity:.7;}
+.nfChanges{display:flex;flex-wrap:wrap;gap:6px 28px;margin:0 0 8px;}
+.nfChange{display:grid;grid-template-columns:auto 60px auto;align-items:center;gap:10px;font-size:15px;}
+.nfChange span:first-child{color:var(--text-dim);min-width:4ch;}
+.nfChange .cellDiv{float:none;width:60px;margin:0;}
+.nfChange b{font-variant-numeric:tabular-nums;font-weight:600;min-width:5ch;}
+.nfTable tr.nfRow{cursor:pointer;}
+.nfTable tr.nfPicked{background:var(--bg-hover);box-shadow:inset 3px 0 0 var(--mlb-better);}
+.nfTable .nfTrendCell small{display:inline-block;min-width:9ch;text-align:left;color:var(--text-dim);font-size:13px;}
+.nfTable .nfSparkHead,.nfTable .nfSparkCell{text-align:right;color:var(--text-dim);font-size:13px;font-weight:600;}
+.nfSpark{vertical-align:middle;}
+.nfSpark polyline{fill:none;stroke:var(--text-dim);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;}
+@media (max-width:700px){
+.nfChart{padding:8px 4px;}
+.nfTable .nfSparkHead,.nfTable .nfSparkCell{display:none;}
+.nfTable .nfTrendCell small{display:none;}
+.nfTable th:nth-child(4),.nfTable td:nth-child(4){display:none;}
+.nfChange{grid-template-columns:auto 44px auto;gap:8px;}
+.nfChange .cellDiv{display:inline-block;width:44px;}
+}
