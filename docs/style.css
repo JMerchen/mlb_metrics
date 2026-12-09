@@ -1151,15 +1151,10 @@ object-fit:contain;
 
 }
 
-/* Compact "summary card" pattern - originally built for the Beat the
-Streak Assistant Claude Artifact's chat page (scripts/templates/
-bts_assistant_template.html), now also used by the real site's own
-Today's Summary landing page (docs/today.html/today.js), so it lives
-here as genuinely shared CSS. Class names already avoid the site's own
-existing .label/.value/.sub/.recommended/.speculative/.matchup (used by
-.pickCard elsewhere in this file) via a bts-prefixed set - kept as-is
-rather than renamed again now that it's shared, since the artifact
-template already relies on these exact names. */
+/* Compact "summary card" pattern for the Today page (docs/index.html,
+today.js). The bts-prefixed class names keep clear of the site's own
+.label/.value/.sub/.recommended/.speculative/.matchup (used by .pickCard
+elsewhere in this file). */
 .wrap{max-width:760px;margin:0 auto;padding:28px 20px 60px;}
 
 .wrap header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px;flex-wrap:wrap;}
