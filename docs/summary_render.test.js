@@ -4,7 +4,7 @@ const assert = require("node:assert/strict")
 global.teamName = require("./teams.js").teamName
 const {
   srPct, streakTilesHtml, btsPicksHtml, gamePicksRecordHtml, gamePickRowHtml, totalPointsText, teamEpaHtml,
-  srWeather, pickBarHtml,
+  srWeather, pickBarHtml, pickMeterHtml,
 } = require("./summary_render.js")
 
 const text = html => html.replace(/<[^>]+>/g, "").replace(/&middot;/g, "·").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim()
@@ -510,4 +510,17 @@ test("NFL card and page: the track record behind a pick", () => {
   assert.match(text(trackRecordTableHtml(table, { spread_bets_won: 2, spread_bets_lost: 1, spread_bet_min_gap: 3.5, spread_sides_won: 70, spread_sides_lost: 66 })),
     /Spread bets \(3\.5\+ points from the line\)2 of 3 67%Our side of the spread, every game70 of 136 51%/)
   assert.equal(trackRecordTableHtml([], {}), "")
+})
+
+test("pickMeterHtml: a wordless meter from 50% to 100% with Vegas's tick", () => {
+  const html = pickMeterHtml({ home_team: "DET", away_team: "TEN", predicted_winner: "DET", predicted_probability: 0.75,
+    market_predicted_winner_probability: 0.6 }, "nfl")
+  assert.match(html, /pickMeterFill" style="width:50.0%"/)
+  assert.match(html, /pickMeterVegas" style="left:20.0%"/)
+  assert.match(html, /aria-label="Lions 75%, Vegas 60%\./)
+  assert.equal(text(html), "")                                   // the row's own words say it
+  // Vegas on the other side of 50% sits at the left edge; no Vegas, no tick; no pick, no meter.
+  assert.match(pickMeterHtml({ predicted_winner: "DET", predicted_probability: 0.55, market_predicted_winner_probability: 0.45 }, "nfl"), /pickMeterVegas" style="left:0.0%"/)
+  assert.doesNotMatch(pickMeterHtml({ predicted_winner: "DET", predicted_probability: 0.55 }, "nfl"), /pickMeterVegas/)
+  assert.equal(pickMeterHtml({ predicted_winner: "DET" }, "nfl"), "")
 })

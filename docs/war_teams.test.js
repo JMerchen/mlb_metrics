@@ -62,3 +62,13 @@ test("no teams, no table", () => {
   assert.strictEqual(wtTeamsHtml({ teams: [] }, {}), "")
   assert.strictEqual(wtTeamsHtml(null, {}), "")
 })
+
+test("each number carries a bar: Team WAR against the best team, signed columns from the middle", () => {
+  const html = wtTeamsHtml(DATA, { unit: "runs", seasonGames: 162, name: NAMES })
+  assert.match(html, /cellBar" style="--v:1.000"><\/span><b>59.1/)          // the best team fills its bar
+  assert.match(html, /cellBar" style="--v:0.274"><\/span><b>16.2/)          // 16.2 of 59.1
+  assert.match(html, /cellDiv neg" style="--v:1.000"><\/span>−168/)          // the column's largest, to the left
+  assert.match(html, /cellDiv" style="--v:0.667"><\/span>\+112/)            // 112 of that column's 168, to the right
+  // The bars add no words.
+  assert.ok(text(html).includes("Dodgers 100-62 59.1 103.3"))
+})

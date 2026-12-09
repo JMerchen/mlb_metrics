@@ -5945,6 +5945,32 @@ level wins ... That number should be tested and built a smart manner";
   in its situation), and football against nflWAR, PFF, Approximate Value
   and DYAR / QBR.
 
+## Data design pass: numbers you can read without reading (2026-12-09)
+
+Why (user: "enhance the look and feel of the data so it feels ground
+breaking and not overwhelming"). No model or data change; the same
+numbers, shown so their size is visible before the figure is read.
+
+- **Game rows** (`summary_render.js` `pickMeterHtml`, `cbb_render.js`):
+  a thin meter along each row's bottom edge - how sure we are, from 50%
+  at the left to 100% at the right, with a tick where Vegas has the same
+  team - so a slate can be scanned by length. The row's words are
+  unchanged; the meter adds none. Rows inside a panel sit a shade lighter
+  than the panel.
+- **NFL pick card** (`nfl.js` `nflPickCardHtml`): one figure first (the
+  win chance at 52px beside the two-sided bar), the case for and against
+  in two columns, and the spread, likely margin and total as three
+  labeled tiles where there were six sentences.
+- **Tables** (`mlb_war.js`, `nfl_player_value.js`, `war_teams.js`): the
+  WAR column carries a bar against the best value listed; the team
+  table's signed columns carry a bar from the middle in the site's
+  better / worse pair (blue / orange). The figures stay in the text
+  color - the bar says which way, replacing the green / red text.
+- **Type**: section headings in full ink with more air above; headline
+  tiles lead with a heavier figure.
+- All of it is one block at the end of `style.css` ("Data design pass");
+  remove the block and the marks fall back to plain rows and tables.
+
 ## The Cowboys question: NFL team WAR's defense, and totals for a team on a run (2026-11-27)
 
 Why (user: "Why do we evaluate the cowboys so highly? ... Why can't our

@@ -79,12 +79,19 @@ const tips = wtTips(opts.unit || "runs")
 const rows = wtSort(teams.map(t => ({...t, name: name(t.team)})), key, dir)
 const head = `<th><button class="sortHead${key === "team" ? " sorted" : ""}" data-team-sort="team">Team${key === "team" ? arrow : ""}</button></th>`
 + columns.map(([col, label, short]) => `<th class="num${col === "offense" || col === "defense" ? " pvWide" : ""}"><button class="sortHead${key === col ? " sorted" : ""}" data-team-sort="${col}" data-tip="${wtEsc(tips[col])}"><span class="headLong">${label}</span><span class="headShort">${short}</span>${key === col ? arrow : ""}</button></th>`).join("")
+// Signed columns carry a bar from the middle: right of it is above
+// average (or lucky), left below, each against the column's largest.
+const span = {}
+columns.forEach(([col, , , , signed]) => { if(signed){ span[col] = rows.reduce((m, t) => Math.max(m, Math.abs(Number(t[col]) || 0)), 0.01) } })
+const top = rows.reduce((m, t) => Math.max(m, Number(t.war) || 0), 0.01)
+const mark = (t, col, signed) => col === "war" ? `<span class="cellBar" style="--v:${(Math.max(0, Number(t.war) || 0) / top).toFixed(3)}"></span>`
+: signed ? `<span class="cellDiv${Number(t[col]) < 0 ? " neg" : ""}" style="--v:${(Math.abs(Number(t[col]) || 0) / span[col]).toFixed(3)}"></span>` : ""
 const body = rows.map((t, i) => `<tr>
 <td><span class="statWho pvWho"><span class="rankNo">${i + 1}</span><span class="rankWho"><b>${logo(t.team)} ${wtEsc(t.name)}</b></span></span></td>
 ${columns.map(([col, , , digits, signed]) => {
 const text = col === "wins" ? wtRecord(t) : signed ? wtSigned(t[col], digits) : Number(t[col]).toFixed(digits)
 const tone = signed && (col === "uncredited" || col === "close") ? (Number(t[col]) >= 0.05 ? " wtUp" : Number(t[col]) <= -0.05 ? " wtDown" : "") : ""
-return `<td class="num${tone}${col === "offense" || col === "defense" ? " pvWide" : ""}">${col === "war" ? `<b>${text}</b>` : text}</td>`
+return `<td class="num${tone}${col === "offense" || col === "defense" ? " pvWide" : ""}">${mark(t, col, signed)}${col === "war" ? `<b>${text}</b>` : text}</td>`
 }).join("")}
 </tr>`).join("")
 const games = opts.seasonGames || 162

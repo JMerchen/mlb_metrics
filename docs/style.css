@@ -2460,3 +2460,80 @@ html.helpOn p.sectionIntro,html.helpOn p.helpText{display:none;}
 @media (max-width:760px){
 .pcCard .vizKey{margin-left:0;flex-basis:100%;}
 }
+
+
+/* ---- Data design pass (2026-12-09, user request: "enhance the look and
+   feel of the data so it feels ground breaking and not overwhelming").
+   The idea: a number you can read without reading. Every probability and
+   every key table column carries a mark that shows its size, each card
+   leads with one figure, and supporting numbers sit in labeled tiles
+   instead of sentences. No new colors: the meter is the accent, tables
+   use the site's better / worse pair (blue / orange) with a neutral
+   track. */
+
+/* Section headings carry the page: full ink, more air above. */
+h3{color:var(--text);font-size:17px;font-weight:700;letter-spacing:-.005em;margin-top:30px;}
+:is(.pickCard,.streakStat,.betsPanel,.whatIf,.stat,.panel,.game,.vizCard,.infoCard,.methodCard,.helpPop,.propCard,.cbbMatchup) h3{margin-top:0;}
+
+/* Rows inside a panel sit a shade lighter than the panel, so the panel
+   reads as one group and each row as one thing. */
+.panel .game,.panel .cbbGame{background:color-mix(in srgb,var(--bg-card) 62%,#fff);border-top-color:color-mix(in srgb,var(--border) 60%,transparent);border-right-color:color-mix(in srgb,var(--border) 60%,transparent);border-bottom-color:color-mix(in srgb,var(--border) 60%,transparent);}
+.panel .game>summary:hover{background:color-mix(in srgb,var(--bg-card) 40%,#fff);}
+
+/* The glance meter along a game row's bottom edge. */
+.game>summary,.cbbGame{position:relative;}
+.cbbGame{overflow:hidden;}
+.game>summary{padding-bottom:14px;}
+.cbbGame{padding-bottom:14px;}
+.pickMeter{position:absolute;left:0;right:0;bottom:0;height:4px;background:color-mix(in srgb,var(--text) 9%,transparent);}
+.pickMeterFill{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:0 2px 2px 0;}
+.pickMeterVegas{position:absolute;top:-3px;bottom:0;width:2px;margin-left:-1px;background:var(--text);}
+.probFig{font-size:1.18em;font-weight:800;letter-spacing:-.01em;}
+.game .prob .mkt{white-space:nowrap;}
+.reportKey .meterKey::before{width:22px;height:4px;border-radius:0 2px 2px 0;background:linear-gradient(90deg,var(--accent) 60%,color-mix(in srgb,var(--text) 14%,transparent) 60%);vertical-align:2px;}
+
+/* One game's card (nfl.js): one figure first, then the case in two
+   columns, then the numbers as tiles. */
+.matchCard{padding:18px 20px 14px;}
+.mcHead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;}
+.mcHead .pickName{font-size:18px;}
+.mcStatus{margin:0;font-size:11px;font-weight:600;color:var(--text-dim);white-space:nowrap;}
+.mcHero{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px 28px;margin:12px 0 10px;}
+.mcFig{display:grid;gap:2px;}
+.mcFig b{font-size:52px;line-height:.95;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;}
+.mcFig span{font-size:13px;color:var(--text-dim);}
+.mcHero .pickBar{margin:0;}
+.matchCard .pickWhy{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 28px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);}
+.mcTiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:14px 0 10px;}
+.mcTile{background:color-mix(in srgb,var(--bg-card) 55%,#fff);border-radius:8px;padding:10px 12px;display:grid;gap:3px;align-content:start;}
+.mcLabel{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--text-dim);}
+.mcValue{font-size:16px;font-weight:700;line-height:1.25;}
+.mcSub{font-size:12px;line-height:1.4;color:var(--text-dim);}
+@media (max-width:700px){
+.matchCard{padding:14px 14px 12px;}
+.mcHero{grid-template-columns:1fr;}
+.mcFig b{font-size:44px;}
+}
+
+/* Bars inside table cells (mlb_war.js, nfl_player_value.js,
+   war_teams.js). --v is the share of the largest value listed. */
+.cellBar,.cellDiv{display:inline-block;position:relative;height:6px;border-radius:3px;margin-right:9px;vertical-align:middle;background:color-mix(in srgb,var(--text) 10%,transparent);}
+/* Floated to the cell's left edge so a column's bars line up whatever the
+   figure's width. */
+.cellBar,.cellDiv{float:left;margin-top:.5em;}
+.cellBar{width:56px;}
+.cellBar::before{content:"";position:absolute;left:0;top:0;bottom:0;width:calc(var(--v) * 100%);min-width:2px;border-radius:3px;background:var(--mlb-better);}
+.cellDiv{width:44px;}
+.cellDiv::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:calc(var(--v) * 50%);border-radius:0 3px 3px 0;background:var(--mlb-better);}
+.cellDiv.neg::before{left:auto;right:50%;border-radius:3px 0 0 3px;background:var(--mlb-worse);}
+.cellDiv::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--border-strong);}
+/* The bar says which way; the figure stays in the text color. */
+.wtTable td.wtUp,.wtTable td.wtDown{color:inherit;font-weight:500;}
+@media (max-width:700px){
+.cellBar{width:30px;margin-right:6px;}
+.cellDiv{display:none;}
+}
+
+/* Headline tiles: the figure first. */
+.streakStat .value{font-size:30px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1;}
+.streakStat .label{font-weight:600;color:var(--text);}

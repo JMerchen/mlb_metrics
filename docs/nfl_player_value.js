@@ -168,9 +168,12 @@ const [long, brief] = col === "volume" ? volume : [label, short]
 return `<th class="num${PV_NARROW_HIDE.includes(col) ? " pvWide" : ""}"><button class="sortHead${key === col ? " sorted" : ""}" data-sort="${col}" data-tip="${pvEsc(tip)}"><span class="headLong">${long}</span><span class="headShort">${brief}</span>${key === col ? arrow : ""}</button></th>`
 }).join("")
 if(!rows.length){ return `${pvSummaryHtml(data, s, 0)}<p class="pvEmpty">Nobody matches those filters.</p>` }
+// The WAR column carries a bar: each player against the best one listed.
+const top = rows.reduce((m, p) => Math.max(m, Number(p.war) || 0), 0.01)
+const bar = p => `<span class="cellBar" style="--v:${(Math.max(0, Number(p.war) || 0) / top).toFixed(3)}"></span>`
 const body = rows.slice(0, s.limit).map((p, i) => `<tr>
 <td><span class="statWho pvWho"><span class="rankNo">${i + 1}</span><span class="rankWho"><b>${pvEsc(p.name)}</b><small>${pvLogo(p.team)} ${pvEsc(pvTeam(p.team))} · ${pvEsc(p.pos)}${pvYear(p.exp) ? ` · ${pvYear(p.exp)}` : ""}</small></span></span></td>
-${columns.map(([col, , , digits]) => `<td class="num${col === "war" ? " pvWar" : ""}${PV_NARROW_HIDE.includes(col) ? " pvWide" : ""}">${col === "war" ? `<b>${pvNumber(p[col], digits)}</b>` : pvNumber(p[col], digits)}</td>`).join("")}
+${columns.map(([col, , , digits]) => `<td class="num${col === "war" ? " pvWar" : ""}${PV_NARROW_HIDE.includes(col) ? " pvWide" : ""}">${col === "war" ? `${bar(p)}<b>${pvNumber(p[col], digits)}</b>` : pvNumber(p[col], digits)}</td>`).join("")}
 </tr>`).join("")
 const more = rows.length > s.limit ? `<button class="tabButton pvMore" data-pv-more="1">Show all ${rows.length}</button>` : ""
 return `${pvSummaryHtml(data, s, rows.length)}<div class="scrollbox statTableBox"><table class="statTable pvTable"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>${more}`

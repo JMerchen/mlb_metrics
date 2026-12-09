@@ -143,9 +143,12 @@ if(!rows.length){ return `${mwSummaryHtml(data, 0)}<p class="pvEmpty">Nobody mat
 const arrow = s.dir < 0 ? " ▼" : " ▲"
 const head = `<th><button class="sortHead${key === "name" ? " sorted" : ""}" data-sort="name">Player${key === "name" ? arrow : ""}</button></th>`
 + columns.map(([col, label, short, , tip]) => `<th class="num${MW_NARROW_HIDE.includes(col) ? " pvWide" : ""}"><button class="sortHead${key === col ? " sorted" : ""}" data-sort="${col}" data-tip="${mwEsc(tip)}"><span class="headLong">${label}</span><span class="headShort">${short}</span>${key === col ? arrow : ""}</button></th>`).join("")
+// The WAR column carries a bar: each player against the best one listed.
+const top = rows.reduce((m, p) => Math.max(m, Number(p.war) || 0), 0.01)
+const bar = p => `<span class="cellBar" style="--v:${(Math.max(0, Number(p.war) || 0) / top).toFixed(3)}"></span>`
 const body = rows.slice(0, s.limit).map((p, i) => `<tr>
 <td><span class="statWho pvWho"><span class="rankNo">${i + 1}</span><span class="rankWho"><b>${mwEsc(p.name)}</b><small>${mwLogo(p.team)} ${mwEsc(mwTeam(p.team))} · ${mwEsc(p.pos)}${p.age ? ` · age ${mwEsc(p.age)}` : ""}</small></span></span></td>
-${columns.map(([col, , , digits]) => `<td class="num${col === "war" ? " pvWar" : ""}${MW_NARROW_HIDE.includes(col) ? " pvWide" : ""}">${col === "war" ? `<b>${mwNumber(p[col], digits)}</b>` : mwNumber(p[col], digits)}</td>`).join("")}
+${columns.map(([col, , , digits]) => `<td class="num${col === "war" ? " pvWar" : ""}${MW_NARROW_HIDE.includes(col) ? " pvWide" : ""}">${col === "war" ? `${bar(p)}<b>${mwNumber(p[col], digits)}</b>` : mwNumber(p[col], digits)}</td>`).join("")}
 </tr>`).join("")
 const more = rows.length > s.limit ? `<button class="tabButton pvMore" data-mw-more="1">Show all ${rows.length}</button>` : ""
 return `${mwSummaryHtml(data, rows.length)}<div class="scrollbox statTableBox"><table class="statTable pvTable"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>${more}`

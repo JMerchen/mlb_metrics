@@ -909,21 +909,40 @@ const reportNote = report === "after"
 ? `<div class="reportNote"><b>After the final injury report</b>${changed ? ` &middot; before it: ${teamName(p.before_report_winner, "nfl")} ${pct0(p.before_report_probability)}` : ""}</div>`
 : `<div class="reportNote"><b>Before the final injury report</b></div>`
 
+// The numbers under the case, as three small tiles instead of a run of
+// sentences: the spread, how the margin is likely to land, the total.
+const spread = spreadInfo(p, "nfl")
+const marginLine = rangeLines.find(line => line.startsWith("Margin")) || ""
+const [marginHalf, marginMost] = marginLine.replace(/^Margin: /, "").split("; ")
+const totalWide = rangeLines.find(line => !line.startsWith("Margin")) || ""
+const total = totalPointsText(p).replace(/^Total points: we say /, "").split("&nbsp;&middot; ")
+const sentence = t => t ? t.charAt(0).toUpperCase() + t.slice(1) : ""
+const tiles = [
+spread ? `<div class="mcTile"><div class="mcLabel">Spread</div>
+<div class="mcValue">${spread.ours === "it even" ? "Even" : sentence(spread.ours)}</div>
+<div class="mcSub">Vegas has ${spread.vegas}${spread.side ? ` &middot; our side: ${spread.side} ${spread.sideLine}${({win: ", covered", loss: ", didn't cover", push: ", push"})[spread.result] || ""}` : ""} ${spreadBetBadgeHtml(p, "nfl")}</div>
+${spreadBet(p, "nfl") || p.spread_bet_held ? `<div class="mcSub">${spreadNote(p, "nfl")}</div>` : ""}</div>` : "",
+marginHalf ? `<div class="mcTile"><div class="mcLabel">Likely margin</div>
+<div class="mcValue">${sentence(marginHalf.replace(/^half the time /, ""))}</div>
+<div class="mcSub">Half the time it lands there${marginMost ? `; ${marginMost}` : ""}.</div></div>` : "",
+totalPointsText(p) ? `<div class="mcTile"><div class="mcLabel">Total points</div>
+<div class="mcValue">${total[0]} ${totalLeanBadgeHtml(p)}</div>
+<div class="mcSub">${total[1] ? `${total[1]} &middot; ` : ""}half the time it lands in our range${totalWide ? `; ${totalWide.charAt(0).toLowerCase() + totalWide.slice(1)}` : ""}.</div></div>` : "",
+].join("")
+
 return `
-<div class="pickCard ${p.status} report-${report}${betAdvised ? " recommended" : ""}">
-<div class="pickName">${matchup}</div>
-<div class="pickProb">We say ${pick} ${pct0(p.predicted_probability)}${vegas ? ` &middot; Vegas ${vegas}` : ""}</div>
+<div class="pickCard matchCard ${p.status} report-${report}${betAdvised ? " recommended" : ""}">
+<div class="mcHead"><div class="pickName">${matchup}</div><div class="pickStatus mcStatus">${statusLabels[p.status] || p.status}</div></div>
+<div class="mcHero">
+<div class="mcFig"><b>${pct0(p.predicted_probability)}</b><span>${pick} to win${vegas ? ` &middot; Vegas ${vegas}` : ""}</span></div>
+${pickBarHtml(p, "nfl")}
+</div>
 ${trackRecordNote(p, confidence) ? `<div class="pickNote">${trackRecordNote(p, confidence)}</div>` : ""}
 ${pickReasonsHtml(p, "nfl")}
 ${injuryLineHtml(p, "nfl")}
-${spreadText(p, "nfl") ? `<div class="pickProb">${spreadText(p, "nfl")} ${spreadBetBadgeHtml(p, "nfl")}</div>` : ""}
-${spreadText(p, "nfl") && (spreadBet(p, "nfl") || p.spread_bet_held) ? `<div class="pickNote">${spreadNote(p, "nfl")}</div>` : ""}
-${rangeLines.filter(line => line.startsWith("Margin")).map(line => `<div class="pickNote">${line}</div>`).join("")}
-${totalPointsText(p) ? `<div class="pickProb">${totalPointsText(p)} ${totalLeanBadgeHtml(p)}</div>` : ""}
-${totalPointsText(p) ? rangeLines.filter(line => !line.startsWith("Margin")).map(line => `<div class="pickNote">Half the time it lands in that range; ${line.charAt(0).toLowerCase() + line.slice(1)}.</div>`).join("") : ""}
+${tiles ? `<div class="mcTiles">${tiles}</div>` : ""}
 ${teamEpaHtml(p, "nfl")}
 ${reportNote}
-<div class="pickStatus">${statusLabels[p.status] || p.status}</div>
 ${betLine}
 </div>
 `
