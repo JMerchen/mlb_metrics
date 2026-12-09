@@ -71,10 +71,59 @@ function mlbInitials(name){
 return String(name || "").split(/\s+/).filter(Boolean).map(w => w[0]).slice(0, 2).join("").toUpperCase()
 }
 
+// Out of season MLB swaps every player's headshot for one placeholder - a
+// white home plate on navy stripes (2026-12-02; the faces come back as
+// each player is photographed in spring). A column of identical plates
+// reads as broken, so a headshot that turns out to be the placeholder is
+// dropped and the initials underneath show instead.
+//
+// `data` is the picture drawn into `width` x `height` pixels (RGBA, as a
+// canvas gives it; 8 x 12 is what mlbPictureLoaded uses): the placeholder
+// is navy in all four corners and white in the middle, which no real
+// headshot (a face on a light backdrop) is.
+function mlbIsPlaceholderHeadshot(data, width, height){
+const at = (x, y) => { const i = 4 * (y * width + x); return [data[i], data[i + 1], data[i + 2]] }
+const navy = ([r, g, b]) => r < 70 && b > r + 40 && b > g + 20
+const white = ([r, g, b]) => r > 225 && g > 225 && b > 225
+const mx = Math.floor(width / 2), my = Math.floor(height / 2) - 1
+return navy(at(0, 0)) && navy(at(width - 1, 0)) && navy(at(0, height - 1)) && navy(at(width - 1, height - 1))
+&& (white(at(mx, my)) || white(at(mx - 1, my)) || white(at(mx, my + 1)) || white(at(mx - 1, my + 1)))
+}
+
+// A headshot has loaded: show it, unless it is MLB's placeholder. Reading
+// its pixels needs the picture requested with CORS (the crossorigin
+// attribute; MLB's image server allows any site). A browser that cannot
+// read them just shows the picture.
+function mlbPictureLoaded(img){
+let placeholder = false
+try{
+const canvas = document.createElement("canvas")
+canvas.width = 8
+canvas.height = 12
+const context = canvas.getContext("2d")
+context.drawImage(img, 0, 0, 8, 12)
+placeholder = mlbIsPlaceholderHeadshot(context.getImageData(0, 0, 8, 12).data, 8, 12)
+}catch(e){ placeholder = false }
+if(placeholder){ img.remove() }
+else if(img.parentNode){ img.parentNode.classList.add("loaded") }
+}
+
+// A headshot failed: if it was the CORS request that was refused, ask
+// again the plain way (the picture then shows without the placeholder
+// check); otherwise leave the initials.
+function mlbPictureFailed(img){
+if(img.hasAttribute("crossorigin")){
+img.removeAttribute("crossorigin")
+img.src = img.src
+return
+}
+img.remove()
+}
+
 function mlbAvatar(id, name, size = "md"){
 const url = mlbHeadshotUrl(id)
 return `<span class="mlbAvatar mlbAvatar-${size}" aria-hidden="true"><span>${mlbEsc(mlbInitials(name))}</span>${
-url ? `<img src="${url}" alt="" loading="lazy" onload="this.parentNode.classList.add('loaded')" onerror="this.remove()">` : ""}</span>`
+url ? `<img src="${url}" alt="" loading="lazy" crossorigin="anonymous" onload="mlbPictureLoaded(this)" onerror="mlbPictureFailed(this)">` : ""}</span>`
 }
 
 function mlbLogo(team, size = "sm", onLight = false){
@@ -999,7 +1048,7 @@ window.addEventListener("scroll", hide, { passive: true })
 if (typeof module !== "undefined" && module.exports) {
 module.exports = {
 mlbEsc, mlbNum, mlbPct, mlbTeam, mlbScaleRow, mlbMeter, mlbChanceBar, installVizTips,
-mlbHeadshotUrl, mlbLogoUrl, mlbAvatar, mlbLogo, mlbInitials, mlbIndex, mlbOrdinal, mlbShortDate,
+mlbHeadshotUrl, mlbLogoUrl, mlbIsPlaceholderHeadshot, mlbAvatar, mlbLogo, mlbInitials, mlbIndex, mlbOrdinal, mlbShortDate,
 mlbPercentile, mlbPercentileColor, mlbPercentileRow,
 streakChartHtml, btsPickCardsHtml, btsLogHtml, hitStreakListHtml, bestChancesHtml,
 pitcherVsAverage, pitcherDuelsHtml,
