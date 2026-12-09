@@ -130,11 +130,11 @@ filter:drop-shadow(0 2px 6px rgba(242,169,60,.3));
 
 .brandText h1{line-height:1.05;}
 
-.brandTag{font-size:12.5px;font-weight:500;color:var(--text-dim);}
+.brandTag{font-size:13px;font-weight:500;color:var(--text-dim);}
 
 h1{
 
-font-size:30px;
+font-size:26px;
 
 font-weight:700;
 
@@ -152,7 +152,7 @@ color:var(--accent);
 
 h2{
 
-font-size:19px;
+font-size:18px;
 
 font-weight:600;
 
@@ -164,7 +164,7 @@ letter-spacing:-.005em;
 
 h3{
 
-font-size:16px;
+font-size:15px;
 
 font-weight:600;
 
@@ -262,7 +262,7 @@ padding:9px 10px;
 
 border-bottom:1px solid var(--border);
 
-font-size:12.5px;
+font-size:13px;
 
 white-space:nowrap;
 
@@ -278,7 +278,7 @@ font-weight:600;
 
 text-transform:none;
 
-font-size:12px;
+font-size:13px;
 
 letter-spacing:.03em;
 
@@ -309,7 +309,7 @@ border-radius:var(--radius-sm);
 
 font-family:inherit;
 
-font-size:14px;
+font-size:15px;
 
 transition:border-color .15s ease, background .15s ease;
 
@@ -377,7 +377,7 @@ border-radius:var(--radius-sm);
 
 padding:8px 16px;
 
-font-size:14px;
+font-size:15px;
 
 cursor:pointer;
 
@@ -421,7 +421,7 @@ margin:0;
 
 .pageTabs .tabButton{
 
-font-size:14px;
+font-size:15px;
 
 padding:9px 18px;
 
@@ -455,7 +455,7 @@ flex-shrink:0;
 
 .sportHeading{
 
-font-size:22px;
+font-size:26px;
 
 font-weight:700;
 
@@ -486,7 +486,7 @@ border-top:1px solid var(--border);
 
 color:var(--text-dim);
 
-font-size:14px;
+font-size:15px;
 
 line-height:1.5;
 
@@ -512,7 +512,7 @@ padding:10px 14px;
 
 margin:0 0 16px 0;
 
-font-size:14px;
+font-size:15px;
 
 line-height:1.45;
 
@@ -562,7 +562,7 @@ text-align:center;
 
 .streakStat .value{
 
-font-size:28px;
+font-size:26px;
 
 font-weight:700;
 
@@ -589,7 +589,7 @@ under a stat tile's value - a small font so it reads as supporting detail,
 not a second headline number. */
 .streakStat .sub{
 
-font-size:11px;
+font-size:13px;
 
 color:var(--text-dim);
 
@@ -693,7 +693,7 @@ opacity:.8;
 
 .pickGrade{
 
-font-size:10px;
+font-size:13px;
 
 font-weight:700;
 
@@ -715,7 +715,7 @@ color:var(--accent);
 
 .pickName{
 
-font-size:16px;
+font-size:15px;
 
 font-weight:700;
 
@@ -723,7 +723,7 @@ font-weight:700;
 
 .pickProb{
 
-font-size:12px;
+font-size:13px;
 
 color:var(--text-dim);
 
@@ -733,7 +733,7 @@ margin-top:4px;
 
 .pickStatus{
 
-font-size:11px;
+font-size:13px;
 
 font-weight:600;
 
@@ -803,7 +803,7 @@ white-space:normal;
 
 word-break:break-word;
 
-font-size:12px;
+font-size:13px;
 
 padding:6px;
 
@@ -863,7 +863,7 @@ height:24px;
 
 cursor:pointer;
 
-font-size:14px;
+font-size:15px;
 
 display:flex;
 
@@ -967,7 +967,7 @@ margin-bottom:14px;
 
 .cardTitle{
 
-font-size:20px;
+font-size:18px;
 
 font-weight:bold;
 
@@ -1079,7 +1079,7 @@ overflow-x:auto;
 
 .compareUp{
 
-font-size:10px;
+font-size:12px;
 
 color:#228822;
 
@@ -1091,7 +1091,7 @@ vertical-align:middle;
 
 .compareDown{
 
-font-size:10px;
+font-size:12px;
 
 color:#aa3333;
 
@@ -1163,25 +1163,25 @@ template already relies on these exact names. */
 .wrap{max-width:760px;margin:0 auto;padding:28px 20px 60px;}
 
 .wrap header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px;flex-wrap:wrap;}
-.wrap h1{font-size:22px;font-weight:700;letter-spacing:-.01em;margin:0;}
+.wrap h1{font-size:26px;font-weight:700;letter-spacing:-.01em;margin:0;}
 .asof{font-size:13px;color:var(--text-dim);}
-.subtitle{color:var(--text-dim);font-size:14px;margin:2px 0 22px;max-width:60ch;line-height:1.5;}
+.subtitle{color:var(--text-dim);font-size:15px;margin:2px 0 22px;max-width:60ch;line-height:1.5;}
 
 .stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:22px;}
 .stat{background:var(--bg-raised);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;}
-.stat .btsLabel{font-size:12px;font-weight:600;color:var(--text-dim);margin-bottom:6px;}
-.stat .btsValue{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1;}
-.stat .btsSub{font-size:12px;color:var(--text-dim);margin-top:5px;}
+.stat .btsLabel{font-size:13px;font-weight:600;color:var(--text-dim);margin-bottom:6px;}
+.stat .btsValue{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1;}
+.stat .btsSub{font-size:13px;color:var(--text-dim);margin-top:5px;}
 
 .panel{background:var(--bg-raised);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:18px;overflow:hidden;}
 .panel-head{padding:12px 16px;border-bottom:1px solid var(--border);font-size:15px;font-weight:700;color:var(--text);}
 .picks{display:flex;flex-direction:column;}
 .pick{display:flex;align-items:center;gap:12px;padding:11px 16px;border-bottom:1px solid var(--border);}
 .pick:last-child{border-bottom:none;}
-.pick .rank{font-family:var(--font-mono);font-size:12px;color:var(--text-dim);width:16px;}
+.pick .rank{font-family:var(--font-mono);font-size:13px;color:var(--text-dim);width:16px;}
 .pick .name{font-weight:600;flex:1;min-width:0;}
 .pick .prob{font-size:13px;font-variant-numeric:tabular-nums;color:var(--text-dim);}
-.grade{font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;border:1px solid var(--border-strong);white-space:nowrap;}
+.grade{font-size:13px;font-weight:600;padding:3px 9px;border-radius:20px;border:1px solid var(--border-strong);white-space:nowrap;}
 .grade.btsRecommended{color:var(--success);border-color:var(--success);}
 .grade.btsSpeculative{color:var(--text-dim);}
 
@@ -1196,26 +1196,26 @@ template already relies on these exact names. */
 .game>summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;}
 .game .gameMore::before{content:"";display:inline-block;width:7px;height:7px;border-right:2px solid var(--text-dim);border-bottom:2px solid var(--text-dim);transform:rotate(-45deg);transition:transform .15s;}
 .game[open] .gameMore::before{transform:rotate(45deg);}
-.game .wxPeek{font-size:16px;line-height:1;}
+.game .wxPeek{font-size:15px;line-height:1;}
 .gameDetail{padding:2px 14px 12px 12px;font-size:13px;}
-.gameDetail .total{font-size:12px;color:var(--text-dim);margin-top:6px;}
-.gameDetail .totalNote{font-size:11px;color:var(--text-dim);opacity:.85;}
+.gameDetail .total{font-size:13px;color:var(--text-dim);margin-top:6px;}
+.gameDetail .totalNote{font-size:13px;color:var(--text-dim);opacity:.85;}
 .gameDetail .leanNote{color:var(--text);opacity:1;font-weight:600;}
 .pickWhy{margin-top:10px;}
-.pickWhyHead{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--text-dim);margin-top:6px;}
+.pickWhyHead{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--text-dim);margin-top:6px;}
 .pickWhy ul{list-style:none;margin:2px 0 0;padding:0;font-size:13px;}
 .pickWhy li{position:relative;padding:1px 0 1px 18px;}
 .pickWhy li::before{position:absolute;left:0;font-weight:700;}
 .pickWhy .whyFor li::before{content:"+";color:var(--success);}
 .pickWhy .whyAgainst li::before{content:"−";color:var(--danger);}
-.injuryLine{margin-top:8px;font-size:12px;color:var(--text);}
-.gameDetail .trackNote{margin-top:6px;font-size:12px;}
-.pickCard .pickNote{font-size:12px;color:var(--text-dim);margin-top:4px;}
+.injuryLine{margin-top:8px;font-size:13px;color:var(--text);}
+.gameDetail .trackNote{margin-top:6px;font-size:13px;}
+.pickCard .pickNote{font-size:13px;color:var(--text-dim);margin-top:4px;}
 .pickCard .pickWhy,.pickCard .injuryLine{text-align:left;}
-.trackRecord{width:auto;min-width:min(100%,520px);border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;margin:0 0 18px;}
+.trackRecord{width:auto;min-width:min(100%,520px);border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;margin:0 0 18px;}
 .trackRecord th,.trackRecord td{padding:6px 10px 6px 0;text-align:right;border-bottom:1px solid var(--border);}
 .trackRecord th:first-child,.trackRecord td:first-child{text-align:left;}
-.trackRecord th{font-size:12px;color:var(--text-dim);font-weight:600;}
+.trackRecord th{font-size:13px;color:var(--text-dim);font-weight:600;}
 /* The cross tab: our confidence down the side, Vegas's across the top. */
 .crossTab{min-width:0;}
 /* (No sticky, raised header here: it is a short table with headers on two sides.) */
@@ -1226,10 +1226,10 @@ template already relies on these exact names. */
 .crossTab th[scope="row"],.crossTab th.corner{text-align:left;padding-left:0;}
 .crossTab th[scope="row"]{font-size:13px;color:var(--text);font-weight:600;}
 @media (max-width:600px){
-.crossTab{font-size:12px;width:100%;}
+.crossTab{font-size:13px;width:100%;}
 .crossTab th,.crossTab td{padding:6px 2px;}
-.crossTab th{font-size:11px;}
-.crossTab th[scope="row"]{font-size:12px;}
+.crossTab th{font-size:13px;}
+.crossTab th[scope="row"]{font-size:13px;}
 }
 .crossTab th.over{border-bottom:none;padding-bottom:0;font-weight:500;}
 .crossTab td.same{background:color-mix(in srgb,var(--accent) 12%,transparent);}
@@ -1237,9 +1237,9 @@ template already relies on these exact names. */
 .crossTab td.all{border-left:1px solid var(--border);}
 .crossTab tr.all td,.crossTab tr.all th{border-top:1px solid var(--text-dim);}
 .gameWeather{display:flex;align-items:center;gap:8px;margin-top:10px;color:var(--text);}
-.gameWeather .wxIcon{font-size:24px;line-height:1;}
+.gameWeather .wxIcon{font-size:26px;line-height:1;}
 .pickBar{margin-top:4px;}
-.pickBarLabels{display:flex;justify-content:space-between;font-size:12px;color:var(--text-dim);margin-bottom:4px;}
+.pickBarLabels{display:flex;justify-content:space-between;font-size:13px;color:var(--text-dim);margin-bottom:4px;}
 .pickBarLabels b{color:var(--text);font-weight:600;}
 .pickBarTrack{position:relative;display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--border);}
 .pickBarTrack .pickBarAway,.pickBarTrack .pickBarHome{display:block;height:100%;background:var(--text-dim);opacity:.35;}
@@ -1247,25 +1247,25 @@ template already relies on these exact names. */
 .pickBarTrack .picked{background:var(--accent);opacity:1;}
 .pickBarTrack .pickBarAway{border-right:2px solid var(--bg-card);}
 .pickBarVegas{position:absolute;top:-1px;bottom:-1px;width:3px;margin-left:-1.5px;background:var(--text);border-radius:1px;}
-.pickBarKey{font-size:11px;color:var(--text-dim);margin-top:3px;}
+.pickBarKey{font-size:13px;color:var(--text-dim);margin-top:3px;}
 .game .btsMatchup{flex:1;min-width:0;font-size:13px;}
 .game .btsMatchup .away{color:var(--text-dim);}
 .game .btsMatchup .winner{font-weight:700;color:var(--on-accent);background:var(--accent);padding:1px 7px;border-radius:4px;}
 .game .prob{font-size:13px;color:var(--text-dim);font-variant-numeric:tabular-nums;white-space:nowrap;}
 .game .prob b{color:var(--text);font-weight:600;}
 .game .prob .mkt{opacity:.75;}
-.game .prob .total{display:block;font-size:12px;opacity:.75;}
-.epaTable{width:100%;margin:6px 0 4px;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums;}
+.game .prob .total{display:block;font-size:13px;opacity:.75;}
+.epaTable{width:100%;margin:6px 0 4px;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;}
 .epaTable th,.epaTable td{padding:2px 4px 2px 0;text-align:right;border:none;background:none;text-transform:none;letter-spacing:0;font-weight:400;}
 .epaTable th:first-child,.epaTable td:first-child{text-align:left;}
-.epaTable th{color:var(--text-dim);font-size:11px;}
-.epaTable .epaRank{color:var(--text-dim);font-size:11px;}
+.epaTable th{color:var(--text-dim);font-size:13px;}
+.epaTable .epaRank{color:var(--text-dim);font-size:13px;}
 .unitsTable td,.unitsTable th{text-align:right;font-variant-numeric:tabular-nums;}
 .unitsTable td:nth-child(-n+2),.unitsTable th:nth-child(-n+2){text-align:left;}
-.unitsTable .unitOpp{color:var(--text-dim);font-size:12px;}
+.unitsTable .unitOpp{color:var(--text-dim);font-size:13px;}
 .unitsTable td:first-child,.unitsTable th:first-child{position:sticky;left:0;z-index:1;background:var(--bg-card);}
 #nflTeamUnitsTable,#nflUnitByes{padding-left:0;padding-right:0;}
-.unitToggles{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 12px;font-size:14px;}
+.unitToggles{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 12px;font-size:15px;}
 .unitToggles label{display:flex;align-items:center;gap:6px;cursor:pointer;}
 .unitToggles input{accent-color:var(--accent);width:16px;height:16px;}
 .matchupCard .epaTable td.unitStrong{color:var(--success);font-weight:600;}
@@ -1274,13 +1274,13 @@ template already relies on these exact names. */
 .unitsTable td.unitWeak{color:var(--danger);font-weight:600;}
 /* A confidence range or other detail inside a table cell. */
 td .dim{color:var(--text-dim);font-size:.9em;}
-.leanBadge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;white-space:nowrap;color:var(--on-accent);background:var(--accent);}
+.leanBadge{font-size:13px;font-weight:700;padding:3px 9px;border-radius:20px;white-space:nowrap;color:var(--on-accent);background:var(--accent);}
 .leanBadge.lean-loss{background:var(--text-dim);}
 .leanBadge.lean-push{background:var(--border);color:var(--text);}
 .leanBadge.lean-side{background:var(--text);color:var(--bg);}
 .leanBadge.lean-side.lean-loss{background:var(--text-dim);}
 .leanBadge.lean-held{background:none;border:1px dashed var(--text-dim);color:var(--text-dim);}
-.bet-badge{font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;border:1px solid var(--accent);color:var(--accent);white-space:nowrap;}
+.bet-badge{font-size:13px;font-weight:600;padding:3px 9px;border-radius:20px;border:1px solid var(--accent);color:var(--accent);white-space:nowrap;}
 .empty-note{padding:14px 16px;color:var(--text-dim);font-size:13px;line-height:1.5;}
 
 /* Phones. Until now the stylesheet had no breakpoints, so a phone got the
@@ -1296,12 +1296,12 @@ of wrapping. */
 .siteHeader{gap:10px;padding:12px 0 12px;margin-bottom:14px;}
 .brandRow{gap:10px;}
 .brandBadge{width:36px;height:36px;}
-h1{font-size:20px;}
-.brandTag{font-size:11.5px;}
+h1{font-size:18px;}
+.brandTag{font-size:13px;}
 .pageTabs{display:flex;flex-wrap:nowrap;overflow-x:auto;width:100%;gap:6px;-webkit-overflow-scrolling:touch;}
 .tabButton{padding:7px 12px;font-size:13px;}
 /* Small enough that all four site tabs fit a 390px screen. */
-.pageTabs .tabButton{flex:0 0 auto;padding:6px 10px;font-size:12.5px;}
+.pageTabs .tabButton{flex:0 0 auto;padding:6px 10px;font-size:13px;}
 .pageTabs .navLong{display:none;}
 
 /* Paired tables stack. */
@@ -1311,14 +1311,14 @@ h1{font-size:20px;}
 /* Two tiles per row, tighter. */
 .streakStats{gap:10px;}
 .streakStat{flex:1 1 calc(50% - 5px);min-width:0;padding:12px 10px;}
-.streakStat .value{font-size:22px;}
+.streakStat .value{font-size:26px;}
 
 /* Pick cards full width. */
 .todaysPicks{gap:10px;}
 .pickCard{flex:1 1 100%;min-width:0;}
 
 /* Denser tables; they still scroll sideways inside their box. */
-td,th{padding:7px 8px;font-size:12px;}
+td,th{padding:7px 8px;font-size:13px;}
 .scrollbox{padding:2px 6px;}
 
 .statusNote{font-size:13px;}
@@ -1374,6 +1374,7 @@ above applies. */
 --on-accent:#1a1206;
 }
 :root[data-mode="basic"] .deep-only{display:none !important;}
+:root[data-mode="deep"] .basic-only{display:none !important;}
 .modeSwitch{display:inline-flex;margin-left:auto;border:1px solid var(--border-strong);border-radius:999px;padding:2px;background:var(--bg-raised);}
 .modeSwitch button{font:600 12px var(--font);color:var(--text-dim);background:none;border:0;border-radius:999px;padding:5px 12px;cursor:pointer;}
 .modeSwitch button.active{background:var(--accent);color:var(--on-accent);}
@@ -1385,37 +1386,37 @@ above applies. */
 --prop-mid:#383835;
 --prop-other:#5b6270;
 }
-.propControls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 14px;font-size:14px;}
+.propControls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 14px;font-size:15px;}
 .propViewSwitch{display:inline-flex;gap:6px;margin-left:auto;}
 .propViewSwitch .tabButton{padding:6px 14px;}
 
 .leanChart{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:12px 16px 10px;margin:0 0 16px;}
-.leanAxis{display:grid;grid-template-columns:minmax(120px,32%) 1fr 92px;gap:10px;font-size:11px;color:var(--text-dim);margin-bottom:4px;}
+.leanAxis{display:grid;grid-template-columns:minmax(120px,32%) 1fr 92px;gap:10px;font-size:13px;color:var(--text-dim);margin-bottom:4px;}
 .leanAxisScale{display:flex;justify-content:space-between;white-space:nowrap;}
 .leanRow{display:grid;grid-template-columns:minmax(120px,32%) 1fr 92px;align-items:center;gap:10px;padding:5px 0;color:var(--text);text-decoration:none;border-radius:var(--radius-sm);}
 .leanRow:hover,.leanRow:focus-visible{background:var(--bg-hover);outline:none;}
 .leanName{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.leanStat{color:var(--text-dim);font-size:12px;}
+.leanStat{color:var(--text-dim);font-size:13px;}
 .leanTrack,.whyMeter{position:relative;height:12px;}
 .leanMid{position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--border-strong);}
 .leanBar{position:absolute;top:0;bottom:0;}
 .leanOver{background:var(--prop-over);border-radius:0 4px 4px 0;}
 .leanUnder{background:var(--prop-under);border-radius:4px 0 0 4px;}
-.leanValue{font-size:12px;color:var(--text-dim);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.leanValue{font-size:13px;color:var(--text-dim);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
 
 .propCards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;}
 .propCard{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px 12px;scroll-margin-top:16px;}
 .propCard:target{border-color:var(--border-strong);box-shadow:0 0 0 2px var(--border-strong);}
 .propCardHead{display:flex;align-items:baseline;gap:8px;}
-.propRank{color:var(--text-dim);font-size:12px;font-variant-numeric:tabular-nums;}
+.propRank{color:var(--text-dim);font-size:13px;font-variant-numeric:tabular-nums;}
 .propWho{flex:1;min-width:0;font-size:15px;}
-.propMeta{display:block;color:var(--text-dim);font-size:12px;font-weight:400;}
-.propLean{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--text);border:1px solid var(--border-strong);border-radius:999px;padding:2px 10px 2px 8px;white-space:nowrap;}
+.propMeta{display:block;color:var(--text-dim);font-size:13px;font-weight:400;}
+.propLean{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--text);border:1px solid var(--border-strong);border-radius:999px;padding:2px 10px 2px 8px;white-space:nowrap;}
 .propLean i{width:8px;height:8px;border-radius:50%;display:inline-block;}
 .propLeanOver i{background:var(--prop-over);}
 .propLeanUnder i{background:var(--prop-under);}
-.propStat{color:var(--text-dim);font-size:12px;margin-top:8px;}
-.propHeadline{margin:2px 0 6px;font-size:14px;line-height:1.4;}
+.propStat{color:var(--text-dim);font-size:13px;margin-top:8px;}
+.propHeadline{margin:2px 0 6px;font-size:15px;line-height:1.4;}
 .propHeadline b{font-size:18px;}
 .propStrip{display:block;width:100%;height:auto;margin:-4px 0 0;}
 .propStrip .stripAverage{stroke:var(--text-dim);stroke-width:1;opacity:.6;}
@@ -1427,17 +1428,17 @@ above applies. */
 .propStrip .dotOther{fill:var(--prop-other);stroke:var(--bg-card);stroke-width:2;}
 .propStrip .stripDot{cursor:default;outline:none;}
 .propStrip .stripDot:hover circle:last-child,.propStrip .stripDot:focus circle:last-child{r:6;}
-.propStrip .stripTick{fill:var(--text-dim);font-size:10px;font-family:var(--font);}
+.propStrip .stripTick{fill:var(--text-dim);font-size:12px;font-family:var(--font);}
 .propCleared{margin:2px 0 8px;font-size:13px;color:var(--text-dim);}
 .propCleared b{color:var(--text);font-weight:600;}
-.propKey{display:inline-flex;align-items:center;gap:5px;margin-left:6px;font-size:11px;}
+.propKey{display:inline-flex;align-items:center;gap:5px;margin-left:6px;font-size:13px;}
 .propKey i{display:inline-block;width:16px;height:0;margin-left:6px;}
 .propKey .keyProjection{border-top:2px dashed;}
 .propKey .keyOver{border-color:var(--prop-over);}
 .propKey .keyUnder{border-color:var(--prop-under);}
 .propKey .keyAverage{border-top:1px solid var(--text-dim);}
 .propWhy{list-style:none;margin:0;padding:8px 0 0;border-top:1px solid var(--border);display:grid;gap:6px;}
-.propWhy li{display:grid;grid-template-columns:56px 1fr;gap:10px;align-items:center;font-size:12.5px;line-height:1.35;}
+.propWhy li{display:grid;grid-template-columns:56px 1fr;gap:10px;align-items:center;font-size:13px;line-height:1.35;}
 .propWhy li > span:only-child{grid-column:2;}
 .whyMeter{height:8px;}
 @media (max-width:700px){
@@ -1475,9 +1476,9 @@ above applies. */
 .mlbLogo-lg{width:60px;height:60px;font-size:18px;}
 
 .vizCard{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin:0 0 16px;}
-.vizHead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:12px;font-size:14px;}
+.vizHead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:12px;font-size:15px;}
 .vizSub{font-size:13px;color:var(--text-dim);flex-basis:100%;}
-.vizKey{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:12px;color:var(--text-dim);font-weight:400;}
+.vizKey{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:13px;color:var(--text-dim);font-weight:400;}
 .vizKey i{display:inline-block;margin-left:8px;}
 .vizKey .keyBar{width:10px;height:10px;border-radius:2px;background:var(--mlb-better);}
 .vizKey .keyReset{width:8px;height:8px;border-radius:50%;background:var(--mlb-worse);}
@@ -1485,7 +1486,7 @@ above applies. */
 .vizKey .keyWorse{width:10px;height:10px;border-radius:2px;background:var(--mlb-worse);}
 .vizKey .keyTick{width:2px;height:12px;background:var(--text);}
 .vizKey .keyDot{width:9px;height:9px;border-radius:50%;background:var(--mlb-better);}
-.vizTip{position:absolute;z-index:50;display:none;max-width:280px;background:var(--bg);border:1px solid var(--border-strong);border-radius:var(--radius-sm);padding:6px 10px;font-size:12.5px;line-height:1.4;color:var(--text);pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.4);}
+.vizTip{position:absolute;z-index:50;display:none;max-width:280px;background:var(--bg);border:1px solid var(--border-strong);border-radius:var(--radius-sm);padding:6px 10px;font-size:13px;line-height:1.4;color:var(--text);pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.4);}
 .dim{color:var(--text-dim);}
 .srOnly{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
 [data-tip]:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
@@ -1496,24 +1497,24 @@ above applies. */
 .streakCol{position:relative;flex:1 1 0;min-width:0;display:flex;align-items:flex-end;outline-offset:0;}
 .streakCol:hover .streakBar{filter:brightness(1.3);}
 .streakBar{position:relative;width:100%;background:var(--mlb-better);border-radius:3px 3px 0 0;}
-.streakLabel{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:3px;font-size:11px;font-weight:600;color:var(--text);white-space:nowrap;}
+.streakLabel{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:3px;font-size:12px;font-weight:600;color:var(--text);white-space:nowrap;}
 .streakCol:last-child .streakLabel{left:auto;right:0;transform:none;}
 .streakReset{position:absolute;left:50%;bottom:-9px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--mlb-worse);}
 .streakGrid{position:absolute;left:0;right:0;border-top:1px solid var(--border);}
-.streakGrid i{position:absolute;left:-24px;top:-8px;width:18px;text-align:right;font-style:normal;font-size:10px;color:var(--text-dim);}
+.streakGrid i{position:absolute;left:-24px;top:-8px;width:18px;text-align:right;font-style:normal;font-size:12px;color:var(--text-dim);}
 .streakTicks{position:relative;height:16px;margin:14px 0 0 24px;}
 .vegasPlot + .streakTicks{margin:6px 34px 0 0;}
-.streakTick{position:absolute;top:0;font-size:11px;color:var(--text-dim);}
+.streakTick{position:absolute;top:0;font-size:12px;color:var(--text-dim);}
 
 /* Beat the Streak pick cards and day log. */
 .playerPicks{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-bottom:10px;}
 .playerPick{display:flex;gap:14px;align-items:center;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;}
 .playerPickBody{min-width:0;display:grid;gap:4px;justify-items:start;}
-.playerPickName{font-size:17px;font-weight:700;}
+.playerPickName{font-size:18px;font-weight:700;}
 .playerPickTeam{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text-dim);}
 .playerPickChance{font-size:13px;color:var(--text-dim);}
-.playerPickChance b{font-size:20px;color:var(--text);}
-.resultChip{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;border:1px solid var(--border-strong);border-radius:999px;padding:2px 10px;color:var(--text);}
+.playerPickChance b{font-size:18px;color:var(--text);}
+.resultChip{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;border:1px solid var(--border-strong);border-radius:999px;padding:2px 10px;color:var(--text);}
 .resultGood{color:var(--success);}
 .resultBad{color:var(--danger);}
 .resultNeutral{color:var(--text-dim);}
@@ -1523,10 +1524,10 @@ above applies. */
 .logPicks{display:flex;flex-wrap:wrap;gap:6px 14px;min-width:0;}
 .logPick{display:inline-flex;align-items:center;gap:6px;font-size:13px;min-width:0;}
 .logName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.logWeak{font-size:10px;color:var(--text-dim);border:1px solid var(--border-strong);border-radius:999px;padding:0 6px;}
+.logWeak{font-size:12px;color:var(--text-dim);border:1px solid var(--border-strong);border-radius:999px;padding:0 6px;}
 .logEmpty{font-size:13px;color:var(--text-dim);}
-.resultIcon{font-weight:700;font-size:14px;}
-.logStreak{font-size:12px;text-align:right;color:var(--text-dim);font-variant-numeric:tabular-nums;}
+.resultIcon{font-weight:700;font-size:15px;}
+.logStreak{font-size:13px;text-align:right;color:var(--text-dim);font-variant-numeric:tabular-nums;}
 .logStreakReset{color:var(--text);}
 .showMore{margin:4px 0 0;}
 .logButtons{display:flex;gap:8px;flex-wrap:wrap;}
@@ -1536,11 +1537,11 @@ above applies. */
 .rankRow{display:grid;grid-template-columns:20px 34px minmax(0,1fr) minmax(70px,32%) 58px;align-items:center;gap:10px;padding:6px 8px;border-radius:var(--radius-sm);}
 .rankRow:nth-child(odd){background:var(--bg-raised);}
 .rankRow:hover{background:var(--bg-hover);}
-.rankNo{font-size:12px;color:var(--text-dim);text-align:right;font-variant-numeric:tabular-nums;}
+.rankNo{font-size:13px;color:var(--text-dim);text-align:right;font-variant-numeric:tabular-nums;}
 .rankWho{display:grid;min-width:0;}
-.rankWho b{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.rankWho small{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--text-dim);white-space:nowrap;overflow:hidden;}
-.rankValue{font-size:14px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums;}
+.rankWho b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.rankWho small{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--text-dim);white-space:nowrap;overflow:hidden;}
+.rankValue{font-size:15px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums;}
 .pips{display:flex;flex-wrap:wrap;gap:3px;}
 .pips i{width:8px;height:8px;border-radius:50%;background:var(--success);}
 .chanceTrack{position:relative;display:block;height:10px;border-radius:5px;background:var(--bg-hover);}
@@ -1565,7 +1566,7 @@ above applies. */
 .splitDot{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;transform:translate(-50%,-50%);border:2px solid var(--bg-card);}
 .profileGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:6px 32px;}
 .profileGroup{margin-bottom:8px;}
-.profileGroupTitle{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-dim);margin:8px 0 4px;padding-bottom:4px;border-bottom:1px solid var(--border);}
+.profileGroupTitle{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-dim);margin:8px 0 4px;padding-bottom:4px;border-bottom:1px solid var(--border);}
 .profileGroupTitle .vizKey{text-transform:none;letter-spacing:0;}
 
 /* Player lookup. */
@@ -1575,21 +1576,21 @@ above applies. */
 .playerChoice{display:inline-flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border-radius:999px;}
 .playerChoice small{color:var(--text-dim);}
 .playerCardHead{display:flex;gap:18px;align-items:center;margin-bottom:12px;}
-.teamHeadName{font-size:22px;font-weight:700;}
+.teamHeadName{font-size:26px;font-weight:700;}
 .teamHeadMeta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--text-dim);margin-top:2px;}
 .factChips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
-.factChip{font-size:12.5px;border:1px solid var(--border-strong);border-radius:999px;padding:3px 10px;color:var(--text-dim);}
+.factChip{font-size:13px;border:1px solid var(--border-strong);border-radius:999px;padding:3px 10px;color:var(--text-dim);}
 .factChip b{color:var(--text);}
 
 /* Starting pitcher duels. */
 .duelCards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;}
 .duelCard{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:grid;gap:10px;}
-.duelTitle{display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px;}
+.duelTitle{display:flex;align-items:center;gap:6px;font-weight:700;font-size:15px;}
 .duelTitle span{color:var(--text-dim);font-weight:400;}
 .duelSide{display:flex;gap:12px;align-items:center;}
 .duelWho{display:grid;gap:2px;min-width:0;flex:1;}
-.duelWho small{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--text-dim);}
-.duelStat{display:grid;gap:6px;font-size:12.5px;color:var(--text-dim);margin-top:2px;}
+.duelWho small{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--text-dim);}
+.duelStat{display:grid;gap:6px;font-size:13px;color:var(--text-dim);margin-top:2px;}
 .duelStat b{color:var(--text);}
 .duelStat .mlbMeter{width:160px;height:8px;}
 
@@ -1602,25 +1603,25 @@ above applies. */
 .gameTeam span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .gameHome{justify-content:flex-end;text-align:right;}
 .gamePicked{color:var(--text);font-weight:700;}
-.gameAt{font-size:12px;color:var(--text-dim);}
+.gameAt{font-size:13px;color:var(--text-dim);}
 .winSplit{position:relative;display:flex;gap:2px;height:26px;margin-top:14px;}
-.winSeg{display:flex;align-items:center;padding:0 8px;background:var(--bg-hover);font-size:12px;color:var(--text-dim);overflow:hidden;}
+.winSeg{display:flex;align-items:center;padding:0 8px;background:var(--bg-hover);font-size:13px;color:var(--text-dim);overflow:hidden;}
 .winSeg:first-child{border-radius:6px 0 0 6px;}
 .winSeg:nth-child(2){border-radius:0 6px 6px 0;justify-content:flex-end;}
 .winSegPicked{background:var(--accent);color:var(--on-accent);}
 .winVegas{position:absolute;top:-6px;bottom:-4px;width:2px;margin-left:-1px;background:var(--text);}
-.winVegas i{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-style:normal;font-size:10px;color:var(--text-dim);white-space:nowrap;}
+.winVegas i{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-style:normal;font-size:12px;color:var(--text-dim);white-space:nowrap;}
 .gameSay{font-size:13px;color:var(--text-dim);}
 .gameSay b{color:var(--text);}
 .gameFoot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
-.gameBet{font-size:12px;font-weight:600;color:var(--accent);}
+.gameBet{font-size:13px;font-weight:600;color:var(--accent);}
 .vizPair{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:0 16px;}
 .vegasPlot{position:relative;height:170px;margin-right:34px;}
 .vegasPlot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;}
 .vegasLine{fill:none;stroke:var(--mlb-better);stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round;}
 .vegasZero{stroke:var(--border-strong);stroke-width:1;vector-effect:non-scaling-stroke;}
-.vegasZeroLabel{position:absolute;right:0;transform:translateY(4px);font-size:11px;color:var(--text-dim);}
-.vegasEnd{position:absolute;right:-34px;width:30px;transform:translateY(-50%);font-size:12px;font-weight:700;color:var(--text);}
+.vegasZeroLabel{position:absolute;right:0;transform:translateY(4px);font-size:13px;color:var(--text-dim);}
+.vegasEnd{position:absolute;right:-34px;width:30px;transform:translateY(-50%);font-size:13px;font-weight:700;color:var(--text);}
 .vegasHit{position:absolute;top:0;bottom:0;}
 .vegasDot{position:absolute;display:none;width:10px;height:10px;border-radius:50%;background:var(--mlb-better);border:2px solid var(--bg-card);transform:translate(-50%,-50%);pointer-events:none;}
 .bucketRow{display:grid;grid-template-columns:minmax(110px,34%) 1fr 84px;align-items:center;gap:12px;padding:7px 0;}
@@ -1656,12 +1657,12 @@ above applies. */
 .profileGrid{grid-template-columns:1fr;}
 .playerCardHead{gap:12px;}
 .mlbAvatar-xl{width:80px;height:80px;}
-.teamHeadName{font-size:19px;}
+.teamHeadName{font-size:18px;}
 .streakPlot{height:120px;}
 }
 #teamResult{display:block;overflow:visible;}
 .pctScaleRow{padding:0 0 2px;}
-.pctScaleInner{display:flex;justify-content:space-between;margin:0 11px;font-size:10.5px;color:var(--text-dim);}
+.pctScaleInner{display:flex;justify-content:space-between;margin:0 11px;font-size:13px;color:var(--text-dim);}
 .pctPair{display:inline-flex;align-items:center;gap:4px;margin-left:10px;}
 .teamCompare .profileGrid{grid-template-columns:repeat(auto-fit,minmax(440px,1fr));}
 .teamProfile .vizSub{margin:-4px 0 4px;}
@@ -1698,14 +1699,14 @@ above applies. */
 .statTable thead th{position:sticky;top:0;z-index:1;background:var(--bg-raised);}
 .statTable th.num,.statTable td.num{text-align:right;}
 .statTable td{vertical-align:middle;font-size:13px;}
-.sortHead{all:unset;cursor:pointer;color:var(--text-dim);font-weight:600;font-size:12.5px;white-space:nowrap;}
+.sortHead{all:unset;cursor:pointer;color:var(--text-dim);font-weight:600;font-size:13px;white-space:nowrap;}
 .sortHead:hover,.sortHead.sorted{color:var(--text);}
 .sortHead:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
 .statWho{display:grid;grid-template-columns:20px 34px minmax(0,1fr);align-items:center;gap:10px;}
 .statBar{display:inline-grid;grid-template-columns:72px 40px;align-items:center;gap:8px;}
 .statBar b{font-weight:600;text-align:right;}
 .statTable td.num b{font-weight:600;}
-.adjNote{display:block;font-size:10.5px;color:var(--text-dim);font-variant-numeric:tabular-nums;}
+.adjNote{display:block;font-size:13px;color:var(--text-dim);font-variant-numeric:tabular-nums;}
 .hitterViewSwitch{margin:0 0 12px;}
 
 /* ---- MLB Stats page: team schedules on a paper sheet ----
@@ -1713,7 +1714,7 @@ above applies. */
    the margin. Picking a team crumples the old sheet and unfolds the new
    one panel by panel. */
 .schedPicker{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;}
-.schedPick{display:inline-flex;flex-direction:column;align-items:center;gap:2px;width:56px;padding:6px 0 4px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg-raised);color:var(--text-dim);font-size:10px;font-weight:700;cursor:pointer;}
+.schedPick{display:inline-flex;flex-direction:column;align-items:center;gap:2px;width:56px;padding:6px 0 4px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg-raised);color:var(--text-dim);font-size:12px;font-weight:700;cursor:pointer;}
 .schedPick:hover{background:var(--bg-hover);}
 .schedPicked{border-color:var(--accent);color:var(--text);box-shadow:0 0 0 1px var(--accent);}
 .paperStage{perspective:1800px;margin-bottom:24px;}
@@ -1727,23 +1728,23 @@ linear-gradient(75deg,transparent 70%,rgba(0,0,0,.14) 71%,transparent 73%),
 radial-gradient(circle at 40% 45%,rgba(0,0,0,.18),transparent 60%);}
 .paperHead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 20px;padding-bottom:12px;margin-bottom:6px;border-bottom:2px solid #2b2620;}
 .paperTeam{display:flex;align-items:center;gap:12px;}
-.paperTeam b{display:block;font-size:22px;font-family:Georgia,"Times New Roman",serif;}
-.paperTeam small{display:block;font-size:12.5px;color:#5c544a;}
+.paperTeam b{display:block;font-size:26px;font-family:Georgia,"Times New Roman",serif;}
+.paperTeam small{display:block;font-size:13px;color:#5c544a;}
 .paperTeam .mlbLogo > span,.paperPanels .mlbLogo > span{color:#5c544a;}
-.paperKey{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:11px;color:#5c544a;}
+.paperKey{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:12px;color:#5c544a;}
 .paperKey span{margin-left:10px;}
 .paperBets{flex-basis:100%;font-size:13px;color:#3d372f;line-height:1.5;}
 .paperBets .betUp{color:#0b6e2e;}
 .paperBets .betDown{color:#a00e12;}
-.paperBetsNote{color:#6b6257;font-size:12px;}
+.paperBetsNote{color:#6b6257;font-size:13px;}
 .paperKey .schedMark{position:static;width:20px;height:20px;}
 .paperPanels{display:grid;grid-template-columns:repeat(4,1fr);}
 .paperPanel{padding:4px 10px 0;transform-origin:left center;
 background:linear-gradient(90deg,rgba(0,0,0,.06),transparent 8%,transparent 92%,rgba(0,0,0,.04));}
 .paperPanel + .paperPanel{border-left:1px dashed rgba(43,38,32,.25);}
 .schedSeries{display:grid;grid-template-columns:78px 1fr;align-items:center;gap:6px;padding:4px 0;border-bottom:1px solid rgba(43,38,32,.12);}
-.schedDates{font-size:11px;font-variant-numeric:tabular-nums;line-height:1.2;}
-.schedDates small{display:block;font-size:9.5px;color:#7a7064;text-transform:uppercase;letter-spacing:.05em;}
+.schedDates{font-size:12px;font-variant-numeric:tabular-nums;line-height:1.2;}
+.schedDates small{display:block;font-size:12px;color:#7a7064;text-transform:uppercase;letter-spacing:.05em;}
 .schedGames{display:flex;flex-wrap:wrap;gap:3px;}
 .schedGame{position:relative;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;}
 .schedGame:hover,.schedGame:focus-visible{background:rgba(43,38,32,.08);outline:none;}
@@ -1810,17 +1811,17 @@ background:linear-gradient(90deg,rgba(0,0,0,.06),transparent 8%,transparent 92%,
 .nflSchedRow{display:grid;grid-template-columns:54px 24px 34px minmax(0,1fr) auto;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid rgba(43,38,32,.12);}
 .nflSchedRow:focus-visible{outline:2px solid #2b2620;outline-offset:1px;}
 .nflWeek{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15;}
-.nflWeek small{display:block;font-size:10px;font-weight:400;color:#7a7064;}
-.nflWhere{font-size:11px;color:#7a7064;}
+.nflWeek small{display:block;font-size:12px;font-weight:400;color:#7a7064;}
+.nflWhere{font-size:12px;color:#7a7064;}
 .nflOpp{width:34px;height:34px;}
 .nflOpp .mlbLogo-md{width:26px;height:26px;}
 .nflOpp .schedMark{width:34px;height:34px;}
 .nflOppName{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.nflScore{font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.nflScore{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;}
 .nflUpcoming .nflScore{font-weight:400;color:#7a7064;}
 .nflUpcoming .nflOppName{color:#5c544a;}
 .nflBye{grid-template-columns:54px 1fr;}
-.nflByeText{font-size:12px;font-style:italic;color:#7a7064;}
+.nflByeText{font-size:13px;font-style:italic;color:#7a7064;}
 .powerName small{font-weight:400;}
 @media (max-width:1000px){
 .nflPanels{grid-template-columns:repeat(2,1fr);}
@@ -1835,21 +1836,21 @@ background:linear-gradient(90deg,rgba(0,0,0,.06),transparent 8%,transparent 92%,
    step as a faint line - blue if he got better, orange if worse. */
 .ageHero .playerCardHead{margin-bottom:6px;}
 .ageProjection{border-top:1px solid var(--border);padding-top:12px;margin-top:6px;}
-.ageProjLabel{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-dim);}
-.ageProjValue{font-size:14px;margin:4px 0 10px;}
-.ageProjValue b{font-size:24px;}
+.ageProjLabel{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-dim);}
+.ageProjValue{font-size:15px;margin:4px 0 10px;}
+.ageProjValue b{font-size:26px;}
 .ageProjNote{font-size:13px;color:var(--text-dim);margin-top:26px;}
 .ageProjNote b{color:var(--text);}
 .ageRange{position:relative;height:14px;max-width:520px;border-radius:7px;background:var(--bg-hover);}
 .ageRangeBand{position:absolute;top:0;bottom:0;border-radius:7px;background:rgba(242,169,60,.35);}
 .ageRangeMean{position:absolute;top:-4px;bottom:-4px;width:4px;margin-left:-2px;border-radius:2px;}
 .ageRangeNow{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--text);border:2px solid var(--bg-card);}
-.ageRangeTag{position:absolute;top:18px;transform:translateX(-50%);font-size:11px;color:var(--text-dim);white-space:nowrap;}
+.ageRangeTag{position:absolute;top:18px;transform:translateX(-50%);font-size:13px;color:var(--text-dim);white-space:nowrap;}
 .ageRangeTagMean{color:var(--text);font-weight:600;}
 .ageChartBox{overflow:hidden;}
 .ageChart{display:block;max-width:100%;height:auto;}
 .ageChart .ageGrid{stroke:var(--border);stroke-width:1;}
-.ageChart .ageTick{fill:var(--text-dim);font-size:11px;font-family:var(--font);}
+.ageChart .ageTick{fill:var(--text-dim);font-size:12px;font-family:var(--font);}
 .ageChart .ageLeague{fill:none;stroke:var(--text-dim);stroke-width:1.2;stroke-dasharray:2 3;}
 .ageChart .ageCompUp{stroke:var(--mlb-better);stroke-width:1.4;opacity:.38;}
 .ageChart .ageCompDown{stroke:var(--mlb-worse);stroke-width:1.4;opacity:.38;}
@@ -1869,23 +1870,23 @@ background:linear-gradient(90deg,rgba(0,0,0,.06),transparent 8%,transparent 92%,
 .ageCompRow{grid-template-columns:20px minmax(0,1fr) auto 84px;}
 .ageCompValues{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;}
 .ageMove{font-size:13px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
-.ageMove.dim{font-weight:400;font-size:12px;}
+.ageMove.dim{font-weight:400;font-size:13px;}
 .ageCompList{max-width:640px;}
 #ageMetricTabs{margin:4px 0 14px;}
 
 /* ---- NFL game picks: "What if?" panel (docs/nfl_whatif.js) ---- */
 .whatIf{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:18px;}
-.whatIfField{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-dim);margin-bottom:10px;max-width:100%;}
+.whatIfField{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--text-dim);margin-bottom:10px;max-width:100%;}
 .whatIfField select{margin:0;width:100%;max-width:100%;box-sizing:border-box;}
 .whatIfResult{margin:4px 0 14px;}
-.whatIfHeadline{font-size:22px;font-weight:700;margin-bottom:6px;font-variant-numeric:tabular-nums;}
+.whatIfHeadline{font-size:26px;font-weight:700;margin-bottom:6px;font-variant-numeric:tabular-nums;}
 .whatIfBreakdown{font-size:13px;color:var(--text-dim);margin-top:6px;}
 .whatIfBreakdown b{color:var(--text);}
 .whatIfTeams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
 .whatIfTeam h4{margin:0 0 8px;}
-.whatIfOutLabel{font-size:12px;color:var(--text-dim);margin:4px 0 6px;}
+.whatIfOutLabel{font-size:13px;color:var(--text-dim);margin:4px 0 6px;}
 .whatIfGroup{margin-bottom:8px;}
-.whatIfGroupName{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--text-dim);margin-bottom:2px;}
+.whatIfGroupName{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--text-dim);margin-bottom:2px;}
 .whatIfPlayer{display:flex;align-items:center;gap:6px;font-size:13px;padding:2px 0;cursor:pointer;}
 .whatIfPlayer input{margin:0;padding:0;}
 .whatIfPlayer small{color:var(--text-dim);margin-left:auto;font-variant-numeric:tabular-nums;}
@@ -1897,14 +1898,14 @@ background:linear-gradient(90deg,rgba(0,0,0,.06),transparent 8%,transparent 92%,
 .whatIfSummary b{color:var(--text);}
 .whatIfAction{margin:0 0 12px;}
 .whatIfFinal{font-size:13px;margin:-2px 0 6px;color:var(--text-dim);}
-.whatIfMissed{font-size:11px;font-weight:700;color:var(--danger);border:1px solid var(--danger);border-radius:4px;padding:0 4px;margin-left:4px;}
+.whatIfMissed{font-size:13px;font-weight:700;color:var(--danger);border:1px solid var(--danger);border-radius:4px;padding:0 4px;margin-left:4px;}
 .whatIfUnits{display:grid;grid-template-columns:1fr;gap:4px;margin-bottom:10px;}
 .whatIfUnit{display:grid;grid-template-columns:96px auto minmax(0,1fr);align-items:center;gap:6px;font-size:13px;}
 .whatIfUnit small{color:var(--text-dim);font-variant-numeric:tabular-nums;}
 input.whatIfPct{width:64px;margin:0 2px 0 0;padding:4px 6px;font-size:13px;font-variant-numeric:tabular-nums;}
 .whatIfPlayerRow{padding:1px 0;}
-.whatIfPlayerUnits{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:2px 0 4px 24px;font-size:12px;color:var(--text-dim);}
-.whatIfRecord{margin:0 0 4px 24px;font-size:11px;color:var(--text-dim);}
+.whatIfPlayerUnits{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:2px 0 4px 24px;font-size:13px;color:var(--text-dim);}
+.whatIfRecord{margin:0 0 4px 24px;font-size:13px;color:var(--text-dim);}
 .whatIfPctWrap{display:inline-flex;align-items:center;white-space:nowrap;}
 
 /* ---- NFL picks: before / after the final injury report ---- */
@@ -1912,11 +1913,11 @@ input.whatIfPct{width:64px;margin:0 2px 0 0;padding:4px 6px;font-size:13px;font-
 .pickCard.report-after{outline:2px solid var(--report-after);outline-offset:-2px;}
 .game.report-before{border-left-color:var(--report-before);}
 .game.report-after{border-left-color:var(--report-after);}
-.reportNote{font-size:12px;color:var(--text-dim);margin-top:4px;}
+.reportNote{font-size:13px;color:var(--text-dim);margin-top:4px;}
 .reportNote b{font-weight:600;}
 .report-before .reportNote b{color:var(--report-before);}
 .report-after .reportNote b{color:var(--report-after);}
-.reportKey{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--text-dim);margin:0 0 10px;}
+.reportKey{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--text-dim);margin:0 0 10px;}
 .reportKey span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-2px;}
 .reportKey .before::before{border:2px solid var(--report-before);}
 .reportKey .after::before{border:2px solid var(--report-after);}
@@ -1937,9 +1938,9 @@ input.whatIfPct{width:64px;margin:0 2px 0 0;padding:4px 6px;font-size:13px;font-
 .payTiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:8px 0 6px;}
 .payTile{display:flex;gap:10px;align-items:center;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;}
 .payTile > div{display:flex;flex-direction:column;gap:2px;min-width:0;}
-.payTileLabel{font-size:12px;color:var(--text-dim);}
-.payTileValue{font-size:20px;font-weight:700;}
-.payTile small{font-size:12px;color:var(--text-dim);}
+.payTileLabel{font-size:13px;color:var(--text-dim);}
+.payTileValue{font-size:18px;font-weight:700;}
+.payTile small{font-size:13px;color:var(--text-dim);}
 .payNote{font-size:13px;color:var(--text-dim);margin:6px 0 14px;}
 .payNote b{color:var(--text);}
 .payChip{display:inline-block;min-width:44px;padding:2px 6px;border-radius:4px;font-weight:600;text-align:center;font-variant-numeric:tabular-nums;}
@@ -1950,14 +1951,14 @@ input.whatIfPct{width:64px;margin:0 2px 0 0;padding:4px 6px;font-size:13px;font-
 .payTable tr.paySelected td{background:var(--bg-hover);}
 .payChart{display:block;max-width:100%;height:auto;}
 .payChart .payGrid{stroke:var(--border);stroke-width:1;}
-.payChart .payTick{fill:var(--text-dim);font-size:11px;font-family:var(--font);}
+.payChart .payTick{fill:var(--text-dim);font-size:12px;font-family:var(--font);}
 .payChart .payAvgLine{stroke:var(--border-strong);stroke-width:1;stroke-dasharray:3 3;}
 .payChart .payCurve{fill:none;stroke:var(--text-dim);stroke-width:1.5;stroke-dasharray:6 4;}
 .payChart .payHit{fill:transparent;}
 .payChart .payDot circle:not(.payHit){stroke:var(--bg-card);stroke-width:2;}
 .payChart .paySelectedDot circle:not(.payHit){stroke:var(--text);stroke-width:2.5;}
 .payChart .payDot{cursor:pointer;}
-.payChart .payDotLabel{fill:var(--text);font-size:11px;font-weight:700;font-family:var(--font);}
+.payChart .payDotLabel{fill:var(--text);font-size:12px;font-weight:700;font-family:var(--font);}
 .payChart .payActualLine{fill:none;stroke:var(--text);stroke-width:2;stroke-linejoin:round;}
 .payChart .payActualDot{fill:var(--text);stroke:var(--bg-card);stroke-width:1.5;}
 .payChart .payExpectedLine{fill:none;stroke:var(--text-dim);stroke-width:2;stroke-dasharray:5 4;}
@@ -1970,11 +1971,11 @@ input.whatIfPct{width:64px;margin:0 2px 0 0;padding:4px 6px;font-size:13px;font-
 .vizKey .payKeyActual{width:12px;height:3px;background:var(--text);}
 .vizKey .payKeyExpected{width:14px;height:0;border-top:2px dashed var(--text-dim);}
 .payNeighbors{margin:0 0 20px;}
-.payNeighbor{display:inline-flex;align-items:center;gap:5px;margin:0 6px 6px 0;padding:3px 8px;border:1px solid var(--border);border-radius:999px;background:var(--bg-raised);font-size:12px;color:var(--text-dim);font-variant-numeric:tabular-nums;}
+.payNeighbor{display:inline-flex;align-items:center;gap:5px;margin:0 6px 6px 0;padding:3px 8px;border:1px solid var(--border);border-radius:999px;background:var(--bg-raised);font-size:13px;color:var(--text-dim);font-variant-numeric:tabular-nums;}
 .payNeighbor b{color:var(--text);}
 .payMeasureTabs{margin:6px 0 10px;}
 .payGridBox{max-height:640px;overflow:auto;margin-bottom:24px;}
-.payGridTable{border-collapse:separate;border-spacing:2px;font-size:11.5px;}
+.payGridTable{border-collapse:separate;border-spacing:2px;font-size:13px;}
 .payGridTable th{font-weight:600;color:var(--text-dim);background:var(--bg-raised);padding:4px 5px;white-space:nowrap;}
 .payGridTable thead th span{display:block;}
 .payGridTable thead th .mlbLogo{margin:0 auto 2px;display:flex;}
@@ -1986,7 +1987,7 @@ input.whatIfPct{width:64px;margin:0 2px 0 0;padding:4px 6px;font-size:13px;font-
    The header's "Install app" button, and the Add to Home Screen steps it
    shows on iPhone and iPad. */
 .installButton{border-style:dashed;}
-.installTip{background:var(--bg-card);border:1px solid var(--border-strong);border-radius:var(--radius);padding:14px 16px;margin:0 0 16px;max-width:460px;font-size:14px;}
+.installTip{background:var(--bg-card);border:1px solid var(--border-strong);border-radius:var(--radius);padding:14px 16px;margin:0 0 16px;max-width:460px;font-size:15px;}
 .installTip ol{margin:8px 0 8px 20px;padding:0;}
 .installTip li{margin:4px 0;}
 .installTip p{color:var(--text-dim);font-size:13px;margin:0 0 10px;}
@@ -2010,12 +2011,12 @@ input.whatIfPct{width:64px;margin:0 2px 0 0;padding:4px 6px;font-size:13px;font-
 .simTeam:last-child .simTimeouts{justify-content:flex-end;}
 .simTimeouts i{width:12px;height:4px;border-radius:2px;background:var(--accent);}
 .simTimeouts i.simToUsed{background:var(--border-strong);}
-.simHasBall .simLong::after,.simHasBall .simShort::after{content:" \25CF";color:var(--accent);font-size:10px;vertical-align:middle;}
-.simPoints{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;}
+.simHasBall .simLong::after,.simHasBall .simShort::after{content:" \25CF";color:var(--accent);font-size:12px;vertical-align:middle;}
+.simPoints{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;}
 .simClockBox{display:flex;flex-direction:column;align-items:center;font-variant-numeric:tabular-nums;min-width:96px;}
-.simQuarter{font-size:12px;color:var(--text-dim);font-weight:700;}
+.simQuarter{font-size:13px;color:var(--text-dim);font-weight:700;}
 .simClock{font-size:18px;font-weight:700;}
-.simDown{font-size:12px;color:var(--accent);min-height:15px;white-space:nowrap;}
+.simDown{font-size:13px;color:var(--accent);min-height:15px;white-space:nowrap;}
 .simField{display:block;width:100%;height:auto;margin:0 0 10px;border-radius:8px;overflow:hidden;background:#1f4d2b;}
 .simGrass{fill:#2a6b3a;}
 .simEndZone{fill:#1f5530;}
@@ -2073,7 +2074,7 @@ input.whatIfPct{width:64px;margin:0 2px 0 0;padding:4px 6px;font-size:13px;font-
 @media (max-width:600px){
 .simTeamName .simLong{display:none;}
 .simTeamName .simShort{display:inline;}
-.simPoints{font-size:22px;}
+.simPoints{font-size:26px;}
 .simClockBox{min-width:80px;}
 }
 
@@ -2093,11 +2094,11 @@ input.whatIfPct{width:64px;margin:0 2px 0 0;padding:4px 6px;font-size:13px;font-
 .simStats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:10px 0 14px;}
 .simStats div{background:var(--bg-raised);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 10px;}
 .simStats b{display:block;font-size:18px;font-variant-numeric:tabular-nums;}
-.simStats span{font-size:12px;color:var(--text-dim);}
+.simStats span{font-size:13px;color:var(--text-dim);}
 .simChart{margin:0 0 14px;}
 .simChart figcaption{font-size:13px;font-weight:700;margin-bottom:4px;}
 .simChart svg{display:block;width:100%;max-width:720px;height:auto;}
-.simLegend{display:flex;gap:14px;font-size:12px;color:var(--text-dim);margin-bottom:4px;}
+.simLegend{display:flex;gap:14px;font-size:13px;color:var(--text-dim);margin-bottom:4px;}
 .simLegend span{display:inline-flex;align-items:center;gap:6px;}
 .simSwatch{display:inline-block;width:10px;height:10px;border-radius:2px;}
 .simSwatch.simBar-home{background:var(--sim-home);}
@@ -2117,7 +2118,7 @@ input.whatIfPct{width:64px;margin:0 2px 0 0;padding:4px 6px;font-size:13px;font-
 .simPanel .scrollbox.simDriveBox{max-height:400px;}
 @media (max-width:600px){
 .simAverages li{grid-template-columns:1fr;}
-.simAxis{font-size:20px;}
+.simAxis{font-size:18px;}
 }
 
 /* MLB game simulation (mlb_sim.js, mlb_sim_view.js) on MLB Picks. */
@@ -2127,7 +2128,7 @@ input.whatIfPct{width:64px;margin:0 2px 0 0;padding:4px 6px;font-size:13px;font-
 .mlbSlot{display:grid;grid-template-columns:20px minmax(0,1fr);align-items:center;gap:6px;font-size:13px;}
 .mlbSlot span{color:var(--text-dim);font-variant-numeric:tabular-nums;text-align:right;}
 .mlbSlot select{margin:0;width:100%;}
-.mlbSmall{font-size:12px;padding:4px 10px;}
+.mlbSmall{font-size:13px;padding:4px 10px;}
 .mlbLine{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;width:100%;}
 .mlbLine th,.mlbLine td{padding:4px 6px;text-align:center;border-bottom:1px solid var(--border);min-width:18px;}
 .mlbLine th:first-child{text-align:left;white-space:nowrap;}
@@ -2143,7 +2144,7 @@ input.whatIfPct{width:64px;margin:0 2px 0 0;padding:4px 6px;font-size:13px;font-
 .mlbInning{font-weight:800;font-size:18px;}
 .mlbMatchup{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--text-dim);margin-bottom:6px;}
 .mlbMatchup b{color:var(--text);}
-.mlbPitch{font-size:14px;margin-bottom:6px;}
+.mlbPitch{font-size:15px;margin-bottom:6px;}
 .mlbResult{font-weight:700;margin-bottom:8px;}
 .mlbResult.simScoring{color:var(--accent-strong);}
 .mlbZone{width:100%;max-width:220px;height:auto;display:block;}
@@ -2177,9 +2178,9 @@ td.form-down b{color:var(--danger);}
 
 /* College Hoops page (cbb.html). */
 .tableScroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:12px;}
-.cbbTable{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;}
+.cbbTable{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;}
 .cbbTable th,.cbbTable td{padding:7px 10px 7px 0;text-align:right;white-space:nowrap;border-bottom:1px solid var(--border);}
-.cbbTable th{font-size:12px;color:var(--text-dim);font-weight:600;}
+.cbbTable th{font-size:13px;color:var(--text-dim);font-weight:600;}
 .cbbTable th:nth-child(-n+3),.cbbTable td:nth-child(-n+3){text-align:left;}
 .cbbTable th:first-child,.cbbTable td:first-child{width:1%;padding-right:12px;color:var(--text-dim);}
 .cbbBacktest th:nth-child(2),.cbbBacktest td:nth-child(2){text-align:right;}
@@ -2187,102 +2188,102 @@ td.form-down b{color:var(--danger);}
 .cbbTeamCell{font-weight:600;}
 .cbbDot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:baseline;border:1px solid var(--border);}
 .cbbOdds td.cbbTitle{font-weight:700;color:var(--accent);}
-.cbbMore{font-size:12px;color:var(--text-dim);margin:6px 0 12px;}
+.cbbMore{font-size:13px;color:var(--text-dim);margin:6px 0 12px;}
 .cbbFilters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;}
-.cbbFilters input,.cbbFilters select{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--bg-card);color:var(--text);min-width:0;flex:1 1 180px;max-width:320px;}
+.cbbFilters input,.cbbFilters select{font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--bg-card);color:var(--text);min-width:0;flex:1 1 180px;max-width:320px;}
 .cbbRegions{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:18px;}
 .cbbRegion{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;}
 .cbbRegion h4{margin:0 0 2px;font-size:15px;}
-.cbbRegionNote{font-size:12px;color:var(--text-dim);margin-bottom:8px;}
+.cbbRegionNote{font-size:13px;color:var(--text-dim);margin-bottom:8px;}
 .cbbSlot{padding:6px 0;border-top:1px solid var(--border);}
 .cbbSlotTeam{display:flex;align-items:baseline;gap:8px;font-size:13px;color:var(--text-dim);padding:1px 0;}
 .cbbSlotTeam.winner{color:var(--text);font-weight:600;}
 .cbbSlotTeam b{margin-left:auto;font-variant-numeric:tabular-nums;}
-.cbbSeed{display:inline-block;width:18px;text-align:right;font-size:11px;color:var(--text-dim);font-weight:400;}
+.cbbSeed{display:inline-block;width:18px;text-align:right;font-size:12px;color:var(--text-dim);font-weight:400;}
 .cbbSlotName{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .cbbGame{background:var(--bg-card);border:1px solid var(--border);border-left:4px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:8px;}
 .cbbGame.right{border-left-color:var(--success);}
 .cbbGame.wrong{border-left-color:var(--danger);}
 .cbbGameTeams{font-size:15px;}
 .cbbGameTeams .winner{font-weight:700;}
-.cbbRank{font-size:11px;color:var(--text-dim);margin-right:4px;}
+.cbbRank{font-size:12px;color:var(--text-dim);margin-right:4px;}
 .cbbGamePick{font-size:13px;margin-top:2px;}
-.cbbGameFinal{font-size:12px;color:var(--text-dim);margin-top:2px;}
-.cbbRecordLine{margin:0 0 12px;font-size:14px;}
+.cbbGameFinal{font-size:13px;color:var(--text-dim);margin-top:2px;}
+.cbbRecordLine{margin:0 0 12px;font-size:15px;}
 .cbbRecord{margin-top:10px;}
 .cbbMatchup{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;max-width:640px;}
 .cbbMatchupHead{font-size:18px;margin-bottom:10px;}
 .cbbMatchupHead .dim,.cbbMatchupLine.dim,.cbbGamePick .dim,.cbbTable .dim{color:var(--text-dim);font-weight:400;}
 .cbbMatchupHead .dim{font-size:13px;}
 .cbbBar{margin-bottom:4px;}
-.cbbMatchupLine{font-size:14px;margin-top:8px;}
-.cbbMatchupLine.dim{font-size:12px;}
+.cbbMatchupLine{font-size:15px;margin-top:8px;}
+.cbbMatchupLine.dim{font-size:13px;}
 .cbbEdges{margin:10px 0 0;padding-left:18px;font-size:13px;}
 .cbbTodayList{padding:12px 16px 4px;}
 .cbbTodayMore{padding:0 16px 14px;font-size:13px;}
-.cbbUpsets{font-size:14px;margin:0 0 12px;}
+.cbbUpsets{font-size:15px;margin:0 0 12px;}
 .cbbPlayedHead{font-size:15px;margin:0 0 12px;}
-.cbbPlayedRound{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--text-dim);margin:10px 0 2px;}
+.cbbPlayedRound{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--text-dim);margin:10px 0 2px;}
 .cbbPlayed{display:flex;align-items:baseline;gap:8px;font-size:13px;padding:1px 0;}
 .cbbPlayed .cbbSlotName{white-space:normal;}
 .cbbPlayed .dim{color:var(--text-dim);font-weight:400;}
 .cbbPlayed.upset b{color:var(--accent);}
-.cbbPlayedTag{margin-left:auto;font-size:11px;color:var(--text-dim);white-space:nowrap;}
+.cbbPlayedTag{margin-left:auto;font-size:12px;color:var(--text-dim);white-space:nowrap;}
 .cbbPlayed.upset .cbbPlayedTag{color:var(--accent);font-weight:600;}
 .cbbFinalCard{border-color:var(--accent);}
 .cbbFilters .whatIfAction{margin:0;}
 .cbbEraPick{display:flex;gap:8px;flex:1 1 300px;max-width:400px;min-width:0;}
 .cbbFilters select.cbbEraSeason{flex:0 0 112px;}
 .cbbEraTeam{font-size:15px;margin-bottom:4px;}
-.cbbEraTeam .dim{color:var(--text-dim);font-weight:400;font-size:12px;}
+.cbbEraTeam .dim{color:var(--text-dim);font-weight:400;font-size:13px;}
 .cbbEraTeam + .cbbBar{margin-top:10px;}
-.cbbEraFinal{font-size:16px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);}
+.cbbEraFinal{font-size:15px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);}
 .cbbEraTable .cbbMarch{text-align:left;padding-left:14px;}
 
 /* Step In (batting.html): the batting game. */
 .batScout{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin:0 0 12px;max-width:720px;}
-.batScoutName{font-size:16px;margin-bottom:6px;}
+.batScoutName{font-size:15px;margin-bottom:6px;}
 .batScout .dim{color:var(--text-dim);font-weight:400;}
 .batScoutName .dim{font-size:13px;}
 .batPitches{display:flex;flex-wrap:wrap;gap:6px 8px;}
 .batPitch{font-size:13px;border:1px solid var(--border);border-radius:999px;padding:3px 10px;white-space:nowrap;}
-.batScoutLine{font-size:12px;margin-top:8px;}
+.batScoutLine{font-size:13px;margin-top:8px;}
 .batBoard{display:flex;align-items:center;gap:18px;flex-wrap:wrap;max-width:720px;margin:0 0 8px;font-variant-numeric:tabular-nums;}
 .batStat{display:flex;flex-direction:column;line-height:1.2;}
-.batStat span{font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.04em;}
+.batStat span{font-size:13px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.04em;}
 .batStat b{font-size:18px;}
 .batBases{width:60px;height:44px;margin-left:auto;}
 .batBase{fill:none;stroke:var(--text-dim);stroke-width:1.5;}
 .batBase.on{fill:var(--accent);stroke:var(--accent);}
 .batStage{position:relative;max-width:720px;border-radius:12px;overflow:hidden;line-height:0;background:#16233f;}
 .batStage canvas{display:block;touch-action:manipulation;cursor:crosshair;user-select:none;-webkit-user-select:none;}
-.batStart{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font:inherit;font-size:20px;font-weight:800;line-height:1.2;padding:14px 30px;border-radius:999px;border:0;background:var(--accent);color:var(--on-accent,#1a1205);cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.45);}
+.batStart{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font:inherit;font-size:18px;font-weight:800;line-height:1.2;padding:14px 30px;border-radius:999px;border:0;background:var(--accent);color:var(--on-accent,#1a1205);cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.45);}
 .batCall{max-width:720px;min-height:44px;margin:10px 0 12px;font-size:15px;}
 .batSummary{background:var(--bg-card);border:1px solid var(--accent);border-radius:12px;padding:14px 16px;max-width:720px;margin:0 0 16px;}
 .batFinal{font-size:18px;margin-bottom:4px;}
-.batFinalLine{font-size:14px;margin-top:2px;}
+.batFinalLine{font-size:15px;margin-top:2px;}
 .batFinalLine.dim{color:var(--text-dim);font-size:13px;}
-.batHow{max-width:720px;padding-left:20px;font-size:14px;line-height:1.5;}
+.batHow{max-width:720px;padding-left:20px;font-size:15px;line-height:1.5;}
 .batHow li{margin-bottom:6px;}
 .batSetup select{flex:1 1 150px;max-width:220px;}
 
 /* This week's bets (nfl.html). */
 .betsPanel{background:var(--bg-card);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:12px;padding:14px 16px;margin:0 0 20px;max-width:760px;}
 .betRow{padding:0 0 12px;margin:0 0 12px;border-bottom:1px solid var(--border);}
-.betMain{font-size:17px;}
-.betGame{color:var(--text-dim);font-size:14px;margin-left:6px;}
-.betWhy{font-size:14px;margin-top:3px;}
+.betMain{font-size:18px;}
+.betGame{color:var(--text-dim);font-size:15px;margin-left:6px;}
+.betWhy{font-size:15px;margin-top:3px;}
 .betTerms{font-size:13px;margin-top:3px;color:var(--text-dim);}
-.betNone,.betHeld{font-size:14px;margin:0 0 10px;}
+.betNone,.betHeld{font-size:15px;margin:0 0 10px;}
 .betRecord{font-size:13px;margin:0 0 8px;}
-.betFine{font-size:12px;color:var(--text-dim);line-height:1.5;}
+.betFine{font-size:13px;color:var(--text-dim);line-height:1.5;}
 
 /* ---- NFL Picks: one matchup at a time (docs/nfl.js nflMatchup) ---- */
 .matchupPicker{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 16px;}
 .matchupPicker label{font-size:13px;font-weight:600;color:var(--text-dim);}
 .matchupPicker select{margin:0;font-size:15px;padding:8px 10px;max-width:100%;min-width:min(100%,320px);}
 .weekBets{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;flex-basis:100%;}
-.weekBetsLabel{font-size:12px;color:var(--text-dim);}
+.weekBetsLabel{font-size:13px;color:var(--text-dim);}
 .betChip{font:600 12px var(--font);color:var(--on-accent);background:var(--accent);border:0;border-radius:999px;padding:5px 12px;cursor:pointer;margin:0;}
 .betChip.held{background:none;color:var(--text-dim);border:1px dashed var(--text-dim);}
 .betChip:hover{filter:brightness(1.08);}
@@ -2296,16 +2297,16 @@ td.form-down b{color:var(--danger);}
 .meetings{max-width:760px;padding:4px 15px;border-left-color:var(--border-strong);}
 .meeting{padding:10px 0;border-bottom:1px solid var(--border);}
 .meeting:last-child{border-bottom:0;}
-.meetingScore{font-size:14px;}
-.meetingDate{display:inline-block;min-width:98px;font-size:12px;color:var(--text-dim);font-variant-numeric:tabular-nums;}
+.meetingScore{font-size:15px;}
+.meetingDate{display:inline-block;min-width:98px;font-size:13px;color:var(--text-dim);font-variant-numeric:tabular-nums;}
 .meetingVegas{font-size:13px;color:var(--text-dim);margin-top:3px;line-height:1.45;}
 .meetingResult{white-space:nowrap;}
-.meetingNone{padding:10px 0;font-size:14px;color:var(--text-dim);}
-.whatIfNote{font-size:14px;color:var(--text-dim);margin:0 0 4px;}
+.meetingNone{padding:10px 0;font-size:15px;color:var(--text-dim);}
+.whatIfNote{font-size:15px;color:var(--text-dim);margin:0 0 4px;}
 #nflBets .betsPanel{max-width:760px;}
 /* A section folded away until asked for (Recent results). */
 .foldSection{margin:26px 0 0;border-top:1px solid var(--border);}
-.foldSection>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:14px 0;font-size:16px;font-weight:600;color:var(--text-dim);}
+.foldSection>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:14px 0;font-size:15px;font-weight:600;color:var(--text-dim);}
 .foldSection>summary::-webkit-details-marker{display:none;}
 .foldSection>summary::before{content:"";display:inline-block;width:7px;height:7px;border-right:2px solid var(--text-dim);border-bottom:2px solid var(--text-dim);transform:rotate(-45deg);transition:transform .15s;margin-right:2px;}
 .foldSection[open]>summary::before{transform:rotate(45deg);}
@@ -2313,29 +2314,35 @@ td.form-down b{color:var(--danger);}
 .foldSection.matchupFold{margin:18px 0 14px;border-bottom:1px solid var(--border);}
 .foldSection.matchupFold>summary{font-size:15px;color:var(--text);padding:12px 0;}
 .foldSection.matchupFold[open]{border-bottom:0;}
-.foldSection>summary::after{content:"Show";margin-left:auto;font-size:12px;font-weight:500;}
+.foldSection>summary::after{content:"Show";margin-left:auto;font-size:13px;font-weight:500;}
 .foldSection[open]>summary::after{content:"Hide";}
 
-/* ---- Card color (2026-11-19, user request): every card on the site is
-   one soft green - the pale green of a school answer sheet - in both
-   Basic and Deep dive, while the page behind keeps its mode's own color.
-   (A first trial swapped the modes' card colors; light cards on the dark
-   page were hard on the eyes.) A card redefines the theme's variables for
-   itself, so everything in it (text, borders, badges, tables, form
-   controls) follows without its own rule: text and the status colors are
-   darkened to read on green. To restyle, change the values here; to go
-   back to each mode's own cards, remove this block. A new card class
-   needs adding to the list. */
-:is(.pickCard,.streakStat,.betsPanel,.whatIf,.stat,.panel,.game,.pitcherCard,.gameCard,.gameCard2,.infoCard,.leanChart,.propCard,.vizCard,.playerPick,.duelCard,.payTile,.installTip,.cbbRegion,.cbbGame,.cbbMatchup,.batScout,.batSummary,.methodCard,.helpPop){
+/* ---- Card color. Green means one thing: this is our pick (the game
+   being looked at on the NFL page, today's Beat the Streak hitters).
+   Every other card takes its mode's own surface, so Deep dive's cards
+   are dark. (2026-11-19 to 2026-12-09 every card on the site was this
+   green in both modes; a design review found boxes of the same tint
+   inside each other the main reason pages read as crowded, and the
+   light cards glaring on the dark page.) A pick card redefines the
+   theme's variables for itself, so everything in it follows. */
+:is(.matchCard,.playerPick){
 --bg:#deeede;--bg-raised:#cfe5cf;--bg-card:#cfe5cf;--bg-hover:#bfd9c0;
 --border:#a7c7a9;--border-strong:#83a986;--text:#14231a;--text-dim:#41584a;
 --accent:#8f4d00;--accent-strong:#753f00;--on-accent:#ffffff;
 --success:#0b6b3a;--danger:#b0201a;--info:#2743b5;
---report-before:#7a4a84;--report-after:#14688c;
 --prop-over:#1f6fd0;--prop-under:#c2440f;--mlb-better:#1f6fd0;--mlb-worse:#c2440f;
 --prop-mid:#a9bfab;--prop-other:#6f8574;--mlb-mid:#7f9584;
 color:var(--text);
 }
+:root:not([data-theme="light"]) :is(.matchCard,.playerPick){
+--bg:#16211a;--bg-raised:#1b2a21;--bg-card:#1b2a21;--bg-hover:#24362a;
+--border:#2e4737;--border-strong:#3e5f4a;--text:#e2ebe4;--text-dim:#9fb3a5;
+--accent:#e3a24a;--accent-strong:#f0b86a;--on-accent:#1a1206;
+--success:#3ecf8e;--danger:#f0554f;--info:#5c7cfa;
+--prop-over:#3987e5;--prop-under:#d95926;--mlb-better:#3987e5;--mlb-worse:#d95926;
+--prop-mid:#383835;--prop-other:#5b6270;--mlb-mid:#5b6270;
+}
+.infoCard{color:var(--text);}
 .infoCard{background:var(--bg-card);}
 
 /* ---- Explanations behind a "?" (help.js, 2026-11-19): the paragraph under
@@ -2351,7 +2358,7 @@ html.helpOn p.sectionIntro,html.helpOn p.helpText{display:none;}
 .helpBubble.helpLone:hover,.helpBubble.helpLone[aria-expanded="true"]{background:none;color:var(--text);}
 .helpMark{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border:1px solid var(--border-strong);border-radius:50%;background:var(--bg-raised);font:700 12px/1 var(--font);}
 .helpLone:hover .helpMark,.helpLone[aria-expanded="true"] .helpMark{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
-.helpPop{position:fixed;z-index:60;box-sizing:border-box;width:min(380px,calc(100vw - 24px));max-height:min(70vh,460px);overflow:auto;padding:12px 14px;border:1px solid var(--border-strong);border-radius:12px;background:var(--bg-card);box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:14px;line-height:1.5;}
+.helpPop{position:fixed;z-index:60;box-sizing:border-box;width:min(380px,calc(100vw - 24px));max-height:min(70vh,460px);overflow:auto;padding:12px 14px;border:1px solid var(--border-strong);border-radius:12px;background:var(--bg-card);box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:15px;line-height:1.5;}
 .helpPop[hidden]{display:none;}
 .helpPop p{margin:0 0 8px;}
 .helpPop p:last-child{margin-bottom:0;}
@@ -2362,11 +2369,11 @@ html.helpOn p.sectionIntro,html.helpOn p.helpText{display:none;}
 .evidenceTable{min-width:min(100%,760px);}
 .evidenceTable td{vertical-align:top;}
 .evidenceTable td:first-child{min-width:190px;max-width:300px;white-space:normal;}
-.evidenceTable small{color:var(--text-dim);font-size:11px;white-space:nowrap;}
+.evidenceTable small{color:var(--text-dim);font-size:13px;white-space:nowrap;}
 .evidenceTable td small:not(.evNote){display:block;}
 .evidenceTable .evNote{display:block;white-space:normal;font-weight:400;line-height:1.35;margin-top:2px;}
-.evidenceTable tr.ev-live td:first-child b::after{content:"live";margin-left:6px;padding:1px 6px;border:1px solid var(--border-strong);border-radius:999px;font-size:10px;font-weight:600;color:var(--text-dim);vertical-align:middle;}
-.evFoot{font-size:12px;color:var(--text-dim);margin:-10px 0 16px;}
+.evidenceTable tr.ev-live td:first-child b::after{content:"live";margin-left:6px;padding:1px 6px;border:1px solid var(--border-strong);border-radius:999px;font-size:13px;font-weight:600;color:var(--text-dim);vertical-align:middle;}
+.evFoot{font-size:13px;color:var(--text-dim);margin:-10px 0 16px;}
 .evChart .evLine{fill:none;stroke:var(--mlb-better);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;}
 .evChart .evDot{fill:var(--mlb-better);stroke:var(--bg-card);stroke-width:2;}
 .evChart .evBar{stroke:var(--text-dim);stroke-width:1.5;stroke-dasharray:6 4;}
@@ -2384,25 +2391,25 @@ html.helpOn p.sectionIntro,html.helpOn p.helpText{display:none;}
 .pvControls{margin:0 0 10px;}
 .pvControls .pvSides{margin:0 0 10px;}
 .pvSelects{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:flex-end;}
-.pvSelects label{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:600;color:var(--text-dim);}
-.pvSelects select,.pvSelects input{margin:0;font-size:13.5px;padding:7px 10px;min-width:0;}
+.pvSelects label{display:flex;flex-direction:column;gap:3px;font-size:13px;font-weight:600;color:var(--text-dim);}
+.pvSelects select,.pvSelects input{margin:0;font-size:13px;padding:7px 10px;min-width:0;}
 .pvSelects input{width:170px;}
 .pvSummary{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13px;color:var(--text-dim);margin:0 0 8px;}
 .pvSummary b{color:var(--text);}
 .pvNote{flex-basis:100%;}
 .pvWho{grid-template-columns:24px minmax(0,1fr);}
 .pvWho small{display:flex;align-items:center;gap:4px;flex-wrap:wrap;}
-.pvTable td.pvWar b{font-size:14px;}
+.pvTable td.pvWar b{font-size:15px;}
 .pvTable th:first-child,.pvTable td:first-child{min-width:210px;}
 .pvTable .rankWho b,.pvTable .rankWho small{white-space:normal;overflow:visible;}
 .pvTable td.num{font-variant-numeric:tabular-nums;}
 .pvMore{margin:10px 0 0;}
 /* How it works: our WAR against the public ones. */
-.compareTable{width:100%;table-layout:fixed;border-collapse:collapse;margin:10px 0 14px;font-size:13.5px;}
+.compareTable{width:100%;table-layout:fixed;border-collapse:collapse;margin:10px 0 14px;font-size:13px;}
 .compareTable th,.compareTable td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--border);white-space:normal;overflow-wrap:anywhere;line-height:1.45;}
 .compareTable th:first-child{width:13%;}
 .compareTable th:nth-child(2),.compareTable th:nth-child(3){width:27%;}
-.compareTable th{font-size:12px;color:var(--text-dim);font-weight:600;}
+.compareTable th{font-size:13px;color:var(--text-dim);font-weight:600;}
 .compareTable td:first-child{font-weight:600;}
 @media (max-width:760px){
 .compareTable,.compareTable tbody,.compareTable tr,.compareTable td{display:block;}
@@ -2415,7 +2422,7 @@ html.helpOn p.sectionIntro,html.helpOn p.helpText{display:none;}
 .wtTable td.wtDown{color:var(--danger);font-weight:600;}
 .wtTable .rankWho b{display:flex;align-items:center;gap:6px;}
 .wtTable th:first-child,.wtTable td:first-child{min-width:170px;}
-.pvEmpty{color:var(--text-dim);font-size:14px;}
+.pvEmpty{color:var(--text-dim);font-size:15px;}
 @media (max-width:760px){
 .pvSelects label{flex:1 1 44%;}
 .pvSelects select,.pvSelects input{width:100%;}
@@ -2440,7 +2447,7 @@ html.helpOn p.sectionIntro,html.helpOn p.helpText{display:none;}
 .pcScroll{overflow-x:auto;}
 .pcTree{display:block;max-width:100%;height:auto;}
 .pcTree text{text-anchor:middle;dominant-baseline:central;font-weight:600;pointer-events:none;}
-.pcTree .pcHead{font-size:10.5px;font-weight:600;fill:var(--text-dim);text-transform:uppercase;letter-spacing:.03em;}
+.pcTree .pcHead{font-size:12px;font-weight:600;fill:var(--text-dim);text-transform:uppercase;letter-spacing:.03em;}
 .pcLink{fill:none;stroke-linecap:round;}
 .pcLinkNone{stroke:var(--border-strong);stroke-width:1;stroke-dasharray:2 4;opacity:.7;}
 .pcNode rect,.pcNode circle{stroke:var(--border-strong);stroke-width:1;}
@@ -2461,79 +2468,213 @@ html.helpOn p.sectionIntro,html.helpOn p.helpText{display:none;}
 .pcCard .vizKey{margin-left:0;flex-basis:100%;}
 }
 
+/* ---- Design pass (2026-12-09, user request: "enhance the look and feel
+   of the data so it feels ground breaking and not overwhelming", then the
+   frontend-design review and Today mockup the user brought back). What it
+   settled, most of it in this block:
+   1 a section is a heading and its content on the page, a game is a row
+     in a list, and green means "our pick" or "a bet of ours" (the Card
+     color block above);
+   2 type is Barlow with a condensed cut for headings and figures, in a
+     few steps - 13, 15, 18, 20 and 26px, a 40px page title and one hero
+     figure - with 15px body text (every size in this sheet was mapped
+     onto 13 / 15 / 18 / 26; chart ticks, the schedule sheet and the
+     bracket keep tight sizes, floored at 12px);
+   3 a game row is columns - game, we say, Vegas, a note - with a dot for
+     the injury report: no pill, colored edge, or weather icon;
+   5 cards follow the mode's surface, so Deep dive's are dark;
+   6 site navigation is text with an underline, section tabs are
+     underlined too, and a filled orange control is a button;
+   7 one centered page, and no colored word in headings.
+   (4, what Basic shows, is in nfl.html; 8 is in today.js.) */
+@font-face{font-family:"Barlow";font-weight:400;font-style:normal;font-display:swap;src:url("./fonts/barlow-latin-400-normal.woff2") format("woff2");}
+@font-face{font-family:"Barlow";font-weight:500;font-style:normal;font-display:swap;src:url("./fonts/barlow-latin-500-normal.woff2") format("woff2");}
+@font-face{font-family:"Barlow";font-weight:600;font-style:normal;font-display:swap;src:url("./fonts/barlow-latin-600-normal.woff2") format("woff2");}
+@font-face{font-family:"Barlow";font-weight:700 800;font-style:normal;font-display:swap;src:url("./fonts/barlow-latin-700-normal.woff2") format("woff2");}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:600;font-style:normal;font-display:swap;src:url("./fonts/barlow-semi-condensed-latin-600-normal.woff2") format("woff2");}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:700 800;font-style:normal;font-display:swap;src:url("./fonts/barlow-semi-condensed-latin-700-normal.woff2") format("woff2");}
+:root{
+--font:"Barlow",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--font-display:"Barlow Semi Condensed","Barlow",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+--pick-tint:#1b2a21;
+--game-cols:minmax(0,1fr) 64px 64px minmax(0,170px) 16px;
+}
+:root[data-theme="light"]{--pick-tint:#e4f0e2;}
+body{font-family:var(--font);font-size:15px;line-height:1.5;background-image:none;}
+.container{max-width:1040px;}
+h1,h2,h3,h4,.panel-head,.pickName,.probFig,.mcFig b,.mcValue,.streakStat .value,.stat .btsValue,.teamHeadName,.playerPickName{font-family:var(--font-display);}
+h2{font-size:26px;font-weight:700;line-height:1.2;letter-spacing:0;margin-top:44px;}
+h3{font-size:20px;font-weight:700;line-height:1.25;letter-spacing:0;color:var(--text);margin-top:36px;}
+h4,.matchupHeading{font-size:18px;font-weight:700;}
+.sportHeading{margin-top:0;}
+:is(.pickCard,.betsPanel,.whatIf,.vizCard,.infoCard,.methodCard,.helpPop,.propCard,.cbbMatchup,.duelCard,.gameCard2,.playerPick) :is(h2,h3,h4){margin-top:0;font-size:18px;}
+h1 .brandAccent,.sportHeading .brandAccent{color:inherit;}
+.sectionIntro{font-size:15px;max-width:68ch;}
 
-/* ---- Data design pass (2026-12-09, user request: "enhance the look and
-   feel of the data so it feels ground breaking and not overwhelming").
-   The idea: a number you can read without reading. Every probability and
-   every key table column carries a mark that shows its size, each card
-   leads with one figure, and supporting numbers sit in labeled tiles
-   instead of sentences. No new colors: the meter is the accent, tables
-   use the site's better / worse pair (blue / orange) with a neutral
-   track. */
+/* The header: the brand, the site's pages, and the Basic / Deep dive
+   switch on one line. */
+.siteHeader{flex-wrap:nowrap;gap:32px;padding:14px 0;margin-bottom:26px;}
+.brandRow{gap:10px;flex:none;}
+.brandBadge{width:32px;height:32px;filter:none;}
+.siteHeader h1{font-size:20px;line-height:1;white-space:nowrap;}
+.brandTag{display:none;}
+.modeSwitch{flex:none;margin-left:auto;padding:3px;border-radius:8px;}
+.modeSwitch button{font:600 13px var(--font);border-radius:6px;padding:7px 13px;margin:0;}
+.siteFooter{max-width:1040px;margin:0 auto;padding:22px 20px 44px;font-size:13px;color:var(--text-dim);}
 
-/* Section headings carry the page: full ink, more air above. */
-h3{color:var(--text);font-size:17px;font-weight:700;letter-spacing:-.005em;margin-top:30px;}
-:is(.pickCard,.streakStat,.betsPanel,.whatIf,.stat,.panel,.game,.vizCard,.infoCard,.methodCard,.helpPop,.propCard,.cbbMatchup) h3{margin-top:0;}
+/* 6: three levels of navigation. */
+.pageTabs{flex:1;min-width:0;gap:4px 26px;}
+.pageTabs .tabButton,:is(#nflTabs,#mlbSubTabs,#cbbTabs) .tabButton{margin:0;padding:6px 0;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;color:var(--text-dim);font-size:15px;font-weight:500;}
+.pageTabs .tabButton:hover,:is(#nflTabs,#mlbSubTabs,#cbbTabs) .tabButton:hover{color:var(--text);border-bottom-color:var(--border-strong);opacity:1;}
+.pageTabs .tabButton.active,:is(#nflTabs,#mlbSubTabs,#cbbTabs) .tabButton.active{background:none;color:var(--text);font-weight:600;border-bottom-color:var(--accent);}
+.pageTabs .tabButton:focus,:is(#nflTabs,#mlbSubTabs,#cbbTabs) .tabButton:focus{box-shadow:none;}
+.pageTabs .tabButton:focus-visible,:is(#nflTabs,#mlbSubTabs,#cbbTabs) .tabButton:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+:is(#nflTabs,#mlbSubTabs,#cbbTabs){gap:0 24px;margin:0 0 8px;border-bottom:1px solid var(--border);}
+:is(#nflTabs,#mlbSubTabs,#cbbTabs) .tabButton{margin-bottom:-1px;padding:8px 0;}
+.sportHeader{margin:0 0 6px;}
+.sportHeading{font-size:26px;}
 
-/* Rows inside a panel sit a shade lighter than the panel, so the panel
-   reads as one group and each row as one thing. */
-.panel .game,.panel .cbbGame{background:color-mix(in srgb,var(--bg-card) 62%,#fff);border-top-color:color-mix(in srgb,var(--border) 60%,transparent);border-right-color:color-mix(in srgb,var(--border) 60%,transparent);border-bottom-color:color-mix(in srgb,var(--border) 60%,transparent);}
-.panel .game>summary:hover{background:color-mix(in srgb,var(--bg-card) 40%,#fff);}
+/* 1: plain sections. */
+.wrap{max-width:760px;margin:0 auto;padding:18px 0 40px;}
+.wrap header{align-items:flex-end;margin-bottom:10px;}
+.wrap h1{font-size:40px;line-height:1.1;font-weight:700;}
+.subtitle{font-size:16px;line-height:1.55;max-width:58ch;margin:0 0 48px;}
+.panel{background:none;border:0;border-radius:0;overflow:visible;margin:0 0 56px;}
+.panel-head{padding:0;margin:0;border:0;font-size:26px;font-weight:700;line-height:1.2;}
+.panel .stat-line{display:block;margin:4px 0 16px;font-size:15px;color:var(--text-dim);}
+.panel .stat-line b{font-weight:inherit;color:inherit;}
+.panelQuiet .stat-line{margin-bottom:0;}
+.empty-note{padding:14px 0;font-size:15px;}
+.streakStats,.stat-row{gap:14px 44px;}
+.streakStat,.stat{background:none;border:0;border-radius:0;padding:0;min-width:0;text-align:left;}
+.streakStat .value,.stat .btsValue{font-size:26px;font-weight:700;letter-spacing:0;line-height:1.15;color:var(--text);font-variant-numeric:tabular-nums;}
+.streakStat .label{margin-top:2px;font-weight:600;color:var(--text);}
+.recordLine{margin:0 0 6px;max-width:68ch;color:var(--text-dim);}
+.recordLine b{font-weight:600;color:var(--text);}
+.meetings,.meetings.pickCard{max-width:none;padding:0;background:none;border:0;border-radius:0;}
+.betsPanel,#nflBets .betsPanel{max-width:none;background:none;border:0;border-left:3px solid var(--accent);border-radius:0;padding:2px 0 2px 18px;}
+.betsPanel p{max-width:76ch;}
 
-/* The glance meter along a game row's bottom edge. */
-.game>summary,.cbbGame{position:relative;}
-.cbbGame{overflow:hidden;}
-.game>summary{padding-bottom:14px;}
-.cbbGame{padding-bottom:14px;}
-.pickMeter{position:absolute;left:0;right:0;bottom:0;height:4px;background:color-mix(in srgb,var(--text) 9%,transparent);}
-.pickMeterFill{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:0 2px 2px 0;}
-.pickMeterVegas{position:absolute;top:-3px;bottom:0;width:2px;margin-left:-1px;background:var(--text);}
-.probFig{font-size:1.18em;font-weight:800;letter-spacing:-.01em;}
-.game .prob .mkt{white-space:nowrap;}
-.reportKey .meterKey::before{width:22px;height:4px;border-radius:0 2px 2px 0;background:linear-gradient(90deg,var(--accent) 60%,color-mix(in srgb,var(--text) 14%,transparent) 60%);vertical-align:2px;}
+/* 1 and 3: a list of games is a table without the boxes. */
+.gameListHead{display:grid;grid-template-columns:var(--game-cols);gap:0 12px;padding:0 12px 10px;font-size:13px;color:var(--text-dim);border-bottom:1px solid var(--border);}
+.gameListHead span:nth-child(2),.gameListHead span:nth-child(3){text-align:right;}
+.game,.panel .game{margin:0;border:0;border-bottom:1px solid var(--border);border-radius:0;background:none;}
+.game:last-child{margin-bottom:0;}
+.game>summary{display:grid;grid-template-columns:var(--game-cols);align-items:center;gap:0 12px;padding:15px 12px;}
+.game.hasBet>summary{background:var(--pick-tint);}
+.game>summary:hover,.panel .game>summary:hover{background:var(--bg-hover);}
+.reportDot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:11px;vertical-align:middle;background:var(--report-before);}
+.report-after .reportDot{background:var(--report-after);}
+.game .btsMatchup{font-size:15px;color:var(--text-dim);}
+.game .btsMatchup .winner{font-weight:700;color:var(--text);background:none;padding:0;border-radius:0;}
+.game .prob{text-align:right;font-size:15px;color:var(--text);}
+.probFig{font-size:18px;font-weight:700;letter-spacing:0;}
+.game .mkt{text-align:right;font-size:15px;color:var(--text-dim);font-variant-numeric:tabular-nums;white-space:nowrap;}
+.game .mkt .noLine{font-size:13px;}
+.rowNote{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 10px;font-size:13px;text-align:right;}
+.rowNote :is(.leanBadge,.bet-badge){padding:0;border:0;border-radius:0;background:none;color:var(--success);font-size:13px;font-weight:600;white-space:normal;}
+.rowNote :is(.lean-held,.lean-loss,.lean-push){color:var(--text-dim);font-weight:400;}
+.game .gameMore{justify-self:end;}
+.gameDetail{padding:6px 12px 22px 29px;font-size:15px;}
+.listKey{display:flex;flex-wrap:wrap;gap:6px 26px;margin:14px 0 0;padding:0 12px;font-size:13px;color:var(--text-dim);}
+.keyDot::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:9px;vertical-align:middle;background:var(--report-before);}
+.keyDot.after::before{background:var(--report-after);}
+.keyBet::before{content:"";display:inline-block;width:16px;height:11px;margin-right:9px;vertical-align:-1px;border-radius:2px;background:var(--pick-tint);border:1px solid var(--border-strong);}
+.pickCard.report-before,.pickCard.report-after{outline:0;}
+.report-before .reportNote b,.report-after .reportNote b{color:inherit;}
+
+/* College hoops games in the same list. */
+.cbbListHead{grid-template-columns:minmax(0,1fr) 64px 72px;}
+.cbbGame,.panel .cbbGame{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 12px;margin:0;padding:15px 12px;border:0;border-bottom:1px solid var(--border);border-radius:0;background:none;}
+.cbbGameTeams{font-size:15px;color:var(--text-dim);}
+.cbbGameTeams .winner{font-weight:700;color:var(--text);}
+.cbbGamePick{display:grid;grid-template-columns:64px 72px;gap:0 12px;align-items:baseline;margin:0;text-align:right;font-size:15px;}
+.cbbGamePick .dim{font-variant-numeric:tabular-nums;}
+.cbbGameFinal{grid-column:1 / -1;font-size:13px;}
+.cbbGame.right .cbbGameFinal b{color:var(--success);}
+.cbbGame.wrong .cbbGameFinal b{color:var(--danger);}
+.cbbTodayList{padding:0;}
+.cbbTodayMore{display:flex;gap:24px;margin:0;padding:16px 12px 0;font-size:15px;}
 
 /* One game's card (nfl.js): one figure first, then the case in two
-   columns, then the numbers as tiles. */
-.matchCard{padding:18px 20px 14px;}
+   columns, then the numbers as tiles. This is the green one. */
+#nflMatchupPick .pickCard{max-width:none;}
+.matchCard{padding:20px 22px 16px;border-left-width:1px;}
 .mcHead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;}
-.mcHead .pickName{font-size:18px;}
-.mcStatus{margin:0;font-size:11px;font-weight:600;color:var(--text-dim);white-space:nowrap;}
-.mcHero{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px 28px;margin:12px 0 10px;}
+.mcHead .pickName{font-size:20px;}
+.mcStatus{margin:0;font-size:13px;font-weight:500;color:var(--text-dim);white-space:nowrap;}
+.mcHero{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px 32px;margin:12px 0 10px;}
 .mcFig{display:grid;gap:2px;}
-.mcFig b{font-size:52px;line-height:.95;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;}
+.mcFig b{font-size:56px;line-height:.95;font-weight:700;font-variant-numeric:tabular-nums;}
 .mcFig span{font-size:13px;color:var(--text-dim);}
 .mcHero .pickBar{margin:0;}
-.matchCard .pickWhy{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 28px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);}
-.mcTiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:14px 0 10px;}
-.mcTile{background:color-mix(in srgb,var(--bg-card) 55%,#fff);border-radius:8px;padding:10px 12px;display:grid;gap:3px;align-content:start;}
-.mcLabel{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--text-dim);}
-.mcValue{font-size:16px;font-weight:700;line-height:1.25;}
-.mcSub{font-size:12px;line-height:1.4;color:var(--text-dim);}
-@media (max-width:700px){
-.matchCard{padding:14px 14px 12px;}
-.mcHero{grid-template-columns:1fr;}
-.mcFig b{font-size:44px;}
-}
+.matchCard .pickWhy{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 32px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);}
+.matchCard .pickWhy ul{font-size:15px;}
+.mcTiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0 10px;}
+.mcTile{background:color-mix(in srgb,var(--text) 6%,transparent);border-radius:8px;padding:10px 12px;display:grid;gap:3px;align-content:start;}
+.mcLabel{font-size:13px;font-weight:600;color:var(--text-dim);}
+.mcValue{font-size:18px;font-weight:700;line-height:1.25;}
+.mcSub{font-size:13px;line-height:1.4;color:var(--text-dim);}
 
 /* Bars inside table cells (mlb_war.js, nfl_player_value.js,
-   war_teams.js). --v is the share of the largest value listed. */
-.cellBar,.cellDiv{display:inline-block;position:relative;height:6px;border-radius:3px;margin-right:9px;vertical-align:middle;background:color-mix(in srgb,var(--text) 10%,transparent);}
-/* Floated to the cell's left edge so a column's bars line up whatever the
+   war_teams.js). --v is the share of the largest value listed. Floated
+   to the cell's left edge so a column's bars line up whatever the
    figure's width. */
-.cellBar,.cellDiv{float:left;margin-top:.5em;}
+.cellBar,.cellDiv{float:left;position:relative;height:6px;border-radius:3px;margin:.5em 9px 0 0;background:color-mix(in srgb,var(--text) 10%,transparent);}
 .cellBar{width:56px;}
 .cellBar::before{content:"";position:absolute;left:0;top:0;bottom:0;width:calc(var(--v) * 100%);min-width:2px;border-radius:3px;background:var(--mlb-better);}
 .cellDiv{width:44px;}
 .cellDiv::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:calc(var(--v) * 50%);border-radius:0 3px 3px 0;background:var(--mlb-better);}
 .cellDiv.neg::before{left:auto;right:50%;border-radius:3px 0 0 3px;background:var(--mlb-worse);}
 .cellDiv::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--border-strong);}
+/* Column headings wrap onto two lines so the widest tables fit the page. */
+.pvTable thead th{white-space:normal;vertical-align:bottom;line-height:1.25;}
+.pvTable .sortHead{white-space:normal;text-align:inherit;}
+.pvTable th,.pvTable td{padding-left:8px;padding-right:8px;}
 /* The bar says which way; the figure stays in the text color. */
 .wtTable td.wtUp,.wtTable td.wtDown{color:inherit;font-weight:500;}
+
 @media (max-width:700px){
+/* The brand and the switch share the first line, the site's pages the
+   second; the sport's own heading (the page it names is already
+   underlined) gives its row back. */
+:root{--game-cols:minmax(0,1fr) 46px 46px 12px;}
+.siteHeader{flex-wrap:wrap;gap:6px 10px;padding:10px 0 0;margin-bottom:14px;}
+.brandRow{order:1;flex:1;min-width:0;}
+.brandBadge{width:28px;height:28px;}
+.siteHeader h1{font-size:18px;}
+.modeSwitch{order:2;}
+.modeSwitch button{padding:6px 10px;}
+.pageTabs{order:3;flex:0 0 100%;gap:0 18px;}
+.pageTabs .tabButton{padding:6px 0 8px;font-size:15px;}
+.sportHeader{display:none;}
+:is(#nflTabs,#mlbSubTabs,#cbbTabs){flex-wrap:nowrap;overflow-x:auto;gap:0 18px;}
+:is(#nflTabs,#mlbSubTabs,#cbbTabs) .tabButton{flex:0 0 auto;font-size:15px;}
+h2{margin-top:34px;}
+h3{margin-top:28px;}
+.wrap{padding-top:8px;}
+.wrap h1{font-size:34px;}
+.subtitle{margin-bottom:36px;}
+.panel{margin-bottom:44px;}
+.streakStat{flex:1 1 calc(50% - 22px);padding:0;}
+.gameListHead span:nth-child(4){display:none;}
+.gameListHead,.game>summary,.cbbGame,.panel .cbbGame{padding-left:4px;padding-right:4px;}
+.rowNote{grid-column:1 / -1;grid-row:2;justify-content:flex-start;padding-left:17px;}
+.game .gameMore{grid-column:4;grid-row:1;}
+.game>summary{row-gap:2px;}
+.gameDetail{padding:6px 4px 20px 21px;}
+.listKey,.cbbTodayMore{padding-left:4px;padding-right:4px;}
+.cbbListHead{grid-template-columns:minmax(0,1fr) 46px 60px;}
+.cbbGamePick{grid-template-columns:46px 60px;}
+.matchCard{padding:14px 14px 12px;}
+.mcHero{grid-template-columns:1fr;}
+.mcFig b{font-size:48px;}
 .cellBar{width:30px;margin-right:6px;}
 .cellDiv{display:none;}
 }
 
-/* Headline tiles: the figure first. */
-.streakStat .value{font-size:30px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1;}
-.streakStat .label{font-weight:600;color:var(--text);}
+/* Nothing under 12px: the browser's own "smaller" for <small> and the
+   em-sized table notes come out below it at 13px text. */
+small{font-size:12px;}
+td .dim{font-size:12px;}
+.mlbBoxNotes{font-size:13px;}

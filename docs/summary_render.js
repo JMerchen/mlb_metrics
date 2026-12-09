@@ -741,19 +741,6 @@ return `<table class="trackRecord">
 // say Yankees 59%"), a color bar down its left edge (NFL: before or after
 // the final injury report), and a click to open the rest: each team's
 // chance as a bar, the weather, the predicted total and each team's EPA.
-// A game row's glance meter: how sure we are of our pick, from a coin flip
-// at the left edge to certain at the right, with a tick where Vegas has
-// the same team (at the left edge when Vegas has them under 50%). It adds
-// no words: the row's text says the same thing.
-function pickMeterHtml(g, sport){
-const p = srNum(g.predicted_probability)
-if(p === null){ return "" }
-const at = x => (Math.max(0, Math.min(1, (x - 0.5) / 0.5)) * 100).toFixed(1)
-const vegas = srNum(g.market_predicted_winner_probability)
-const label = `${srTeam(g.predicted_winner, sport)} ${srPct(p)}${vegas !== null ? `, Vegas ${srPct(vegas)}` : ""}. The bar runs from 50% to 100%${vegas !== null ? "; the tick is Vegas" : ""}.`
-return `<span class="pickMeter" role="img" aria-label="${srEsc(label)}" title="${srEsc(label)}"><span class="pickMeterFill" style="width:${at(p)}%"></span>${vegas === null ? "" : `<span class="pickMeterVegas" style="left:${at(vegas)}%"></span>`}</span>`
-}
-
 function gamePickRowHtml(g, sport, extras){
 const track = sport === "nfl" ? trackRecordNote(g, extras && extras.confidence) : ""
 const spread = sport === "nfl" ? spreadText(g, sport) : ""
@@ -778,18 +765,25 @@ const weatherLine = sport !== "nfl" ? ""
 ? `<div class="gameWeather"><span class="wxIcon" aria-hidden="true">${weather.icon}</span><span>${srEsc(weather.label)}</span></div>`
 : `<div class="gameWeather"><span class="wxIcon" aria-hidden="true">🗓️</span><span>Forecast comes the day before the game</span></div>`
 const epa = sport === "nfl" ? teamEpaHtml(g, sport) : ""
-return `<details class="game${report ? ` report-${report}` : ""}">
+// A row is four columns - the game, what we say, what Vegas says, and a
+// note when there is a bet or lean - under the list's column headings
+// (gamePicksListHtml). The words a sighted reader gets from the headings
+// stay in the row for a screen reader. A row with a bet of ours is tinted.
+const hasBet = units > 0 || (sport === "nfl" && (spreadBet(g, sport) || totalLean(g)))
+const dot = report
+? `<span class="reportDot" title="${report === "after" ? "Repriced after the final injury report" : "Picked before the final injury report"}"></span>` : ""
+return `<details class="game${report ? ` report-${report}` : ""}${hasBet ? " hasBet" : ""}">
 <summary>
-<div class="btsMatchup">
-<span class="${homePicked ? "" : "winner"}">${away}</span> at
+<div class="btsMatchup">${dot}<span class="${homePicked ? "" : "winner"}">${away}</span> at
 <span class="${homePicked ? "winner" : ""}">${home}</span>
 </div>
-${pickMeterHtml(g, sport)}
-<span class="prob">We say <b>${pick} <span class="probFig">${srPct(g.predicted_probability)}</span></b>${vegas !== null ? `<span class="mkt">&nbsp;&middot; Vegas ${srPct(vegas)}</span>` : ""}</span>
-${weather && !weather.indoor ? `<span class="wxIcon wxPeek" title="${srEsc(weather.label)}" aria-hidden="true">${weather.icon}</span>` : ""}
+<span class="prob"><span class="srOnly">We say ${pick} </span><b class="probFig">${srPct(g.predicted_probability)}</b></span>
+<span class="mkt">${vegas !== null ? `<span class="srOnly">&nbsp;&middot; Vegas </span>${srPct(vegas)}` : `<span class="noLine">No line</span>`}</span>
+<span class="rowNote">
 ${bet}
 ${sport === "nfl" ? spreadBetBadgeHtml(g, sport) : ""}
 ${sport === "nfl" ? totalLeanBadgeHtml(g) : ""}
+</span>
 <span class="gameMore" aria-hidden="true"></span>
 </summary>
 <div class="gameDetail">
@@ -815,13 +809,14 @@ function gamePicksListHtml(picks, sport, extras){
 if(!picks || !picks.length){
 return '<div class="empty-note">No games scheduled yet.</div>'
 }
-return picks.map(g => gamePickRowHtml(g, sport, extras)).join("")
+return `<div class="gameListHead" aria-hidden="true"><span>Game</span><span>We say</span><span>Vegas</span><span></span><span></span></div>`
++ picks.map(g => gamePickRowHtml(g, sport, extras)).join("")
 }
 
 if (typeof module !== "undefined" && module.exports) {
 module.exports = {
 srPct, streakTilesHtml, btsPicksHtml, gamePicksRecordHtml, gamePickRowHtml, gamePicksListHtml, totalPointsText,
-srWeather, pickBarHtml, pickMeterHtml, totalLean, totalLeanBadgeHtml, totalRangeNote, totalLeanCloseNote, totalLeanReason,
+srWeather, pickBarHtml, totalLean, totalLeanBadgeHtml, totalRangeNote, totalLeanCloseNote, totalLeanReason,
 betWorstLine, betPriceFloor, betsPanelHtml, matchupOptions, weekBetsHtml, meetingInfo, pastMeetingsHtml,
 btsSeasonOver, btsSeasonOverHtml,
 teamEpaHtml, spreadInfo, spreadText, spreadBet, spreadBetWorstLine, spreadBetReason, spreadBetMoneylineNote, spreadNote, spreadBetBadgeHtml, pickReasons, pickReasonsHtml, injuryLineHtml, trackRecordNote, trackRecordTableHtml, pickCrossTab, pickCrossTabHtml,

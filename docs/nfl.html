@@ -99,8 +99,10 @@ Game picks
 
 <p class="sectionIntro">Who we think wins each game, next to what Vegas thinks.</p>
 
+<p class="recordLine basic-only" id="nflGamePickLine"></p>
+
 <div
-class="streakStats"
+class="streakStats deep-only"
 id="nflGamePickStats">
 
 Loading...
@@ -119,8 +121,6 @@ This week, one game at a time
 
 <div id="nflMatchupView">
 
-<div class="reportKey"><span class="before">Picked before the final injury report (Tuesday)</span><span class="after">Repriced after it (the morning of, or the day before, the game)</span></div>
-
 <div
 class="todaysPicks matchupBlock"
 id="nflMatchupPick">
@@ -131,6 +131,7 @@ Loading...
 
 <p class="sectionIntro" data-help-label="What is EPA per play?">EPA per play is how many points a team adds, on average, each snap. On offense higher is better; on defense it is what opponents gain, so lower is better. Ranks are out of 32 (1st is best), from each team's recent games with the latest weighted most.</p>
 
+<div class="deep-only">
 <h4 class="matchupHeading">Units matchup</h4>
 
 <p class="sectionIntro">Each offense's edge against the defense it faces. Passing differential: the average of the team's QB+ and Receiving+, minus the opponent's Pass D+. Rushing differential: its Rushing+ minus the opponent's Run D+. +30 or more (green) is a gap of a standard deviation in that offense's favor, &minus;30 or less (red) the same the other way. Below it, each team's units, where 100 is league average and higher is stronger. Every team's are on the Stats tab.</p>
@@ -139,6 +140,7 @@ Loading...
 class="todaysPicks matchupBlock"
 id="nflMatchupUnits">
 
+</div>
 </div>
 
 <h4 class="matchupHeading" id="nflMatchupMeetingsTitle">The last meetings</h4>
@@ -178,7 +180,7 @@ hidden>
 
 </div>
 
-<div id="nflTrackRecordSection" style="display:none">
+<div id="nflTrackRecordSection" class="deep-only" style="display:none">
 <h3>
 Track record
 </h3>
@@ -188,7 +190,7 @@ Track record
 <div id="nflTrackRecord" class="tableScroll"></div>
 </div>
 
-<div id="nflEvidenceSection" style="display:none">
+<div id="nflEvidenceSection" class="deep-only" style="display:none">
 <h3>
 How strong is the evidence?
 </h3>
@@ -472,6 +474,8 @@ Loading...
 <script src="./nfl.js"></script>
 
 <script src="./install.js"></script>
+
+<footer class="siteFooter">Stats Reference: the numbers driving the leagues, by Jackson Merchen.</footer>
 
 </body>
 

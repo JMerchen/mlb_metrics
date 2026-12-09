@@ -647,13 +647,23 @@ scheduleNflSim()
 function renderNflGamePickStats(summary){
 
 const el = document.getElementById("nflGamePickStats")
+const line = document.getElementById("nflGamePickLine")
 
 if(!summary.length){
 el.innerHTML = "No picks tracked yet"
+if(line){ line.textContent = "No picks tracked yet." }
 return
 }
 
 const s = summary[0]
+
+// Basic shows the record as one sentence; the tiles below are Deep dive's.
+if(line){
+const games = Number(s.model_vs_market_n) || 0
+const picks = games ? `Right on <b>${Math.round(Number(s.model_pick_accuracy) * games)} of ${games}</b> games so far (Vegas: ${Math.round(Number(s.market_pick_accuracy) * games)} of ${games}). ` : ""
+const settled = Number(s.n_bets_advised) || 0
+line.innerHTML = picks + (settled ? `Bets: won <b>${s.bets_won} of ${settled}</b>.` : "No bets settled yet.") + totalLeansRecordHtml(s)
+}
 
 // `deep` tiles show only in Deep dive (docs/mode.js).
 const stat = (value, label, sub, deep = false) =>

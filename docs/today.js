@@ -8,6 +8,12 @@
 // classes, now shared via docs/style.css) so this page looks like that
 // one, minus the chat panel at the bottom.
 
+// When the newest of the files read here was last written, from the
+// server's Last-Modified header: what "Updated" at the top of the page
+// means. (It used to be the latest game date in the files, which for a
+// football week is next Monday.)
+let filesUpdated = null
+
 async function loadCSV(path){
 
 const response = await fetch(`${path}?t=${Date.now()}`, {cache:"no-store"})
@@ -15,6 +21,9 @@ const response = await fetch(`${path}?t=${Date.now()}`, {cache:"no-store"})
 if(!response.ok){
 throw new Error(`Failed to load ${path}: ${response.status}`)
 }
+
+const modified = new Date(response.headers.get("last-modified") || "")
+if(!Number.isNaN(modified.getTime()) && (!filesUpdated || modified > filesUpdated)){ filesUpdated = modified }
 
 const text = await response.text()
 
@@ -138,6 +147,25 @@ listEl.innerHTML = '<div class="empty-note">No games scheduled yet.</div>'
 statEl.textContent = ''
 return
 }
+// The files keep the last slate they had: in the off-season that is a game
+// from weeks ago. So a sport with nothing coming drops to the bottom of
+// the page as one line, instead of leading it with a stale game.
+const today = localIsoDate()
+if(!data.upcomingPicks.some(p => p.date >= today)){
+const panel = document.getElementById(`${sport}-panel`)
+const [page, name, games] = sport === "mlb" ? ["./predictive.html", "Baseball", "Beat the Streak and game picks"] : ["./nfl.html", "Football", "Game picks"]
+const days = Math.round((new Date(today + "T12:00:00") - new Date(data.asOf + "T12:00:00")) / 86400000)
+document.getElementById(`${sport}-gp-head`).textContent = name
+statEl.innerHTML = days > 7
+? `The season is over. ${games} return on ${sport === "mlb" ? "Opening Day" : "opening weekend"}. <a href="${page}">See how our picks did this year</a>`
+: `No ${sport === "mlb" ? "games today" : "games left this week"}. <a href="${page}">The ${sport === "mlb" ? "MLB" : "NFL"} page</a> has the season so far.`
+listEl.innerHTML = ""
+const key = document.getElementById(`${sport}-gp-key`)
+if(key){ key.style.display = "none" }
+panel.classList.add("panelQuiet")
+panel.parentNode.appendChild(panel)
+return
+}
 statEl.innerHTML = gamePicksRecordHtml(data.summary, data.summary.current)
 listEl.innerHTML = gamePicksListHtml(data.upcomingPicks, sport, {confidence: data.confidence})
 }
@@ -173,7 +201,9 @@ loadGamePicksSection('nfl_game_picks', {groupByWeek: true}),
 // with picks - so not on off days, and not all offseason.
 const btsToday = bts.asOf === localIsoDate() && bts.todaysPicks.length > 0
 const latest = [bts.asOf, mlb.asOf, nfl.asOf].filter(Boolean).sort().slice(-1)[0]
-document.getElementById('asof-badge').textContent = latest ? 'Updated ' + friendlyDate(latest) : 'No data yet'
+// Never a date still to come: without the header, the latest game date up to today.
+const updated = filesUpdated ? localIsoDate(filesUpdated) : latest && latest > localIsoDate() ? localIsoDate() : latest
+document.getElementById('asof-badge').textContent = updated ? 'Updated ' + friendlyDate(updated) : 'No data yet'
 if(btsToday){
 renderStats(bts.summary, bts.topApproach)
 renderPicks(bts.todaysPicks)
