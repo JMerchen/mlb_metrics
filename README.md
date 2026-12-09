@@ -5945,31 +5945,59 @@ level wins ... That number should be tested and built a smart manner";
   in its situation), and football against nflWAR, PFF, Approximate Value
   and DYAR / QBR.
 
-## Data design pass: numbers you can read without reading (2026-12-09)
+## Design pass: plain sections, column rows, one green (2026-12-09)
 
 Why (user: "enhance the look and feel of the data so it feels ground
-breaking and not overwhelming"). No model or data change; the same
-numbers, shown so their size is visible before the figure is read.
+breaking and not overwhelming", then an eight-point review and a Today
+mockup from the frontend-design skill the user ran). No model or data
+change. Two passes on the same day; this is where it ended.
 
-- **Game rows** (`summary_render.js` `pickMeterHtml`, `cbb_render.js`):
-  a thin meter along each row's bottom edge - how sure we are, from 50%
-  at the left to 100% at the right, with a tick where Vegas has the same
-  team - so a slate can be scanned by length. The row's words are
-  unchanged; the meter adds none. Rows inside a panel sit a shade lighter
-  than the panel.
-- **NFL pick card** (`nfl.js` `nflPickCardHtml`): one figure first (the
-  win chance at 52px beside the two-sided bar), the case for and against
-  in two columns, and the spread, likely margin and total as three
-  labeled tiles where there were six sentences.
+- **Sections are plain** (`style.css`, "Card color" and "Design pass").
+  A section is a heading and its content on the page; a list of games is
+  rows under column headings (`gamePicksListHtml`: Game, We say, Vegas, a
+  note) split by hairlines. This replaces the 2026-11-19 choice of one
+  green for every card in both modes: boxes of the same tint inside each
+  other were the main reason pages read as crowded, and the light cards
+  glared on Deep dive's dark page. Green now means one thing - our pick
+  or a bet of ours (the NFL pick card, Beat the Streak hitters, a tinted
+  row) - and every other card takes its mode's own surface.
+- **Game rows carry fewer signals** (`gamePickRowHtml`): the pick in
+  bold instead of a pill, a small dot for the injury report (purple
+  before, blue after) instead of a colored edge, bets and leans as plain
+  text, weather only in the opened detail, and a real legend instead of
+  checkbox-looking keys. The words a sighted reader gets from the column
+  headings stay in each row for a screen reader. (The first pass put a
+  50%-to-100% meter along each row; the mockup's columns replaced it.)
+- **Type**: Barlow, self-hosted in `docs/fonts/` (SIL Open Font License,
+  from the @fontsource packages), with Barlow Semi Condensed for
+  headings and figures. Every size in the sheet was mapped onto 13 / 15 /
+  18 / 26px; body text is 15px and nothing is under 12px (chart ticks,
+  the schedule sheet and the bracket keep tight sizes at that floor).
+- **Navigation**: the site's pages are text links with an underline on
+  the current one, a sport's tabs are underlined too, and a filled
+  orange control is a button. The header is one line; on a phone the
+  brand and the Basic / Deep dive switch share the first line and the
+  pages the second. The tagline moved to a footer on every page.
+- **One page**: 1040px centered everywhere (760 for the Today column);
+  no colored word in headings; the widest tables wrap their column
+  headings instead of scrolling.
+- **Basic is basic** (`nfl.html`): the NFL Picks tab stops at a one-line
+  record, this week's games and the bets on them; the record tiles, the
+  units matchup, the track-record cross tab and the evidence table are
+  Deep dive's.
+- **NFL pick card** (`nflPickCardHtml`): one figure first (the win
+  chance beside the two-sided bar), the case for and against in two
+  columns, and the spread, likely margin and total as three labeled
+  tiles where there were six sentences.
 - **Tables** (`mlb_war.js`, `nfl_player_value.js`, `war_teams.js`): the
   WAR column carries a bar against the best value listed; the team
   table's signed columns carry a bar from the middle in the site's
-  better / worse pair (blue / orange). The figures stay in the text
-  color - the bar says which way, replacing the green / red text.
-- **Type**: section headings in full ink with more air above; headline
-  tiles lead with a heavier figure.
-- All of it is one block at the end of `style.css` ("Data design pass");
-  remove the block and the marks fall back to plain rows and tables.
+  better / worse pair, replacing green / red text.
+- **Today** (`today.js`): "Updated" is when the files were last written
+  (the server's Last-Modified), not the latest game date in them - which
+  for a football week is next Monday. A sport with nothing coming drops
+  to the bottom as one line instead of leading the page with its last
+  game from weeks ago.
 
 ## The Cowboys question: NFL team WAR's defense, and totals for a team on a run (2026-11-27)
 

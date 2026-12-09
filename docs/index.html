@@ -68,31 +68,35 @@ href="./style.css">
     <h1>Today</h1>
     <span class="asof" id="asof-badge"></span>
   </header>
-  <p class="subtitle">Our picks for today in one place. The <a href="./predictive.html">MLB</a>, <a href="./nfl.html">NFL</a> and <a href="./cbb.html">College Hoops</a> pages have the full details, and <a href="./methodology.html">How it works</a> explains the models.</p>
+  <p class="subtitle">Our picks for today in one place. Each league's page has the full details, and <a href="./methodology.html">How it works</a> explains the models.</p>
 
   <div class="stat-row" id="stat-row">Loading...</div>
 
-  <div class="panel" id="bts-panel">
-    <div class="panel-head">Beat the Streak: who gets a hit today</div>
+  <section class="panel" id="bts-panel">
+    <h2 class="panel-head">Beat the Streak: who gets a hit today</h2>
     <div class="picks" id="picks-list">Loading...</div>
-  </div>
+  </section>
 
-  <div class="panel">
-    <div class="panel-head with-stats"><span>Baseball games</span><span class="stat-line" id="mlb-gp-stat-line"></span></div>
+  <section class="panel" id="mlb-panel">
+    <h2 class="panel-head" id="mlb-gp-head">Baseball games</h2>
+    <p class="stat-line" id="mlb-gp-stat-line"></p>
     <div class="picks" id="mlb-gp-list">Loading...</div>
-  </div>
+  </section>
 
-  <div class="panel">
-    <div class="panel-head with-stats"><span>Football games this week</span><span class="stat-line" id="nfl-gp-stat-line"></span></div>
-    <div class="reportKey" style="padding:10px 16px 0"><span class="before">Before the final injury report</span><span class="after">After it</span><span class="meterKey">Bar: how sure we are, from 50% to 100% (the tick is Vegas)</span></div>
+  <section class="panel" id="nfl-panel">
+    <h2 class="panel-head" id="nfl-gp-head">Football this week</h2>
+    <p class="stat-line" id="nfl-gp-stat-line"></p>
     <div class="picks" id="nfl-gp-list">Loading...</div>
-  </div>
+    <p class="listKey" id="nfl-gp-key"><span class="keyDot before">Picked before the final injury report</span><span class="keyDot after">Repriced after it</span><span class="keyBet">A bet or lean of ours</span></p>
+  </section>
 
-  <div class="panel" id="cbb-panel" style="display:none">
-    <div class="panel-head with-stats"><span>College hoops: today's best games</span><span class="stat-line" id="cbb-stat-line"></span></div>
+  <section class="panel" id="cbb-panel" style="display:none">
+    <h2 class="panel-head">College hoops: today's best games</h2>
+    <p class="stat-line" id="cbb-stat-line"></p>
+    <div class="gameListHead cbbListHead" aria-hidden="true"><span>Game</span><span>We say</span><span>Score</span></div>
     <div class="picks cbbTodayList" id="cbb-list"></div>
-    <div class="cbbTodayMore"><a href="./cbb.html#games">Every game</a>&nbsp;&middot; <a href="./cbb.html">March Madness odds</a></div>
-  </div>
+    <p class="cbbTodayMore"><a href="./cbb.html#games">Every game</a> <a href="./cbb.html">March Madness odds</a></p>
+  </section>
 </div>
 
 </div>
@@ -108,6 +112,8 @@ href="./style.css">
 <script src="./today.js"></script>
 
 <script src="./install.js"></script>
+
+<footer class="siteFooter">Stats Reference: the numbers driving the leagues, by Jackson Merchen.</footer>
 
 </body>
 

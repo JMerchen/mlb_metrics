@@ -4,7 +4,7 @@ const assert = require("node:assert/strict")
 global.teamName = require("./teams.js").teamName
 const {
   srPct, streakTilesHtml, btsPicksHtml, gamePicksRecordHtml, gamePickRowHtml, totalPointsText, teamEpaHtml,
-  srWeather, pickBarHtml, pickMeterHtml,
+  srWeather, pickBarHtml,
 } = require("./summary_render.js")
 
 const text = html => html.replace(/<[^>]+>/g, "").replace(/&middot;/g, "·").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim()
@@ -44,7 +44,7 @@ test("game row: a bet reads as a sentence, not units shorthand", () => {
     home_team: "SEA", away_team: "LAC", predicted_winner: "SEA",
     predicted_probability: 0.82, market_predicted_winner_probability: "", bet_units: 1.73, bet_team: "SEA",
   }, "nfl")
-  assert.equal(face(html), "Chargers at Seahawks We say Seahawks 82% Bet Seahawks · 1.7 units")
+  assert.equal(face(html), "Chargers at Seahawks We say Seahawks 82% No line Bet Seahawks · 1.7 units")
   assert.match(detail(html), /Before the final injury report$/)
 })
 
@@ -152,7 +152,7 @@ test("NFL weather: a symbol and plain words, indoors, or not yet", () => {
     home_team: "TB", away_team: "ATL", predicted_winner: "TB", predicted_probability: 0.6,
     weather_indoor: 0, weather_temp: 78, weather_wind: 9, weather_rain: 0.9, weather_code: 63,
   }, "nfl")
-  assert.match(face(html), /🌧️/)
+  assert.doesNotMatch(face(html), /🌧️/)                      // the weather is in the detail, not on the row
   assert.match(detail(html), /🌧️78°F, wind 9 mph, 90% chance of rain/)
 })
 
@@ -512,15 +512,21 @@ test("NFL card and page: the track record behind a pick", () => {
   assert.equal(trackRecordTableHtml([], {}), "")
 })
 
-test("pickMeterHtml: a wordless meter from 50% to 100% with Vegas's tick", () => {
-  const html = pickMeterHtml({ home_team: "DET", away_team: "TEN", predicted_winner: "DET", predicted_probability: 0.75,
-    market_predicted_winner_probability: 0.6 }, "nfl")
-  assert.match(html, /pickMeterFill" style="width:50.0%"/)
-  assert.match(html, /pickMeterVegas" style="left:20.0%"/)
-  assert.match(html, /aria-label="Lions 75%, Vegas 60%\./)
-  assert.equal(text(html), "")                                   // the row's own words say it
-  // Vegas on the other side of 50% sits at the left edge; no Vegas, no tick; no pick, no meter.
-  assert.match(pickMeterHtml({ predicted_winner: "DET", predicted_probability: 0.55, market_predicted_winner_probability: 0.45 }, "nfl"), /pickMeterVegas" style="left:0.0%"/)
-  assert.doesNotMatch(pickMeterHtml({ predicted_winner: "DET", predicted_probability: 0.55 }, "nfl"), /pickMeterVegas/)
-  assert.equal(pickMeterHtml({ predicted_winner: "DET" }, "nfl"), "")
+test("a game row is columns: a dot for the injury report, our figure, Vegas's or 'No line', and a tint for a bet", () => {
+  const row = gamePickRowHtml({ home_team: "SF", away_team: "LA", predicted_winner: "SF", predicted_probability: 0.66,
+    market_predicted_winner_probability: 0.69, injury_report: "after" }, "nfl")
+  assert.match(row, /class="game report-after"/)
+  assert.match(row, /reportDot" title="Repriced after the final injury report"/)
+  assert.match(row, /<b class="probFig">66%<\/b>/)
+  assert.equal(face(row), "Rams at 49ers We say 49ers 66% · Vegas 69%")       // a screen reader still gets the words
+  assert.doesNotMatch(row, /hasBet|wxPeek/)
+  const noLine = gamePickRowHtml({ home_team: "SEA", away_team: "NYG", predicted_winner: "SEA", predicted_probability: 0.72 }, "nfl")
+  assert.equal(face(noLine), "Giants at Seahawks We say Seahawks 72% No line")
+  const bet = gamePickRowHtml({ home_team: "SEA", away_team: "LAC", predicted_winner: "SEA", predicted_probability: 0.82,
+    bet_units: 1.7, bet_team: "SEA" }, "nfl")
+  assert.match(bet, /class="game report-before hasBet"/)
+  // The list leads with the column headings.
+  const { gamePicksListHtml } = require("./summary_render.js")
+  assert.match(gamePicksListHtml([{ home_team: "SEA", away_team: "NYG", predicted_winner: "SEA", predicted_probability: 0.72 }], "nfl"),
+    /^<div class="gameListHead" aria-hidden="true"><span>Game<\/span><span>We say<\/span><span>Vegas<\/span>/)
 })
