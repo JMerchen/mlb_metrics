@@ -188,9 +188,9 @@ def write_beat_the_streak_export(predictions_log_path: str, output_dir: str, as_
 
     Only picks up to config.REGULAR_SEASON_END count - Beat the Streak is a
     regular-season contest - and the summary carries `season_over` (whether
-    `as_of_date` is past that) and `season_end`, which the Today page and
-    the Assistant tab use to say the season is over instead of showing
-    the last picks as today's."""
+    `as_of_date` is past that) and `season_end`, which the Today page
+    uses to say the season is over instead of showing the last picks as
+    today's."""
     if not os.path.exists(predictions_log_path):
         return
     log = pd.read_csv(predictions_log_path, parse_dates=["date"])

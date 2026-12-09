@@ -1,12 +1,6 @@
-// Today's Summary - the real site's landing page. A distilled, read-only
-// snapshot (stats + Beat the Streak picks + MLB/NFL Game Picks) built
-// from the same real, currently-live docs/data/*.csv files every other
-// page reads - no embedded/curated data, no chat (that's the Claude
-// Artifact's Assistant tab's job). The render functions and markup here
-// intentionally mirror scripts/templates/bts_assistant_template.html's
-// own renderStats/renderPicks/renderGamePicks (same DOM ids, same CSS
-// classes, now shared via docs/style.css) so this page looks like that
-// one, minus the chat panel at the bottom.
+// Today - the site's landing page. A distilled, read-only snapshot
+// (stats + Beat the Streak picks + MLB/NFL game picks + college hoops)
+// built from the same live docs/data files every other page reads.
 
 // When the newest of the files read here was last written, from the
 // server's Last-Modified header: what "Updated" at the top of the page
@@ -72,8 +66,7 @@ const todaysPicks = picks
 // row per model version, not needed here.
 const summary = summaryRows[0] || {}
 
-// Same qualifier/derivation as build_bts_assistant_page.py's
-// build_payload: PA_L+PA_R >= 30, name = first + last, ranked by
+// Qualifier: PA_L+PA_R >= 30, name = first + last, ranked by
 // Approach - "today's top approach" is just the #1 row.
 const qualified = wave
 .filter(w => (Number(w.PA_L) + Number(w.PA_R)) >= 30)
@@ -89,8 +82,7 @@ return {asOf, todaysPicks, summary, topApproach: qualified[0] || null}
 
 }
 
-// Mirrors build_bts_assistant_page.py's _game_picks_section - groupByWeek
-// (NFL only) groups "upcoming" by the whole (season, week) slate instead
+// groupByWeek (NFL only) groups "upcoming" by the whole (season, week) slate instead
 // of a single date, since real NFL weeks span Thu/Sun/Mon (see
 // how docs/summary_render.js matchupOptions picks the week for the NFL page).
 async function loadGamePicksSection(prefix, {groupByWeek = false} = {}){
@@ -129,8 +121,7 @@ return {asOf, upcomingPicks: upcoming, summary, confidence}
 
 }
 
-// Rendering lives in summary_render.js (shared with the full-site
-// artifact's Assistant tab, so the two can't drift apart again).
+// Rendering lives in summary_render.js.
 function renderStats(all, top){
 document.getElementById('stat-row').innerHTML = streakTilesHtml(all, top)
 }

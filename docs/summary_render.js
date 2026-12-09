@@ -1,9 +1,6 @@
 // Plain-language rendering for the Today page (docs/today.js) and the
-// full-site artifact's Assistant tab (scripts/templates/bts_assistant_template.html,
-// which inlines this file and teams.js). One copy on purpose: the Assistant
-// tab used to keep its own duplicate of this code, and the two drifted
-// apart (2026-10-10). Pure functions returning HTML strings, so node tests
-// can check the wording.
+// NFL and MLB picks pages. Pure functions returning HTML strings, so node
+// tests can check the wording.
 //
 // The wording rule: say it the way you would to a friend. Whole-number
 // percentages, team nicknames, "we say / Vegas says", records as "right 12

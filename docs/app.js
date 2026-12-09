@@ -1,7 +1,7 @@
 // MLB Picks (predictive.html) and Stats (stats.html) pages: loads the CSVs
 // and wires the DOM. The rendering itself lives in mlb_render.js. Each
 // section renders only when its element is on the page, so one script
-// serves both pages (and the full-site artifact, which holds both).
+// serves both pages.
 
 async function loadCSV(path){
 
