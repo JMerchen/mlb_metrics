@@ -45,7 +45,7 @@ return value < 0.05
 : `not significant (p=${value.toFixed(2)})`
 }
 
-const NFL_TABS = ["picks", "stats", "playerprops", "prospects", "payroll"]
+const NFL_TABS = ["picks", "playoffs", "stats", "playerprops", "prospects", "payroll"]
 // Old tab names in links: "#gamepicks" (now Picks), "#teamunits" (now
 // Stats), "#draftboard" (now Prospects).
 const NFL_TAB_ALIASES = {gamepicks: "picks", teamunits: "stats", draftboard: "prospects"}
@@ -66,6 +66,7 @@ if(window.history && window.history.replaceState){
 window.history.replaceState(null, "", `#${tab}`)
 }
 document.getElementById("gamePicksSection").style.display = tab === "picks" ? "" : "none"
+document.getElementById("nflPlayoffsSection").style.display = tab === "playoffs" ? "" : "none"
 document.getElementById("draftBoardSection").style.display = tab === "prospects" ? "" : "none"
 document.getElementById("playerPropsSection").style.display = tab === "playerprops" ? "" : "none"
 document.getElementById("teamUnitsSection").style.display = tab === "stats" ? "" : "none"
@@ -794,6 +795,41 @@ loadNflWhatIfFile(`nfl_player_value_${season}`).then(data => { nflValue.data[sea
 .catch(() => { document.getElementById("nflValueTable").innerHTML = "Player values appear after the next weekly update." })
 }
 
+// ---- Playoffs tab (nfl_playoffs.js draws it) ----
+const nflPlayoffs = {data: null, conference: "all", sort: "playoffs", dir: -1}
+
+function renderNflPlayoffs(){
+const odds = document.getElementById("nflPlayoffOdds"), data = nflPlayoffs.data
+if(!odds || !data){ return }
+const name = code => teamName(code, "nfl")
+odds.innerHTML = poOddsHtml(data, {conference: nflPlayoffs.conference, sort: nflPlayoffs.sort, dir: nflPlayoffs.dir, name, logo: code => nflLogo(code, "xs")})
+document.querySelectorAll("#nflPlayoffConference .tabButton").forEach(b => b.classList.toggle("active", b.dataset.poConference === nflPlayoffs.conference))
+document.getElementById("nflPlayoffStakes").innerHTML = poStakesHtml(data, {name}) || `<p class="poNone">The regular season is over.</p>`
+document.getElementById("nflPlayoffNote").innerHTML = data.week
+? `Going into week ${data.week}: <b>${data.games_left}</b> games left, ${data.playoff_teams} playoff teams a conference.`
+: `The regular season is over; these are how it finished.`
+if(typeof installVizTips === "function"){ installVizTips() }
+}
+
+function loadNflPlayoffs(){
+const odds = document.getElementById("nflPlayoffOdds")
+if(!odds || typeof poOddsHtml !== "function"){ return }
+loadNflWhatIfFile("nfl_playoff_odds").then(data => { nflPlayoffs.data = data; renderNflPlayoffs() })
+.catch(() => { odds.innerHTML = "Playoff odds appear after the next weekly update." })
+odds.addEventListener("click", e => {
+const sort = e.target.closest("[data-po-sort]")
+if(!sort){ return }
+const key = sort.dataset.poSort
+nflPlayoffs.dir = nflPlayoffs.sort === key ? -nflPlayoffs.dir : (key === "team" ? 1 : -1)
+nflPlayoffs.sort = key
+renderNflPlayoffs()
+})
+document.getElementById("nflPlayoffConference").addEventListener("click", e => {
+const button = e.target.closest("[data-po-conference]")
+if(button){ nflPlayoffs.conference = button.dataset.poConference; renderNflPlayoffs() }
+})
+}
+
 function loadNflValue(){
 if(!document.getElementById("nflValueTable")){ return }
 loadNflWhatIfFile("nfl_player_value").then(index => {
@@ -1230,6 +1266,7 @@ if(top){ nflSelectedTeams = [top.team] }
 renderNflTeams()
 loadNflPlayCalling()
 loadNflValue()
+loadNflPlayoffs()
 renderNflPlayers()
 const best = players.filter(p => p.position === "QB").sort((a, b) => Number(b.epa_db) - Number(a.epa_db))[0]
 showNflPlayer(best)

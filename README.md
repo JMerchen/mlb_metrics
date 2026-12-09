@@ -5945,6 +5945,58 @@ level wins ... That number should be tested and built a smart manner";
   in its situation), and football against nflWAR, PFF, Approximate Value
   and DYAR / QBR.
 
+## NFL playoff odds and what each game is worth (`nfl_playoffs.py`, `scripts/build_nfl_playoff_odds.py`, `docs/nfl_playoffs.js`)
+
+Why (2026-12-09, user request from a design review's "what would you
+add": "run those game-by-game chances through the rest of the regular
+season ... each team gets its chance of winning the division, making the
+playoffs and getting the top seed", and "measure how much each game this
+week changes the playoff picture"; with two cautions - tiebreakers, and
+odds that come out too confident when ratings are held fixed). Not an
+input to any pick.
+
+- **Method**: 20,000 seasons (`config.NFL_PLAYOFF_SIMS`). This week's
+  games are priced by the site's picks (`nfl_game_picks_picks.csv`, the
+  pending ones); later weeks by Elo (`compute_elo_ratings`) plus home
+  field. Each season is seeded by the NFL's tiebreakers through strength
+  of schedule (`Season.best`, `Season.seed`), then the bracket is played
+  with the same ratings for the title chance.
+- **Tiebreakers, checked**: the same code seeds every real season since
+  the 2002 realignment from its final results - 48 of 48 conference
+  fields and first-round pairings exactly as the league had them
+  (`scripts/backtest_nfl_playoff_odds.py`). After strength of schedule
+  the league goes on to points rankings and net points; here that is a
+  coin flip.
+- **Uncertainty, tested** (same script; 24 seasons, odds after weeks 4,
+  8, 11, 13, 15; 3,840 team-chances a setting): with ratings held still,
+  teams given 80-95% made the playoffs 81.6% of the time (told 88.4%) and
+  teams given 5-20% made it 19.2% (told 11.5%); log loss 0.3523. Starting
+  every team 130 Elo points (one standard deviation) off its rating in
+  each simulated season scored best, 0.3395, and is honest in every band
+  (said 11.5%: 11.5%; 29.3%: 30.5%; 49.6%: 49.0%; 69.7%: 67.8%; 87.7%:
+  88.2%; 98.9%: 99.3%). Letting ratings also follow the simulated results
+  game by game - the reviewer's suggestion - did not improve on that at
+  any size (130 and 25 a game 0.3403, 130 and 45 0.3422, 0 and 45 alone
+  0.3417) and past it the odds turn too unsure, so
+  `NFL_PLAYOFF_SIM_K = 0`. The test is Elo only; the live page's use of
+  our picks for the current week could not be replayed.
+- **Stakes** (`stakes`): no second simulation. The seasons are split by
+  who won a game; a team's playoff chance in each half is "with a win /
+  with a loss" (or "if the Bears win" for a team watching). A game's
+  swing is the sum of every team's gap, which is how the list is sorted.
+- **Page**: a Playoffs tab on the NFL page (odds table; Basic shows
+  playoffs, division and title, Deep dive adds projected wins, top seed
+  and conference title) with the week's games by stakes, and "Most at
+  stake this week" - the top three, one line each - above the football
+  picks on Today. While games remain a chance never reads 100% or 0%
+  (">99%", "<1%"): the simulation does not work out clinching.
+- **Weekly**: `nfl_weekly_update.yml` builds
+  `docs/data/nfl_playoff_odds.json` after the picks are written (so the
+  injury-report run reprices the stakes too); the `docs/data/nfl_*`
+  pattern commits it.
+- **Next**: the same machinery would give MLB win and playoff projections
+  in spring.
+
 ## MLB headshots out of season (2026-12-09)
 
 Why (user: "player pictures are no longer coming in on the mlb side",

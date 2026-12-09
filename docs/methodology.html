@@ -282,6 +282,14 @@ until you open it.</p>
 </div>
 
 <div class="methodCard">
+<h3>NFL · Playoffs</h3>
+<p>Every team's chance of making the playoffs, winning its division, taking the top seed and winning the
+Super Bowl, from the rest of the season played out 20,000 times, and this week's games in order of how much
+each one moves the playoff race (<a href="#nfl-playoffs">how, and how often the chances came true</a>). The
+three games with the most at stake also lead the Today page.</p>
+</div>
+
+<div class="methodCard">
 <h3>NFL · Stats</h3>
 <p>Every team's schedule, power rankings by net EPA per play, team
 profiles, the team units (QB+, Receiving+, Rushing+, Pass D+, Run D+; each
@@ -1034,6 +1042,51 @@ team's season splits into its rated players, skill we cannot credit to a player,
 <a href="#team-war">Team WAR</a>. How this compares with the other football value measures:
 <a href="#war-compared">our WAR against the public ones</a>.</p>
 <p class="where">On the site: <a href="./nfl.html#stats">NFL Stats</a>, Wins above replacement.</p></dd>
+
+<dt id="nfl-playoffs">Playoff odds, NFL</dt>
+<dd><p><span class="lbl">The idea</span> Play the rest of the regular season 20,000 times and count. A team that
+made the playoffs in 14,000 of those seasons has a 70% chance.</p>
+<p><span class="lbl">Each game</span> Every game still to play needs a chance for the home team. This week's
+come from our own picks, which know who is hurt. Later weeks come from each team's Elo rating - a running score
+that goes up with a win and down with a loss, by more when the result was a surprise - plus home field.</p>
+<p><span class="lbl">Not too sure</span> If each team's rating is held still for the rest of the season, the
+odds come out too confident: a team can get hurt, get healthy or simply be better than its record. We tested
+that on 24 seasons (2002 to 2025), taking the odds after weeks 4, 8, 11, 13 and 15. With ratings held still,
+teams given an 80 to 95% chance made the playoffs 82% of the time, and teams given 5 to 20% made it 19% of the
+time. So each simulated season starts every team some way off its rating - better in one season, worse in
+another. We also tested letting a rating follow the simulated results game by game, the other common fix; on
+top of the first it did not help, so it is switched off.</p>
+<p><span class="lbl">How often it came true</span> With that in place, over the same 24 seasons:</p>
+<div class="tableScroll"><table class="compareTable">
+<thead><tr><th>We said</th><th>Teams</th><th>Average chance given</th><th>Made the playoffs</th></tr></thead>
+<tbody>
+<tr><td>Under 5%</td><td>1,016</td><td>1%</td><td>1%</td></tr>
+<tr><td>5 to 20%</td><td>589</td><td>12%</td><td>12%</td></tr>
+<tr><td>20 to 40%</td><td>545</td><td>29%</td><td>31%</td></tr>
+<tr><td>40 to 60%</td><td>506</td><td>50%</td><td>49%</td></tr>
+<tr><td>60 to 80%</td><td>407</td><td>70%</td><td>68%</td></tr>
+<tr><td>80 to 95%</td><td>346</td><td>88%</td><td>88%</td></tr>
+<tr><td>Over 95%</td><td>431</td><td>99%</td><td>99%</td></tr>
+</tbody></table></div>
+<p>Those are Elo-only odds; the live page also uses our picks for the current week, which the test could not
+replay.</p>
+<p><span class="lbl">Tiebreakers</span> Each simulated season is seeded the way the league does it. Two teams
+level in a division go to head-to-head, then division record, common opponents, conference record, strength of
+victory (the records of the teams they beat) and strength of schedule. Wild-card ties use head-to-head only if
+the teams met (among three or more, only if one beat or lost to all the others), then conference record, common
+opponents (at least four games), strength of victory and strength of schedule; teams from one division are
+first cut to the best of them, and when a step drops a team the rest start again from the top. The league's
+later steps - points rankings, net points, touchdowns - are a coin flip here; they almost never decide a spot.
+As a check, the same code seeds every real season since 2002 from its final results: all 48 conference fields
+and first-round matchups came out exactly as the league had them.</p>
+<p><span class="lbl">What a game is worth</span> For each game this week, the simulated seasons are split in
+two: those the home team won and those the visitors won. A team's chance of making the playoffs is counted in
+each half. The gap is what the game is worth to that team, and a game's total is the gaps of all 32 teams
+added up - so a game between two teams on the edge, which also moves the teams chasing them, ranks first.</p>
+<p><span class="lbl">Limits</span> "&gt;99%" means the team made it in nearly every simulated season, not that
+it has clinched; we do not work out clinching. Later weeks do not know about injuries or a quarterback change
+until the ratings catch up. The title chances come from playing the bracket with the same ratings, the better
+seed at home.</p></dd>
 
 <dt id="play-calling">Play-calling tree</dt>
 <dd><p>How a team's drives open, drawn as a tree that reads left to right: the drive starts, the first play is

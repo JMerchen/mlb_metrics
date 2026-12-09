@@ -113,6 +113,14 @@ jobs:
             python scripts/build_nfl_player_value.py
           fi
 
+      - name: Build playoff odds (the rest of the season played out, and each game's stakes)
+        run: |
+          if [ -n "${{ inputs.season }}" ]; then
+            python scripts/build_nfl_playoff_odds.py --season "${{ inputs.season }}"
+          else
+            python scripts/build_nfl_playoff_odds.py
+          fi
+
       - name: Build ranges with a stated hit rate (totals, margins, player props)
         run: |
           if [ -n "${{ inputs.season }}" ]; then
