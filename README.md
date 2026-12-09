@@ -5945,6 +5945,50 @@ level wins ... That number should be tested and built a smart manner";
   in its situation), and football against nflWAR, PFF, Approximate Value
   and DYAR / QBR.
 
+## MLB preseason projections (`mlb_projections.py`, `scripts/build_mlb_projections.py`, `docs/mlb_projections.js`)
+
+Why (2026-12-09, user request after the NFL playoff odds: "Build the MLB
+preseason win and playoff projections"). Not an input to any pick.
+
+- **Talent**: a team's projected win rate is .500 plus 0.52 of how far
+  its run-based ("Pythagorean") win rate sat from .500 last season and
+  0.13 of the season before (`config.MLB_PROJECTION_WEIGHTS`; history
+  from the Lahman batting and pitching tables, the latest season from
+  `docs/data/team_schedule.csv`).
+- **Tested** (`scripts/backtest_mlb_projections.py`; 2006-2026 without
+  2020, 600 team-seasons, each projected from earlier seasons only),
+  misses in wins of 162: everyone at .500 11.86; last year's record
+  11.49; last year's runs 11.13; three seasons of records 10.07; three
+  seasons of runs 9.98 (adopted); adding last year's record to the runs
+  9.97 - nothing. Fitted weights 0.520, 0.131, -0.003: a third season
+  adds nothing.
+- **Uncertainty**: of the 9.98, 6.34 is the luck of 162 games; the rest
+  is talent 7.7 wins (0.048 in win rate,
+  `config.MLB_PROJECTION_TALENT_SD`) either side of the projection, and
+  every simulated season draws from that first. Simulated 2013-2026, the
+  80% win range held 81.8% of real totals. Playoff chance against a
+  six-team field on the real standings: said 13%: 19%; 30%: 35%; 51%:
+  45%; 69%: 62%; 86%: 88% (Brier 0.202 against 0.240 for 40% each) - a
+  little too sure in the middle, each band inside what its 80-95 teams
+  can show. A wider spread (0.065) scores a hair better there (log loss
+  0.5745 against 0.5793) but makes the 80% range hold 88%, so the
+  measured spread stays. The page says so.
+- **Season and playoffs**: last season's game list stands in for next
+  season's (the schedule has had one shape since 2023); a game is log5
+  on the two talents with home field (.53); each pairing's games are one
+  binomial draw. Six a league, ties by head-to-head, division record,
+  league record, then a coin; first round best of three at the better
+  seed, then five, seven, seven.
+- **Not in it**: trades, signings, injuries, our own player WAR (two
+  seasons of it cannot be tested as a projection yet).
+- **Page**: top of the MLB Picks page until that season's regular season
+  ends - projected wins with the 8-in-10 range as a bar, playoff,
+  division and title chances (Deep dive adds the bye and the pennant).
+  Today's off-season baseball line links to it.
+- **Daily**: `daily_update.yml` runs the build after the team schedules;
+  it writes only once the season in the schedule file is complete, so
+  through a season the page keeps that season's preseason numbers.
+
 ## NFL playoff odds and what each game is worth (`nfl_playoffs.py`, `scripts/build_nfl_playoff_odds.py`, `docs/nfl_playoffs.js`)
 
 Why (2026-12-09, user request from a design review's "what would you

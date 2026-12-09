@@ -2705,3 +2705,23 @@ td .dim{font-size:12px;}
 .poScale span:last-child{display:none;}
 .poLine{grid-template-columns:1fr;padding:12px 4px;}
 }
+
+/* ---- MLB preseason projections (mlb_projections.js): a team's wins as a
+   figure, its range, and a bar from the range's low end to its high. */
+#mlbProjectionLeague{margin:0 0 12px;}
+.mpTable td.mpWinsCell{white-space:nowrap;}
+.mpWins{display:inline-flex;align-items:center;gap:10px;}
+.mpWins b{font-family:var(--font-display);font-size:18px;font-weight:700;min-width:2ch;text-align:right;}
+.mpWins small{min-width:6ch;text-align:left;color:var(--text-dim);font-size:13px;font-variant-numeric:tabular-nums;}
+.mpRange{position:relative;display:inline-block;width:150px;height:8px;border-radius:4px;background:color-mix(in srgb,var(--text) 9%,transparent);}
+.mpRangeSpan{position:absolute;top:0;bottom:0;border-radius:4px;background:color-mix(in srgb,var(--mlb-better) 45%,transparent);}
+.mpRangeDot{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--mlb-better);border:2px solid var(--bg-raised);}
+@media (max-width:700px){
+/* A phone has no room for the bar: the range stays as numbers. */
+.mpRange{display:none;}
+.mpWins{gap:6px;}
+.mpWins small{min-width:0;}
+.mpTable th:first-child,.mpTable td:first-child{min-width:120px;}
+/* The division chance waits for a wider screen. */
+.mpTable .mpWide{display:none;}
+}

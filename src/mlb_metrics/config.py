@@ -2392,6 +2392,29 @@ NFL_ELO_K = 20.0
 NFL_ELO_HOME_EDGE = 48.0
 NFL_ELO_SEASON_KEEP = 2 / 3
 
+# ---- MLB preseason projections (mlb_projections.py) ----
+MLB_PROJECTION_SIMS = 20000
+# The home team's share of games between equal teams (.529 in 2026; the
+# long-run figure is a little higher).
+MLB_HOME_WIN_RATE = 0.53
+# A team's projected win rate is .500 plus these shares of how far its
+# run-based win rate sat from .500 one, two and three seasons back, and
+# its real talent is taken to sit MLB_PROJECTION_TALENT_SD (in win rate)
+# either side of that. scripts/backtest_mlb_projections.py, 2006-2026
+# without 2020 (600 team-seasons, each projected from earlier seasons
+# only): this misses by 9.98 wins of 162, against 11.86 for everyone at
+# .500, 11.49 for last year's record, 11.13 for last year's runs and
+# 10.07 for three seasons of records. The weights fitted on 2001-2026 are
+# 0.520, 0.131 and -0.003: last season counts four times the one before,
+# and a third season adds nothing. Of the 9.98, 6.34 is the luck of 162
+# games; the rest is talent 7.7 wins (0.0477) either side. Simulated with
+# that, the range said to hold 80% of win totals held 82% of the real
+# ones (2013-2026). A wider spread scored a hair better on playoff
+# chances (log loss 0.5745 at 0.065 against 0.5793) but made that range
+# hold 88%, so the measured one stays.
+MLB_PROJECTION_WEIGHTS = (0.52, 0.13, 0.0)
+MLB_PROJECTION_TALENT_SD = 0.048
+
 # ---- NFL playoff odds (nfl_playoffs.py) ----
 # Seasons played out for the page. 20,000 keeps a team's chance within
 # about half a point and leaves enough seasons on each side of a lopsided
