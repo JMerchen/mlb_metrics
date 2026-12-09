@@ -85,10 +85,43 @@ this block isn't in the shared stylesheet. */
 
 <div class="tabGroup" id="nflTabs">
 <button class="tabButton active" data-nfl-tab="picks" onclick="selectNflTab('picks')">Picks</button>
+<button class="tabButton" data-nfl-tab="playoffs" onclick="selectNflTab('playoffs')">Playoffs</button>
 <button class="tabButton" data-nfl-tab="stats" onclick="selectNflTab('stats')">Stats</button>
 <button class="tabButton" data-nfl-tab="playerprops" onclick="selectNflTab('playerprops')">Player Props</button>
 <button class="tabButton" data-nfl-tab="prospects" onclick="selectNflTab('prospects')">Prospects</button>
 <button class="tabButton deep-only" data-nfl-tab="payroll" onclick="selectNflTab('payroll')">Payroll</button>
+</div>
+
+<div id="nflPlayoffsSection" style="display:none">
+
+<h3>
+Playoff picture
+</h3>
+
+<p class="sectionIntro">Each team's chances from the rest of the season played out 20,000 times. This week's games use our picks; later weeks use each team's Elo rating and home field. Each simulated season starts every team a little better or worse than it looks today, because ratings held still make the odds too sure, and each one is seeded by the NFL's own tiebreakers. A chance shown as &lt;1% or &gt;99% is not a promise. <a href="./methodology.html#nfl-playoffs">How it works, and how often a "70%" came true</a>.</p>
+
+<p class="recordLine" id="nflPlayoffNote"></p>
+
+<div class="tabGroup" id="nflPlayoffConference">
+<button class="tabButton active" data-po-conference="all">Both conferences</button>
+<button class="tabButton" data-po-conference="AFC">AFC</button>
+<button class="tabButton" data-po-conference="NFC">NFC</button>
+</div>
+
+<div id="nflPlayoffOdds">
+
+Loading...
+
+</div>
+
+<h3>
+This week's games, by what is at stake
+</h3>
+
+<p class="sectionIntro">How far each game moves the playoff picture, the biggest first. A team's line runs from its chance of making the playoffs if the game goes against it to its chance if it goes its way, taken from the same simulated seasons split by who won the game. Teams the game moves by less than 3 points are left out.</p>
+
+<div id="nflPlayoffStakes"></div>
+
 </div>
 
 <div id="gamePicksSection" style="display:none">
@@ -452,6 +485,8 @@ Loading...
 <script src="./nfl_play_calling.js"></script>
 
 <script src="./nfl_player_value.js"></script>
+
+<script src="./nfl_playoffs.js"></script>
 
 <script src="./war_teams.js"></script>
 

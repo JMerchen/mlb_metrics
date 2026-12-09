@@ -2391,6 +2391,25 @@ NFL_ELO_START = 1505.0
 NFL_ELO_K = 20.0
 NFL_ELO_HOME_EDGE = 48.0
 NFL_ELO_SEASON_KEEP = 2 / 3
+
+# ---- NFL playoff odds (nfl_playoffs.py) ----
+# Seasons played out for the page. 20,000 keeps a team's chance within
+# about half a point and leaves enough seasons on each side of a lopsided
+# game to say what it is worth.
+NFL_PLAYOFF_SIMS = 20000
+# How far a simulated season lets a team stray from its Elo rating: each
+# starts NFL_PLAYOFF_RATING_SD points off (one standard deviation) and
+# then moves NFL_PLAYOFF_SIM_K x (result - expected) after every simulated
+# game. scripts/backtest_nfl_playoff_odds.py, 24 seasons (2002-2025), odds
+# taken after weeks 4, 8, 11, 13 and 15: with ratings held still, teams
+# given 80-95% made the playoffs 82% of the time (they were told 88%) and
+# teams given 5-20% made it 19% (told 12%). Starting each team 130 points
+# off scored best (log loss 0.3395 against 0.3523) and is honest in every
+# band (said 88%: made 88%; said 12%: made 12%). Moving ratings game by
+# game as well did no better at any size (130 and 25 a game: 0.3403; 130
+# and 45: 0.3422) and made the odds too unsure, so it is off.
+NFL_PLAYOFF_RATING_SD = 130.0
+NFL_PLAYOFF_SIM_K = 0.0
 # The quarterback-adjusted Elo (nfl_qb_elo.py, 2026-11-15): FiveThirtyEight's
 # settings except the home edge and a new quarterback's starting value.
 NFL_QB_ELO_HOME_EDGE = 40.0        # Elo points; home field has shrunk from the classic 48

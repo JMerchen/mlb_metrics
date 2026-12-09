@@ -180,6 +180,19 @@ document.getElementById('cbb-panel').style.display = ""
 }catch(e){ console.log("no cbb.json yet", e) }
 }
 
+// Football: the games that move the playoff race most (nfl_playoffs.js),
+// above the week's picks. Shown only while there is a race.
+async function loadPlayoffStakes(){
+try{
+const response = await fetch(`./data/nfl_playoff_odds.json?t=${Date.now()}`, {cache: "no-store"})
+if(!response.ok){ return }
+const html = poTodayHtml(await response.json(), {name: code => teamName(code, "nfl"), limit: 3})
+if(!html){ return }
+document.getElementById('stakes-list').innerHTML = html
+document.getElementById('stakes-panel').style.display = ""
+}catch(e){ console.log("no nfl_playoff_odds.json yet", e) }
+}
+
 (async () => {
 
 const [bts, mlb, nfl] = await Promise.all([
@@ -205,5 +218,6 @@ document.getElementById('bts-panel').style.display = 'none'
 renderGamePicks('mlb', mlb)
 renderGamePicks('nfl', nfl)
 loadCollegeHoops()
+if(nfl.upcomingPicks.some(p => p.date >= localIsoDate())){ loadPlayoffStakes() }
 
 })()
