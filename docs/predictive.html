@@ -83,6 +83,28 @@ href="./style.css">
 
 <p class="sectionIntro" data-help-label="About this page">Everything here comes from our pick models. The numbers behind them - hit rates, WOPS, pitchers, team ratings and schedules - are on the <a href="./stats.html">Stats</a> page.</p>
 
+<div id="mlbProjectionSection" style="display:none">
+
+<h2 id="mlbProjectionTitle">
+Next season's projections
+</h2>
+
+<p class="sectionIntro">Each team's wins and playoff chances for next season, from the season played out 20,000 times. A team's strength comes from its runs scored and allowed over the last three seasons, the latest counting most, and every simulated season lets it turn out better or worse than that. The range beside each win total is where 8 seasons in 10 land - it is wide because it should be: this knows nothing of trades, signings or injuries, and a projection made this way has missed by about 10 wins a team. <a href="./methodology.html#mlb-projections">How it works, and how it has done</a>.</p>
+
+<p class="recordLine" id="mlbProjectionSummary"></p>
+
+<div class="tabGroup" id="mlbProjectionLeague">
+<button class="tabButton active" data-mp-league="all">Both leagues</button>
+<button class="tabButton" data-mp-league="AL">American</button>
+<button class="tabButton" data-mp-league="NL">National</button>
+</div>
+
+<div id="mlbProjectionTable"></div>
+
+<hr>
+
+</div>
+
 <h2>
 Beat the Streak
 </h2>
@@ -229,6 +251,8 @@ id="mlbSim">
 <script src="./mlb_render.js"></script>
 
 <script src="./app.js"></script>
+
+<script src="./mlb_projections.js"></script>
 
 <script src="./mlb_sim.js"></script>
 

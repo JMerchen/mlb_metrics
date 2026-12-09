@@ -195,7 +195,7 @@ how our picks have done.</p>
 MLB's contest of picking a hitter a day and building a streak - with our
 own running streak. <b>Hit chances</b>: every hitter's chance of a hit
 today. <b>Game picks</b>: who we think wins each game, next to Vegas, with
-our record and any bet we'd suggest.</p>
+our record and any bet we'd suggest. Before a season, the top of the page has each team's <b>projected wins and playoff chances</b> (<a href="#mlb-projections">how</a>).</p>
 </div>
 
 <div class="methodCard">
@@ -815,6 +815,47 @@ is judged from where the ball went, which is cruder than the tracking-camera ver
 blocking and throwing. And the defensive side of baserunning: when a runner is held or thrown out, he is
 charged but the outfielder's arm or the pitcher's move is not credited. It is not an input to our picks.</p>
 <p class="where">On the site: <a href="./stats.html">MLB Stats</a>, Wins above replacement.</p></dd>
+
+<dt id="mlb-projections">Preseason projections, MLB</dt>
+<dd><p><span class="lbl">The idea</span> Before a season starts, say how many games each team is likely to win
+and how likely it is to make the playoffs - and say how unsure that is.</p>
+<p><span class="lbl">How good is each team?</span> We start from the last three seasons, read through runs
+rather than records. A team that scored far more than it allowed but lost a lot of close games was better than
+its record, and close-game luck does not come back the next year. A team's projected strength is league
+average plus 52% of how far its runs put it from average last season and 13% of the season before; the third
+season back turned out to add nothing. So every team is pulled toward the middle, which is what really
+happens: the best team one year is usually a bit worse the next.</p>
+<p><span class="lbl">Tested against simpler guesses</span> Each season from 2006 to 2026 (2020's short season
+left out) was projected from earlier seasons only and scored by how many wins it missed by:</p>
+<div class="tableScroll"><table class="compareTable">
+<thead><tr><th>Projection</th><th>Missed by (wins of 162)</th></tr></thead>
+<tbody>
+<tr><td>Every team at 81 wins</td><td>11.9</td></tr>
+<tr><td>Last year's record</td><td>11.5</td></tr>
+<tr><td>Last year's runs</td><td>11.1</td></tr>
+<tr><td>Three seasons of records, weighted</td><td>10.1</td></tr>
+<tr><td>Three seasons of runs, weighted (ours)</td><td>10.0</td></tr>
+</tbody></table></div>
+<p>Ten wins is a big miss, and it is about the best this kind of information can do. More than six of those
+ten wins are plain luck over 162 games, which nothing can project. The rest is that we do not know who was
+traded, signed or hurt over the winter.</p>
+<p><span class="lbl">How unsure</span> That leftover says a team's real strength sits about 8 wins either side
+of its projection. Each of the 20,000 simulated seasons first draws every team's strength from that spread and
+then plays the games, so the range shown beside a win total is where 8 seasons in 10 land. Checked on 2013 to
+2026: the range held 82% of the real win totals.</p>
+<p><span class="lbl">The season and the playoffs</span> Next season's schedule has the same shape as last
+season's (13 games against each division rival, 6 or 7 against the rest of the league, 46 against the other
+league), so last season's game list stands in for it. A game's chance comes from the two teams' strengths and
+home field. Six teams a league make the playoffs - three division winners and three wild cards - with ties
+broken head-to-head, then by division record, then by record in the league. The top two division winners skip
+the best-of-three first round; then it is best of five, seven and seven.</p>
+<p><span class="lbl">How the playoff chances have done</span> On the same 13 seasons, against who a six-team
+field would have taken: teams we gave about 13% made it 19% of the time, 30% made it 35%, 51% made it 45%, 69%
+made it 62%, and 86% made it 88%. That is a little too sure in the middle, though each group is fewer than
+100 teams and inside what that few can show. Treat a 70% here as "more likely than not", not as a promise.</p>
+<p><span class="lbl">Limits</span> Nothing here knows the roster. A team that traded its best pitcher in
+November is projected as if it had not. The numbers do not change through the winter; they are redone once
+the next season is complete.</p></dd>
 
 <dt id="team-war">Team WAR, the replacement team, and luck against skill</dt>
 <dd><p><span class="lbl">The idea</span> A team made entirely of replacement players would still win some

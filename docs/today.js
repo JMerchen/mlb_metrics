@@ -148,7 +148,7 @@ const [page, name, games] = sport === "mlb" ? ["./predictive.html", "Baseball", 
 const days = Math.round((new Date(today + "T12:00:00") - new Date(data.asOf + "T12:00:00")) / 86400000)
 document.getElementById(`${sport}-gp-head`).textContent = name
 statEl.innerHTML = days > 7
-? `The season is over. ${games} return on ${sport === "mlb" ? "Opening Day" : "opening weekend"}. <a href="${page}">See how our picks did this year</a>`
+? `The season is over. ${games} return on ${sport === "mlb" ? "Opening Day" : "opening weekend"}. <a href="${page}">See how our picks did this year${sport === "mlb" ? " and next season's projections" : ""}</a>`
 : `No ${sport === "mlb" ? "games today" : "games left this week"}. <a href="${page}">The ${sport === "mlb" ? "MLB" : "NFL"} page</a> has the season so far.`
 listEl.innerHTML = ""
 const key = document.getElementById(`${sport}-gp-key`)

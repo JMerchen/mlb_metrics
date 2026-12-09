@@ -95,6 +95,10 @@ jobs:
         run: |
           python scripts/build_team_schedules.py
 
+      - name: Build next season's projections (only once this season is complete)
+        run: |
+          python scripts/build_mlb_projections.py || echo "::warning::Projections not rebuilt"
+
       - name: Build payroll value
         run: |
           python scripts/build_payroll_value.py || echo "::warning::Payroll page not rebuilt"

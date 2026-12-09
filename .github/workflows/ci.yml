@@ -89,6 +89,9 @@ jobs:
       - name: Run NFL playoff odds rendering tests
         run: node --test docs/nfl_playoffs.test.js
 
+      - name: Run MLB projections rendering tests
+        run: node --test docs/mlb_projections.test.js
+
       - name: Run the simulator fit's unit tests
         run: node --test docs/nfl_sim_fit.test.js
 
