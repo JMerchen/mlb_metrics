@@ -145,7 +145,7 @@ const expected = g.predicted_home_points === null || g.predicted_home_points ===
 const rank = t => t.rank <= 25 ? `<span class="cbbRank">${t.rank}</span>` : ""
 return `<div class="cbbGame${done ? (right ? " right" : " wrong") : ""}">
 <div class="cbbGameTeams">${rank(away)}<span class="${pick === away ? "winner" : ""}">${cbbEsc(away.team)}</span> ${g.neutral ? "vs" : "at"} ${rank(home)}<span class="${pick === home ? "winner" : ""}">${cbbEsc(home.team)}</span></div>
-<div class="cbbGamePick">We say <b>${cbbEsc(pick.team)} ${cbbPct(Math.max(p, 1 - p))}</b>${expected ? `<span class="dim">&nbsp;&middot; ${expected}</span>` : ""}</div>
+<div class="cbbGamePick"><span class="pickMeter" aria-hidden="true"><span class="pickMeterFill" style="width:${(Math.min(1, Math.abs(p - 0.5) * 2) * 100).toFixed(1)}%"></span></span>We say <b>${cbbEsc(pick.team)} <span class="probFig">${cbbPct(Math.max(p, 1 - p))}</span></b>${expected ? `<span class="dim">&nbsp;&middot; ${expected}</span>` : ""}</div>
 ${done ? `<div class="cbbGameFinal">Final: ${cbbEsc(away.team)} ${Math.round(g.away_score)}, ${cbbEsc(home.team)} ${Math.round(g.home_score)}&nbsp;&middot; <b>${right ? "right" : "wrong"}</b></div>` : ""}
 </div>`
 }
