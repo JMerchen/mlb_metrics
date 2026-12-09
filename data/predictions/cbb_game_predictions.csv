@@ -1247,20 +1247,20 @@ date,season,game_id,home_id,away_id,home_team,away_team,neutral,home_win_probabi
 2026-12-06,2027,401926785,55,2348,Jacksonville State,Louisiana Tech,False,0.6075,3.1,69.8,66.7,v1,55.0,74.0
 2026-12-06,2027,401929364,265,2449,Washington State,North Dakota State,False,0.82,10.3,81.8,71.5,v1,86.0,95.0
 2026-12-06,2027,401929382,2032,2031,Arkansas State,Little Rock,False,0.9054,14.7,95.7,81.0,v1,88.0,77.0
-2026-12-07,2027,401906796,344,2010,Mississippi State,Alabama A&M,False,0.957,19.2,84.3,65.1,v1,,
-2026-12-07,2027,401906810,201,2011,Oklahoma,Alabama State,False,0.9473,18.1,81.5,63.4,v1,,
-2026-12-07,2027,401911205,2230,161,Fordham,Fairleigh Dickinson,False,0.9057,14.7,76.0,61.3,v1,,
-2026-12-07,2027,401917562,2351,526,Loyola Marymount,Florida Gulf Coast,False,0.6714,5.0,78.4,73.4,v1,,
-2026-12-07,2027,401918458,145,2729,Ole Miss,William & Mary,False,0.9636,20.1,89.8,69.7,v1,,
-2026-12-07,2027,401919832,2154,2385,Coppin State,Mercyhurst,False,0.4823,-0.5,64.5,65.0,v1,,
-2026-12-07,2027,401920204,2670,2428,VCU,North Carolina Central,False,0.9873,25.1,86.4,61.3,v1,,
-2026-12-07,2027,401920821,2545,2277,SE Louisiana,Houston Christian,False,0.4422,-1.6,70.0,71.6,v1,,
-2026-12-07,2027,401920871,2550,2885,Seton Hall,NJIT,False,0.993,27.5,81.0,53.5,v1,,
-2026-12-07,2027,401920986,2320,2837,Lamar,East Texas A&M,False,0.9029,14.5,85.2,70.6,v1,,
-2026-12-07,2027,401921188,322,219,Lafayette,Pennsylvania,False,0.3891,-3.2,75.2,78.4,v1,,
-2026-12-07,2027,401921882,2294,84,Iowa,Indiana,False,0.6948,5.7,75.0,69.3,v1,,
-2026-12-07,2027,401924994,2377,2916,McNeese,Incarnate Word,False,0.9506,18.5,84.7,66.2,v1,,
-2026-12-07,2027,401925052,2443,357,LSU New Orleans,Texas A&M-Corpus Christi,False,0.4229,-2.2,72.8,75.0,v1,,
+2026-12-07,2027,401906796,344,2010,Mississippi State,Alabama A&M,False,0.957,19.2,84.3,65.1,v1,89.0,57.0
+2026-12-07,2027,401906810,201,2011,Oklahoma,Alabama State,False,0.9473,18.1,81.5,63.4,v1,86.0,45.0
+2026-12-07,2027,401911205,2230,161,Fordham,Fairleigh Dickinson,False,0.9057,14.7,76.0,61.3,v1,89.0,88.0
+2026-12-07,2027,401917562,2351,526,Loyola Marymount,Florida Gulf Coast,False,0.6714,5.0,78.4,73.4,v1,73.0,69.0
+2026-12-07,2027,401918458,145,2729,Ole Miss,William & Mary,False,0.9636,20.1,89.8,69.7,v1,93.0,72.0
+2026-12-07,2027,401919832,2154,2385,Coppin State,Mercyhurst,False,0.4823,-0.5,64.5,65.0,v1,87.0,89.0
+2026-12-07,2027,401920204,2670,2428,VCU,North Carolina Central,False,0.9873,25.1,86.4,61.3,v1,93.0,63.0
+2026-12-07,2027,401920821,2545,2277,SE Louisiana,Houston Christian,False,0.4422,-1.6,70.0,71.6,v1,84.0,77.0
+2026-12-07,2027,401920871,2550,2885,Seton Hall,NJIT,False,0.993,27.5,81.0,53.5,v1,70.0,33.0
+2026-12-07,2027,401920986,2320,2837,Lamar,East Texas A&M,False,0.9029,14.5,85.2,70.6,v1,90.0,74.0
+2026-12-07,2027,401921188,322,219,Lafayette,Pennsylvania,False,0.3891,-3.2,75.2,78.4,v1,75.0,82.0
+2026-12-07,2027,401921882,2294,84,Iowa,Indiana,False,0.6948,5.7,75.0,69.3,v1,71.0,91.0
+2026-12-07,2027,401924994,2377,2916,McNeese,Incarnate Word,False,0.9506,18.5,84.7,66.2,v1,70.0,64.0
+2026-12-07,2027,401925052,2443,357,LSU New Orleans,Texas A&M-Corpus Christi,False,0.4229,-2.2,72.8,75.0,v1,77.0,86.0
 2026-12-08,2027,401906764,248,333,Houston,Alabama,True,0.8745,12.9,87.2,74.4,v1,,
 2026-12-08,2027,401906786,150,61,Duke,Georgia,True,0.9114,15.1,86.5,71.4,v1,,
 2026-12-08,2027,401906871,251,2296,Texas,Jackson State,False,0.9994,36.6,96.1,59.6,v1,,
@@ -1342,3 +1342,18 @@ date,season,game_id,home_id,away_id,home_team,away_team,neutral,home_win_probabi
 2026-12-09,2027,401926790,2247,338,Georgia State,Kennesaw State,False,0.4355,-1.8,75.0,76.8,v1,,
 2026-12-09,2027,401927384,93,2029,Murray State,Arkansas-Pine Bluff,False,0.9999,40.6,100.9,60.4,v1,,
 2026-12-09,2027,401929188,2250,2916,Gonzaga,Incarnate Word,False,0.9989,34.4,95.3,60.8,v1,,
+2026-12-10,2027,401909778,2294,66,Iowa,Iowa State,False,0.5296,0.8,68.0,67.2,v1,,
+2026-12-10,2027,401911206,2230,2803,Fordham,Bryant,False,0.8571,12.0,74.3,62.3,v1,,
+2026-12-10,2027,401911341,2046,2005,Austin Peay,Air Force,False,0.8539,11.8,89.1,77.3,v1,,
+2026-12-10,2027,401917565,2501,2320,Portland,Lamar,False,0.4373,-1.8,79.5,81.3,v1,,
+2026-12-10,2027,401918060,25,2545,California,SE Louisiana,False,0.9583,19.4,81.7,62.3,v1,,
+2026-12-10,2027,401918459,48,2729,Delaware,William & Mary,False,0.5369,1.0,80.0,79.0,v1,,
+2026-12-10,2027,401920161,304,2239,Idaho State,Cal State Fullerton,False,0.4876,-0.3,84.0,84.3,v1,,
+2026-12-10,2027,401920385,259,2379,Virginia Tech,Maryland Eastern Shore,False,0.9929,27.5,82.6,55.1,v1,,
+2026-12-10,2027,401920697,2771,261,Merrimack,Vermont,False,0.7171,6.4,68.3,61.9,v1,,
+2026-12-10,2027,401920852,2900,2427,St. Thomas,UNC Asheville,False,0.8304,10.7,81.1,70.4,v1,,
+2026-12-10,2027,401920926,2154,116,Coppin State,Mount St. Mary's,False,0.5502,1.4,69.2,67.8,v1,,
+2026-12-10,2027,401921100,242,2447,Rice,Nicholls,False,0.8636,12.3,83.8,71.6,v1,,
+2026-12-10,2027,401924269,2287,299,Illinois State,Long Beach State,False,0.8626,12.2,79.6,67.3,v1,,
+2026-12-10,2027,401925034,2377,2572,McNeese,Southern Miss,False,0.9035,14.6,88.2,73.7,v1,,
+2026-12-10,2027,401927394,47,2350,Howard,Loyola Chicago,False,0.5822,2.3,72.1,69.8,v1,,
