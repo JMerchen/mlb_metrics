@@ -113,6 +113,14 @@ jobs:
             python scripts/build_nfl_player_value.py
           fi
 
+      - name: Build team form (every team's running rating since 2020)
+        run: |
+          if [ -n "${{ inputs.season }}" ]; then
+            python scripts/build_nfl_form.py --season "${{ inputs.season }}"
+          else
+            python scripts/build_nfl_form.py
+          fi
+
       - name: Build playoff odds (the rest of the season played out, and each game's stakes)
         run: |
           if [ -n "${{ inputs.season }}" ]; then

@@ -296,7 +296,8 @@ games with the most at stake also lead the Today page.</p>
 profiles, the team units (QB+, Receiving+, Rushing+, Pass D+, Run D+; each
 game's matchup of them is on the Picks tab), our <b>wins above
 replacement</b> for every rated player (<a href="#nfl-war">how</a>), and
-players' season views. Each
+players' season views. <b>Team form since 2020</b> charts one running score for each team, game by game,
+with a trend score (<a href="#nfl-form">how</a>). Each
 schedule also shows what one unit a week would have made betting on that
 team's opponent to win, and on the team itself, at each game's closing
 odds (a +140 underdog that wins pays 1.4 units; a loss costs the unit),
@@ -1137,6 +1138,34 @@ and playoff teams' slots, which depend on how far they go, are not given.</p>
 it has clinched; we do not work out clinching. Later weeks do not know about injuries or a quarterback change
 until the ratings catch up. The title chances come from playing the bracket with the same ratings, the better
 seed at home.</p></dd>
+
+<dt id="nfl-form">Team form since 2020, NFL</dt>
+<dd><p><span class="lbl">The idea</span> One running score for each team, so you can see whether it is getting
+better or worse and by how much. It is on the Stats tab of the NFL page.</p>
+<p><span class="lbl">One game</span> A team's showing in a game is its net <a href="#epa">EPA</a> per play:
+what its offense made on an average play, less what the other offense made against it.</p>
+<p><span class="lbl">The running score</span> Every team starts the 2020 season at zero, which means average.
+Before each game the two teams' scores say what to expect - the gap between them. After it, both teams move by
+7.5% of the surprise: what happened, less what was expected. So a team that plays to its level does not move,
+a win over a strong team lifts it more than the same win over a weak one, and the league always averages
+zero. We show the score as points per 100 plays against an average team.</p>
+<p><span class="lbl">Between seasons</span> Every team keeps half its score over the winter - the dashed drop
+on the chart. Rosters turn over, and the best and worst teams drift back toward the middle.</p>
+<p><span class="lbl">Why 7.5% and a half</span> We tried a range of both on every game from 2021 to 2026 and
+kept the pair that came closest to the next game. Anything from 6 to 10% a game and 40 to 60% kept does about
+as well; slower or faster is worse, and keeping the whole score over the winter is clearly worse. With these,
+the better-rated team won 62% of games, and a gap of 10 points per 100 plays was worth about 5 points on the
+scoreboard.</p>
+<p><span class="lbl">The trend score</span> A team's trend is what its last six games added up to. The score
+is where that ranks among every six-game stretch by any team since 2020: 50 is flat, 90 means nine stretches
+in ten added less, 10 means nine in ten added more.</p>
+<p><span class="lbl">What the trend does not tell you</span> We tested whether a team on the rise beats its
+rating in its next game. It does not: once the rating is known, the trend adds nothing, over the last three,
+four, six or eight games alike. The rating already includes what those games showed. So read the trend as
+where a team has come from, not as a sign of where it is going.</p>
+<p><span class="lbl">Limits</span> Home field is not in it; home teams' net EPA per play has averaged almost
+exactly zero, their edge showing up in kicks, penalties and turnovers instead. It covers the regular season
+only, and it does not know who is hurt until that shows up in the games.</p></dd>
 
 <dt id="play-calling">Play-calling tree</dt>
 <dd><p>How a team's drives open, drawn as a tree that reads left to right: the drive starts, the first play is

@@ -92,6 +92,9 @@ jobs:
       - name: Run MLB projections rendering tests
         run: node --test docs/mlb_projections.test.js
 
+      - name: Run NFL team form rendering tests
+        run: node --test docs/nfl_form.test.js
+
       - name: Run the simulator fit's unit tests
         run: node --test docs/nfl_sim_fit.test.js
 

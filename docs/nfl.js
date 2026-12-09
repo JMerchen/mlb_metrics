@@ -73,6 +73,8 @@ document.getElementById("teamUnitsSection").style.display = tab === "stats" ? ""
 document.getElementById("nflPayrollSection").style.display = tab === "payroll" ? "" : "none"
 // The play-calling tree is drawn to the tab's width, which it only has once shown.
 if(tab === "stats" && typeof renderNflTeamCalls === "function" && document.getElementById("nflTeamCalls") && document.getElementById("nflTeamCalls").clientWidth !== nflCallsWidth){ renderNflTeamCalls() }
+// The form chart is drawn to the tab's width too (nfl_form.js).
+if(tab === "stats" && typeof window.renderNflForm === "function"){ window.renderNflForm() }
 // The Payroll tab (payroll.js) loads the first time it's opened.
 if(tab === "payroll" && !nflPayrollStarted && typeof payrollView === "function"){
 nflPayrollStarted = true

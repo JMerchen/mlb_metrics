@@ -5945,6 +5945,48 @@ level wins ... That number should be tested and built a smart manner";
   in its situation), and football against nflWAR, PFF, Approximate Value
   and DYAR / QBR.
 
+## NFL team form since 2020 (`nfl_form.py`, `scripts/build_nfl_form.py`, `docs/nfl_form.js`)
+
+Why (2026-12-10, user request: "a time series analysis on the overall
+blended epa of a team with 2020 being where each team starts at zero and
+then each game impacting it from there ... time series charts that show
+that change between years, months, etc. ... some automatic degredation
+between seasons (pulling them toward the mean). That way someone could
+see how a team is trending and we could put a score to it"). Not an
+input to any pick.
+
+- **The rating**: every team starts 2020 at zero. A game's showing is
+  net EPA per play (offense made, less allowed). Both teams move
+  `config.NFL_FORM_GAME_SHARE` (0.075) of the surprise - the game's net,
+  less the gap in ratings going in - so it is opponent-adjusted and the
+  league sums to zero. Between seasons a rating keeps
+  `NFL_FORM_SEASON_KEEP` (0.5) of itself. Shown as points per 100 plays.
+- **Tested** (`scripts/backtest_nfl_form.py`; 1,552 games 2021-2026,
+  2020 as warm-up), miss on the next game's net EPA per play: calling it
+  even 0.2717; 0.075 and 0.5 0.2500 (adopted); 0.06-0.1 a game and
+  0.4-0.6 kept all within 0.0005; 0.04 a game 0.2528; 0.12 a game
+  0.2517; keeping everything over the winter 0.2538. A tenth of rating
+  gap is 5.2 points of margin; the better-rated team won 62.2%.
+- **The trend**: what the last six games added up to (the winter's pull
+  left out), and a 0-100 score - its rank among every six-game stretch by
+  any team since 2020.
+- **The trend predicts nothing beyond the level**: with the rating gap
+  in, the gap in the last 3, 4, 6 or 8 games' changes has a coefficient
+  of -0.05, 0.00, +0.03 and -0.01 (p 0.73 to 0.98), and under a tenth of
+  a point on the scoreboard. The page says so: a trend is where a team
+  has come from.
+- **Home field** is left out: the home team's net EPA per play averaged
+  -0.003 over 2016-2026 while it won by 1.7 points.
+- **Page** (NFL Stats tab): a chart of one team's rating over the other
+  31 in grey - since 2020, the last two seasons, or this season - with a
+  dashed drop for each winter's pull; the horizontal axis is weeks
+  played, each season the same width (by date the seasons were seven
+  thin clusters). Below it, the change by season (or by month for this
+  season) and a table of every team: rating, trend score, last six
+  games, this season, and the season as a small line. Click a team to
+  chart it.
+- **Weekly**: `nfl_weekly_update.yml` builds `docs/data/nfl_form.json`.
+
 ## MLB preseason projections (`mlb_projections.py`, `scripts/build_mlb_projections.py`, `docs/mlb_projections.js`)
 
 Why (2026-12-09, user request after the NFL playoff odds: "Build the MLB

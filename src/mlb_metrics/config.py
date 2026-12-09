@@ -2415,6 +2415,23 @@ MLB_HOME_WIN_RATE = 0.53
 MLB_PROJECTION_WEIGHTS = (0.52, 0.13, 0.0)
 MLB_PROJECTION_TALENT_SD = 0.048
 
+# ---- NFL team form over time (nfl_form.py) ----
+NFL_FORM_FIRST_SEASON = 2020          # every team starts it at zero
+# After each game both teams move this share of the surprise (their net
+# EPA per play in it, less the gap in their ratings going in), and
+# between seasons a rating keeps NFL_FORM_SEASON_KEEP of itself.
+# scripts/backtest_nfl_form.py, 1,552 games 2021-2026 (2020 is the
+# warm-up): these two miss the next game's net EPA per play by 0.2500,
+# against 0.2717 for calling every game even; nearby settings are within
+# 0.0003 (0.09 and 0.5: 0.2501; 0.075 and 0.6: 0.2500), slower or faster
+# ones worse (0.04: 0.2528; 0.12: 0.2517), and keeping all of a rating
+# between seasons worse (0.2538). The better-rated team won 62% of those
+# games, and a tenth of a point of rating gap is worth 5.2 points.
+NFL_FORM_GAME_SHARE = 0.075
+NFL_FORM_SEASON_KEEP = 0.5
+# The trend is what a team's last this many games added up to.
+NFL_FORM_TREND_GAMES = 6
+
 # ---- NFL playoff odds (nfl_playoffs.py) ----
 # Seasons played out for the page. 20,000 keeps a team's chance within
 # about half a point and leaves enough seasons on each side of a lopsided
