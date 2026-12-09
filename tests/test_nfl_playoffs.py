@@ -181,9 +181,15 @@ def test_a_games_stakes_are_each_teams_chance_either_way_and_a_settled_game_has_
     row = next(r for r in rows if r["game_id"] == games["game_id"].iloc[first])
     home = next(t for t in row["teams"] if t["team"] == row["home"])
     away = next(t for t in row["teams"] if t["team"] == row["away"])
-    assert home["with_home_win"] > home["with_away_win"] and away["with_away_win"] > away["with_home_win"]
+    # Each stake is [chance with a home win, chance with an away win].
+    assert home["playoffs"][0] > home["playoffs"][1] and away["playoffs"][1] > away["playoffs"][0]
     home_won = sim["results"][:, first] > 0.5
-    assert home["with_home_win"] == pytest.approx(sim["made"][home_won][:, T[row["home"]]].mean(), abs=1e-4)
+    assert home["playoffs"][0] == pytest.approx(sim["made"][home_won][:, T[row["home"]]].mean(), abs=1e-4)
+    # A stake is listed only where the game moves it; the playoff move of the two teams playing always is.
+    for team in row["teams"]:
+        for name in set(team) - {"team"}:
+            assert name in po.STAKES and (abs(team[name][0] - team[name][1]) >= 0.005 or team["team"] in (row["home"], row["away"]))
+    assert row["swing"] == pytest.approx(np.abs(sim["made"][home_won].mean(axis=0) - sim["made"][~home_won].mean(axis=0)).sum(), abs=1e-3)
     # A game whose result is certain in every season splits nothing.
     sure = po.simulate(games, np.full(32, 1500.0), 2026, n_sims=100, seed=2, known={first: 1.0}, playoffs=False)
     assert all(r["game_id"] != games["game_id"].iloc[first] for r in po.stakes(sure, games, [first]))
@@ -203,4 +209,26 @@ def test_build_prices_this_week_with_the_sites_picks_and_reports_every_team():
     assert priced["home_win_probability"] == pytest.approx(0.1, abs=0.06)       # our pick was the visitors at 90%
     team = data["teams"][0]
     assert team["wins"] + team["losses"] + team["ties"] == 4
+    # Where each team could finish: its seed chances add up to its playoff chance.
+    for row in data["teams"]:
+        assert len(row["seeds"]) == 7 and sum(row["seeds"]) == pytest.approx(row["playoffs"], abs=0.001)
+        assert row["seeds"][0] == pytest.approx(row["top_seed"], abs=1e-4)
+    assert sum(t["first_pick"] for t in data["teams"]) == pytest.approx(1, abs=0.01)
+    assert sum(t["top5_pick"] for t in data["teams"]) == pytest.approx(5, abs=0.01)
     assert po.build(schedule, 2031) is None
+
+
+def test_the_draft_order_is_the_clubs_that_missed_worst_record_first_ties_to_the_weaker_schedule():
+    rng = np.random.default_rng(0)
+    n = len(po.TEAMS)
+    total = np.full((1, n), 9.0)
+    total[0, [T["NYJ"], T["TEN"], T["CAR"]]] = [3.0, 3.0, 5.0]
+    schedule = np.full((1, n), 0.5)
+    schedule[0, T["NYJ"]], schedule[0, T["TEN"]] = 0.55, 0.45                 # Tennessee had the easier schedule
+    made = np.zeros((1, n), dtype=bool)
+    made[0, [T["BUF"], T["KC"]]] = True
+    played = np.full((n, n), 17 / (n - 1))
+    picks = po.draft_picks({"total": total, "schedule": schedule}, played, made, rng)
+    assert picks[0, T["TEN"]] == 1 and picks[0, T["NYJ"]] == 2 and picks[0, T["CAR"]] == 3
+    assert picks[0, T["BUF"]] == 0 and picks[0, T["KC"]] == 0                 # playoff clubs have no slot here
+    assert sorted(picks[0][~made[0]]) == list(range(1, n - 1))                # everyone else gets one, once

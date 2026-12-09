@@ -284,9 +284,10 @@ until you open it.</p>
 <div class="methodCard">
 <h3>NFL · Playoffs</h3>
 <p>Every team's chance of making the playoffs, winning its division, taking the top seed and winning the
-Super Bowl, from the rest of the season played out 20,000 times, and this week's games in order of how much
-each one moves the playoff race (<a href="#nfl-playoffs">how, and how often the chances came true</a>). The
-three games with the most at stake also lead the Today page.</p>
+Super Bowl, from the rest of the season played out 20,000 times, in order. A team opens into where it could
+finish (each seed, or its draft pick if it misses) and its rooting guide: this week's games with the team's
+chance if either side wins (<a href="#nfl-playoffs">how, and how often the chances came true</a>). The three
+games with the most at stake also lead the Today page.</p>
 </div>
 
 <div class="methodCard">
@@ -1120,10 +1121,18 @@ first cut to the best of them, and when a step drops a team the rest start again
 later steps - points rankings, net points, touchdowns - are a coin flip here; they almost never decide a spot.
 As a check, the same code seeds every real season since 2002 from its final results: all 48 conference fields
 and first-round matchups came out exactly as the league had them.</p>
-<p><span class="lbl">What a game is worth</span> For each game this week, the simulated seasons are split in
-two: those the home team won and those the visitors won. A team's chance of making the playoffs is counted in
-each half. The gap is what the game is worth to that team, and a game's total is the gaps of all 32 teams
-added up - so a game between two teams on the edge, which also moves the teams chasing them, ranks first.</p>
+<p><span class="lbl">The rooting guide</span> For each game this week, the simulated seasons are split in
+two: those the home team won and those the visitors won. A team's chance is counted in each half, and the gap
+is what that game is worth to it. Open a team on the Playoffs tab and each game that moves it by a point or
+more is listed with both numbers, its own game first. The same split answers four questions - making the
+playoffs, winning the division, taking the top seed, and picking in the top five of the draft - and the guide
+opens on whichever is most in doubt for that team, so a team that is safely in is asked about its seed and a
+team that is all but out about its pick. Today's "most at stake" list ranks games by the playoff gaps of all
+32 teams added up.</p>
+<p><span class="lbl">Seeds and draft picks</span> A team's seed chances are how often each simulated season
+put it there. The draft slot is for teams that miss the playoffs: worst record first, ties to the weaker
+schedule (the league's rule), then a coin. It is the team's own first-round pick - trades are not tracked -
+and playoff teams' slots, which depend on how far they go, are not given.</p>
 <p><span class="lbl">Limits</span> "&gt;99%" means the team made it in nearly every simulated season, not that
 it has clinched; we do not work out clinching. Later weeks do not know about injuries or a quarterback change
 until the ratings catch up. The title chances come from playing the bracket with the same ratings, the better

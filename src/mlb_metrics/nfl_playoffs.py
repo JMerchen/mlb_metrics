@@ -29,10 +29,19 @@ How it works:
   fall to a coin flip; they almost never decide a spot. The same code
   seeds every real season since 2002 exactly as the league did (the
   backtest script checks).
-* **Stakes.** A game's stake for a team is its playoff chance in the
-  simulated seasons where the home team won the game, less its chance
-  where the visitors did. No second simulation: the seasons are split by
-  how that game came out.
+* **Stakes.** A game's stake for a team is its chance (of the playoffs,
+  its division, the top seed, a top-five draft pick) in the simulated
+  seasons where the home team won the game, less its chance where the
+  visitors did. No second simulation: the seasons are split by how that
+  game came out. The page turns these into each team's rooting guide
+  (2026-12-09, user request: "a collapsed list of the teams ... that
+  expands to see every team whose win would impact their odds", with
+  "seeding implications, especially for teams who've already clinched,
+  or draft pick odds").
+* **Draft order.** The clubs that miss the playoffs pick first, worst
+  record first, ties to the weaker schedule (the league's rule), then a
+  coin. It is each club's own first-round slot: trades are not tracked,
+  and the playoff clubs' slots (set by how far they go) are not given.
 * **Playoffs.** The bracket is played out with the same ratings (higher
   seed at home, the Super Bowl on neutral ground) for each team's title
   chance.
@@ -338,31 +347,61 @@ def simulate(games: pd.DataFrame, ratings: np.ndarray, season: int, n_sims: int 
             afc, nfc = winners
             champion[s, afc if next(draws) < win_probability(final[s, afc], final[s, nfc], home_edge=0.0) else nfc] = True
     out = {"results": results, "seed": seeds, "made": seeds > 0, "division": division, "top_seed": seeds == 1,
-           "wins": tables["total"]}
+           "wins": tables["total"], "pick": draft_picks(tables, played, seeds > 0, rng)}
     if playoffs:
         out["conference_champion"], out["champion"] = conference_champion, champion
     return out
 
 
-def stakes(sim: dict, games: pd.DataFrame, game_rows: list, minimum: float = 0.02) -> list:
+def draft_picks(tables: dict, played: np.ndarray, made: np.ndarray, rng: np.random.Generator) -> np.ndarray:
+    """Each simulated season's draft slot for the clubs out of the
+    playoffs ([sims, team]; 0 for a playoff club): worst record first,
+    ties to the weaker schedule, then a coin."""
+    games = played.sum(axis=1)
+    rate = tables["total"] / np.maximum(games, 1)
+    key = np.round(rate, 6) * 1000.0 + tables["schedule"] + rng.random(rate.shape) * 1e-7
+    key = np.where(made, np.inf, key)
+    order = np.argsort(key, axis=1)
+    picks = np.empty_like(order)
+    np.put_along_axis(picks, order, np.arange(1, key.shape[1] + 1)[None, :], axis=1)
+    return np.where(made, 0, picks).astype(np.int8)
+
+
+# What a game can move for a team: the page's name for it and the seasons it happened in.
+STAKES = {
+    "playoffs": lambda sim: sim["made"],
+    "division": lambda sim: sim["division"],
+    "top_seed": lambda sim: sim["top_seed"],
+    "top5": lambda sim: (sim["pick"] >= 1) & (sim["pick"] <= 5),
+}
+
+
+def stakes(sim: dict, games: pd.DataFrame, game_rows: list, minimum: float = 0.005) -> list:
     """For each game in `game_rows` (row indexes of `games`, not yet
-    played): every team's playoff chance in the seasons the home team won
-    it and in those the visitors did, for teams it moves at least
-    `minimum`, and the game's `swing` - the sum of those moves over all
-    teams. Biggest swing first."""
+    played): for every team and each thing in STAKES, its chance in the
+    seasons the home team won the game and in those the visitors did -
+    `[with a home win, with an away win]` - kept where the two differ by
+    at least `minimum`. A game's `swing` is the playoff moves of all teams
+    added up. Biggest swing first."""
     out = []
-    made = sim["made"]
+    happened = {name: pick(sim) for name, pick in STAKES.items()}
     for g in game_rows:
         home_won = sim["results"][:, g] > 0.5
         if home_won.all() or not home_won.any():
             continue
-        with_home, with_away = made[home_won].mean(axis=0), made[~home_won].mean(axis=0)
-        move = with_home - with_away
         home, away = int(games["home"].iloc[g]), int(games["away"].iloc[g])
-        teams = [{"team": TEAMS[t], "with_home_win": round(float(with_home[t]), 4), "with_away_win": round(float(with_away[t]), 4)}
-                 for t in np.argsort(-np.abs(move)) if abs(move[t]) >= minimum or t in (home, away)]
+        rows = {}
+        swing = 0.0
+        for name, seasons in happened.items():
+            with_home, with_away = seasons[home_won].mean(axis=0), seasons[~home_won].mean(axis=0)
+            move = with_home - with_away
+            if name == "playoffs":
+                swing = float(np.abs(move).sum())
+            for t in np.flatnonzero((np.abs(move) >= minimum) | (name == "playoffs") & np.isin(np.arange(len(TEAMS)), (home, away))):
+                rows.setdefault(int(t), {"team": TEAMS[t]})[name] = [round(float(with_home[t]), 4), round(float(with_away[t]), 4)]
+        teams = sorted(rows.values(), key=lambda row: -abs(row.get("playoffs", [0, 0])[0] - row.get("playoffs", [0, 0])[1]))
         out.append({"game_id": games["game_id"].iloc[g], "gameday": str(games["gameday"].iloc[g]), "home": TEAMS[home], "away": TEAMS[away],
-                    "home_win_probability": round(float(home_won.mean()), 4), "swing": round(float(np.abs(move).sum()), 4), "teams": teams})
+                    "home_win_probability": round(float(home_won.mean()), 4), "swing": round(swing, 4), "teams": teams})
     return sorted(out, key=lambda row: -row["swing"])
 
 
@@ -385,7 +424,12 @@ def team_table(sim: dict, games: pd.DataFrame) -> list:
                "wins": int(won[t]), "losses": int(lost[t]), "ties": int(tied[t]),
                "projected_wins": round(float(sim["wins"][:, t].mean()), 1),
                "playoffs": round(float(sim["made"][:, t].mean()), 4), "division_title": round(float(sim["division"][:, t].mean()), 4),
-               "top_seed": round(float(sim["top_seed"][:, t].mean()), 4)}
+               "top_seed": round(float(sim["top_seed"][:, t].mean()), 4),
+               # Its chance of each seed (first to last), and of a draft slot when it misses.
+               "seeds": [round(float((sim["seed"][:, t] == k).mean()), 4) for k in range(1, int(sim["seed"].max()) + 1)],
+               "first_pick": round(float((sim["pick"][:, t] == 1).mean()), 4),
+               "top5_pick": round(float(((sim["pick"][:, t] >= 1) & (sim["pick"][:, t] <= 5)).mean()), 4),
+               "projected_pick": round(float(sim["pick"][:, t][sim["pick"][:, t] > 0].mean()), 1) if (sim["pick"][:, t] > 0).mean() >= 0.05 else None}
         if "champion" in sim:
             row["conference_title"] = round(float(sim["conference_champion"][:, t].mean()), 4)
             row["super_bowl"] = round(float(sim["champion"][:, t].mean()), 4)

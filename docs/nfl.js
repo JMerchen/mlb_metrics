@@ -796,33 +796,41 @@ loadNflWhatIfFile(`nfl_player_value_${season}`).then(data => { nflValue.data[sea
 }
 
 // ---- Playoffs tab (nfl_playoffs.js draws it) ----
-const nflPlayoffs = {data: null, conference: "all", sort: "playoffs", dir: -1}
+// `open`: the teams opened, each with the question its guide is on.
+const nflPlayoffs = {data: null, conference: "all", open: {}}
 
 function renderNflPlayoffs(){
 const odds = document.getElementById("nflPlayoffOdds"), data = nflPlayoffs.data
 if(!odds || !data){ return }
-const name = code => teamName(code, "nfl")
-odds.innerHTML = poOddsHtml(data, {conference: nflPlayoffs.conference, sort: nflPlayoffs.sort, dir: nflPlayoffs.dir, name, logo: code => nflLogo(code, "xs")})
+odds.innerHTML = poListHtml(data, {conference: nflPlayoffs.conference, open: nflPlayoffs.open,
+name: code => teamName(code, "nfl"), logo: code => nflLogo(code, "xs")})
 document.querySelectorAll("#nflPlayoffConference .tabButton").forEach(b => b.classList.toggle("active", b.dataset.poConference === nflPlayoffs.conference))
-document.getElementById("nflPlayoffStakes").innerHTML = poStakesHtml(data, {name}) || `<p class="poNone">The regular season is over.</p>`
 document.getElementById("nflPlayoffNote").innerHTML = data.week
 ? `Going into week ${data.week}: <b>${data.games_left}</b> games left, ${data.playoff_teams} playoff teams a conference.`
-: `The regular season is over; these are how it finished.`
-if(typeof installVizTips === "function"){ installVizTips() }
+: `The regular season is over; this is how it finished.`
 }
 
 function loadNflPlayoffs(){
 const odds = document.getElementById("nflPlayoffOdds")
-if(!odds || typeof poOddsHtml !== "function"){ return }
+if(!odds || typeof poListHtml !== "function"){ return }
 loadNflWhatIfFile("nfl_playoff_odds").then(data => { nflPlayoffs.data = data; renderNflPlayoffs() })
 .catch(() => { odds.innerHTML = "Playoff odds appear after the next weekly update." })
+// Opening and closing a team is the browser's own; remember which are open
+// so the conference buttons don't close them.
+odds.addEventListener("toggle", e => {
+const team = e.target.dataset && e.target.dataset.poTeam
+if(!team){ return }
+if(e.target.open){ if(!(team in nflPlayoffs.open)){ nflPlayoffs.open[team] = undefined } }
+else{ delete nflPlayoffs.open[team] }
+}, true)
+// A question button redraws that team's guide only.
 odds.addEventListener("click", e => {
-const sort = e.target.closest("[data-po-sort]")
-if(!sort){ return }
-const key = sort.dataset.poSort
-nflPlayoffs.dir = nflPlayoffs.sort === key ? -nflPlayoffs.dir : (key === "team" ? 1 : -1)
-nflPlayoffs.sort = key
-renderNflPlayoffs()
+const button = e.target.closest("[data-po-question]")
+if(!button){ return }
+const row = button.closest("[data-po-team]"), team = row.dataset.poTeam
+nflPlayoffs.open[team] = button.dataset.poQuestion
+const t = nflPlayoffs.data.teams.find(x => x.team === team)
+row.querySelector(".poTeamBody").innerHTML = poTeamBodyHtml(nflPlayoffs.data, t, nflPlayoffs.open[team], code => teamName(code, "nfl"))
 })
 document.getElementById("nflPlayoffConference").addEventListener("click", e => {
 const button = e.target.closest("[data-po-conference]")
