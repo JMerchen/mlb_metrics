@@ -9,8 +9,9 @@ Writes
   data/raw/stocks/earnings.csv       the report dates looked up so far
   data/raw/stocks/universe.csv       the stocks watched
 
-Run before 6 PM New York time, it forecasts today from prices through
-yesterday; run later, the next trading day. It stops without writing if Yahoo's prices are stale or
+Run before the 4 PM close in New York, it forecasts today from prices
+through yesterday; run after 6 PM, the next trading day; in between it
+writes nothing, since today is over and its final prices are not all in. It stops without writing if Yahoo's prices are stale or
 have holes, so a trading program never reads yesterday's list as today's
 (the list also carries its day in `for_date` - check it).
 
@@ -123,11 +124,16 @@ def main():
         raise SystemExit(f"Only {got} of {len(universe)} stocks have prices - not publishing a list with holes in it.")
     last = prices["date"].max()
     on_last = prices.loc[prices["date"] == last, "symbol"].nunique()
-    if on_last < 0.9 * got:
+    if on_last < 0.97 * got:
         raise SystemExit(f"Only {on_last} of {got} stocks have a price for {last:%Y-%m-%d} - the day's data is not all in.")
     for_date = daytrading.sessions_after(last, 1)[0]
     if for_date < today:
         raise SystemExit(f"Prices stop at {last:%Y-%m-%d}; the list would be for {for_date:%Y-%m-%d}, which is past. Not publishing.")
+    # Between the 4 PM close and 6 PM the list would be for a session
+    # already over, and tomorrow's cannot be made until today's final
+    # prices are in.
+    if for_date == today and now.hour >= 16:
+        raise SystemExit(f"Today's session is over and its final prices are not all in until about 6 PM New York time. Run again then for {daytrading.sessions_after(today, 1)[0]:%Y-%m-%d}'s list.")
 
     reports_path = os.path.join(args.raw_dir, "earnings.csv")
     reports = pd.read_csv(reports_path) if os.path.exists(reports_path) else None
