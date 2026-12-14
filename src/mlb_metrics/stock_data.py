@@ -36,11 +36,12 @@ def read_universe(source=None):
     return table.drop_duplicates("symbol").sort_values("symbol").reset_index(drop=True)
 
 
-def tidy(frame, symbols):
+def tidy(frame, symbols, rejects=None):
     """One row per stock per day from Yahoo's wide table (a column for
     each stock and price). Days a stock did not trade, or whose prices
     cannot be right (a high under the low, a price of zero), are left
-    out."""
+    out. `rejects`, a list, is given each stock's latest day when that
+    day was left out, with the prices Yahoo sent for it."""
     if frame is None or len(frame) == 0:
         return pd.DataFrame(columns=["date", "symbol"] + PRICE_COLUMNS)
     parts = []
@@ -52,11 +53,14 @@ def tidy(frame, symbols):
         one = frame[key].rename(columns=str.lower)
         if any(column not in one.columns for column in PRICE_COLUMNS):
             continue
+        latest = one[PRICE_COLUMNS].iloc[-1] if len(one) else None
         one = one[PRICE_COLUMNS].dropna()
         good = (one["low"] > 0) & (one["high"] >= one["low"]) & (one["open"] > 0) & (one["close"] > 0) & (one["volume"] > 0)
         good &= (one["open"] <= one["high"] * 1.0001) & (one["open"] >= one["low"] * 0.9999)
         good &= (one["close"] <= one["high"] * 1.0001) & (one["close"] >= one["low"] * 0.9999)
         one = one[good]
+        if rejects is not None and latest is not None and (one.empty or one.index[-1] != latest.name):
+            rejects.append({"symbol": symbol, "date": str(pd.Timestamp(latest.name).date()), **{c: (None if pd.isna(latest[c]) else float(latest[c])) for c in PRICE_COLUMNS}})
         if one.empty:
             continue
         one = one.reset_index().rename(columns={one.index.name or "index": "date"})
@@ -75,7 +79,7 @@ def _yahoo(symbols, **window):
                              threads=True, progress=False, **window)
 
 
-def download(symbols, start=None, period=None, batch=50, pause=2.0, tries=3, fetch=_yahoo, log=print):
+def download(symbols, start=None, period=None, batch=50, pause=2.0, tries=3, fetch=_yahoo, log=print, rejects=None):
     """Daily prices for `symbols` since `start` (a date) or over `period`
     (Yahoo's words: "1y", "6mo"). Asked for in batches; a stock a batch
     came back without is asked for again, up to `tries` times, since
@@ -89,7 +93,7 @@ def download(symbols, start=None, period=None, batch=50, pause=2.0, tries=3, fet
         for at in range(0, len(waiting), batch):
             group = waiting[at:at + batch]
             try:
-                got = tidy(fetch(group, **window), group)
+                got = tidy(fetch(group, **window), group, rejects)
             except Exception as error:  # noqa: BLE001 - one bad batch must not lose the rest
                 log(f"  batch of {len(group)} failed: {error}")
                 got = tidy(None, group)
