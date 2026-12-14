@@ -51,6 +51,28 @@ def test_days_whose_prices_cannot_be_right_are_left_out():
     assert stock_data.tidy(None, ["AAA"]).empty
 
 
+def test_an_open_just_outside_the_days_range_widens_it():
+    wide = _wide({"APTV": [("2026-12-11", 36.0, 36.5, 35.8, 36.2, 3_000_000),
+                           ("2026-12-14", 37.0, 36.85, 35.47, 35.70, 3_377_566)],          # the opening trade is missing from the high
+                  "LOW": [("2026-12-14", 10.0, 10.4, 10.05, 10.3, 1000)]})                  # ...and here from the low
+    rejects = []
+    table = stock_data.tidy(wide, ["APTV", "LOW"], rejects).set_index(["symbol", "date"])
+    day = table.loc[("APTV", pd.Timestamp("2026-12-14"))]
+    assert (day["high"], day["low"], day["open"], day["close"]) == (37.0, 35.47, 37.0, 35.70)
+    assert table.loc[("LOW", pd.Timestamp("2026-12-14")), "low"] == 10.0
+    assert table.loc[("APTV", pd.Timestamp("2026-12-11")), "high"] == 36.5    # a sound day is untouched
+    assert rejects == []
+
+
+def test_a_stocks_latest_day_is_reported_when_it_is_left_out():
+    wide = _wide({"AAA": [("2026-12-11", 10.0, 11.0, 9.5, 10.5, 1000), ("2026-12-14", 10.0, 11.0, 9.5, 12.0, 1000)],
+                  "AWK": [("2026-12-11", 10.0, 11.0, 9.5, 10.5, 1000), ("2026-12-14", np.nan, np.nan, np.nan, np.nan, np.nan)],
+                  "BBB": [("2026-12-11", 10.0, 11.0, 9.5, 10.5, 1000), ("2026-12-14", 10.0, 11.0, 9.5, 10.5, 1000)]})
+    rejects = []
+    stock_data.tidy(wide, ["AAA", "AWK", "BBB"], rejects)
+    assert [(r["symbol"], r["date"], r["close"]) for r in rejects] == [("AAA", "2026-12-14", 12.0), ("AWK", "2026-12-14", None)]
+
+
 def test_a_stock_that_came_back_empty_is_asked_for_again():
     asked = []
 

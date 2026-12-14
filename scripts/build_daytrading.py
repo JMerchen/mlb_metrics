@@ -109,12 +109,13 @@ def main():
     with open(args.model_path) as f:
         model = json.load(f)
     universe = read_universe(args.raw_dir)
+    rejects = []
     if args.prices:
         prices = stock_data.load(args.prices)
         prices = prices[prices["symbol"].isin(set(universe["symbol"])) & (prices["date"] >= prices["date"].max() - pd.DateOffset(years=2))]
     else:
         print(f"Asking Yahoo for two years of {len(universe)} stocks...")
-        prices = stock_data.download(universe["symbol"], period="2y")
+        prices = stock_data.download(universe["symbol"], period="2y", rejects=rejects)
     # A bar for today is half a day before the close, and for a while
     # after it Yahoo has the final one for only some stocks.
     if now.hour < 18:
@@ -125,6 +126,8 @@ def main():
     last = prices["date"].max()
     on_last = prices.loc[prices["date"] == last, "symbol"].nunique()
     if on_last < 0.97 * got:
+        for row in rejects[:40]:
+            print(f"  left out: {row}")
         raise SystemExit(f"Only {on_last} of {got} stocks have a price for {last:%Y-%m-%d} - the day's data is not all in.")
     for_date = daytrading.sessions_after(last, 1)[0]
     if for_date < today:
