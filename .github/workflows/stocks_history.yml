@@ -1,0 +1,52 @@
+name: Stock price history
+
+# Downloads years of daily prices for the day-trading page's stocks, for
+# testing its forecasts (scripts/fetch_stock_history.py). Run by hand, on
+# a research branch: the file is tens of megabytes and has no place on
+# main, so the job stops if it is started there.
+on:
+  workflow_dispatch:
+    inputs:
+      years:
+        description: "Years of history"
+        required: false
+        default: "12"
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Refuse to run on main
+        if: github.ref == 'refs/heads/main'
+        run: |
+          echo "::error::Start this job on a research branch, not main."
+          exit 1
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Download prices
+        run: |
+          python scripts/fetch_stock_history.py --years "${{ inputs.years }}"
+
+      - name: Commit the history to this branch
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -f data/raw/stocks/history.parquet data/raw/stocks/universe.csv
+          git commit -m "Stock price history (research data, not for main)" || echo "No changes"
+          git push

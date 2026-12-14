@@ -2432,6 +2432,12 @@ NFL_FORM_SEASON_KEEP = 0.5
 # The trend is what a team's last this many games added up to.
 NFL_FORM_TREND_GAMES = 6
 
+# ---- Stocks for the day-trading page (stock_data.py) ----
+# The S&P 500's members, kept up to date from Wikipedia's list by the
+# "datasets" project on GitHub.
+STOCK_UNIVERSE_URL = "https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv"
+STOCK_RAW_DATA_DIR = "data/raw/stocks"
+
 # ---- NFL playoff odds (nfl_playoffs.py) ----
 # Seasons played out for the page. 20,000 keeps a team's chance within
 # about half a point and leaves enough seasons on each side of a lopsided

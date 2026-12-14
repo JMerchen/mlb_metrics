@@ -1,0 +1,125 @@
+"""Daily prices for the stocks the day-trading page watches.
+
+The list is the S&P 500's members: 500 of the most heavily traded US
+stocks, so a move in one can be bought and sold without the price paid
+eating it. Prices are each day's open, high, low, close and volume from
+Yahoo Finance, adjusted for splits and dividends (every price of a day
+by the same factor, so a day's own range and its gap from the day before
+are unchanged).
+
+One caution the history carries: the list is today's members, looked
+back on. A stock that fell out of the index is missing from the past,
+so anything measured on this history flatters "buy and hold" a little.
+What the page forecasts - how far a stock moves inside a day - is not
+that kind of measure."""
+
+import time
+
+import pandas as pd
+
+from mlb_metrics import config
+
+PRICE_COLUMNS = ["open", "high", "low", "close", "volume"]
+
+
+def yahoo_symbol(symbol):
+    """Yahoo writes a share class with a dash: BRK.B is BRK-B there."""
+    return str(symbol).strip().upper().replace(".", "-")
+
+
+def read_universe(source=None):
+    """The stocks watched: symbol, name and sector, one row each."""
+    table = pd.read_csv(source or config.STOCK_UNIVERSE_URL)
+    table = table.rename(columns={"Symbol": "symbol", "Security": "name", "GICS Sector": "sector"})
+    table = table[["symbol", "name", "sector"]].dropna(subset=["symbol"])
+    table["symbol"] = table["symbol"].astype(str).str.strip().str.upper()
+    return table.drop_duplicates("symbol").sort_values("symbol").reset_index(drop=True)
+
+
+def tidy(frame, symbols):
+    """One row per stock per day from Yahoo's wide table (a column for
+    each stock and price). Days a stock did not trade, or whose prices
+    cannot be right (a high under the low, a price of zero), are left
+    out."""
+    if frame is None or len(frame) == 0:
+        return pd.DataFrame(columns=["date", "symbol"] + PRICE_COLUMNS)
+    parts = []
+    held = set(frame.columns.get_level_values(0))
+    for symbol in symbols:
+        key = yahoo_symbol(symbol)
+        if key not in held:
+            continue
+        one = frame[key].rename(columns=str.lower)
+        if any(column not in one.columns for column in PRICE_COLUMNS):
+            continue
+        one = one[PRICE_COLUMNS].dropna()
+        good = (one["low"] > 0) & (one["high"] >= one["low"]) & (one["open"] > 0) & (one["close"] > 0) & (one["volume"] > 0)
+        good &= (one["open"] <= one["high"] * 1.0001) & (one["open"] >= one["low"] * 0.9999)
+        good &= (one["close"] <= one["high"] * 1.0001) & (one["close"] >= one["low"] * 0.9999)
+        one = one[good]
+        if one.empty:
+            continue
+        one = one.reset_index().rename(columns={one.index.name or "index": "date"})
+        one["date"] = pd.to_datetime(one["date"]).dt.tz_localize(None).dt.normalize()
+        one.insert(1, "symbol", symbol)
+        parts.append(one)
+    if not parts:
+        return pd.DataFrame(columns=["date", "symbol"] + PRICE_COLUMNS)
+    return pd.concat(parts, ignore_index=True).sort_values(["symbol", "date"]).reset_index(drop=True)
+
+
+def _yahoo(symbols, **window):
+    import yfinance
+
+    return yfinance.download([yahoo_symbol(s) for s in symbols], interval="1d", auto_adjust=True, group_by="ticker",
+                             threads=True, progress=False, **window)
+
+
+def download(symbols, start=None, period=None, batch=50, pause=2.0, tries=3, fetch=_yahoo, log=print):
+    """Daily prices for `symbols` since `start` (a date) or over `period`
+    (Yahoo's words: "1y", "6mo"). Asked for in batches; a stock a batch
+    came back without is asked for again, up to `tries` times, since
+    Yahoo turns away requests that come too fast."""
+    window = {"start": start} if start else {"period": period or "1y"}
+    symbols = list(symbols)
+    parts = []
+    waiting = symbols
+    for attempt in range(tries):
+        missed = []
+        for at in range(0, len(waiting), batch):
+            group = waiting[at:at + batch]
+            try:
+                got = tidy(fetch(group, **window), group)
+            except Exception as error:  # noqa: BLE001 - one bad batch must not lose the rest
+                log(f"  batch of {len(group)} failed: {error}")
+                got = tidy(None, group)
+            parts.append(got)
+            missed += [s for s in group if s not in set(got["symbol"])]
+            if pause:
+                time.sleep(pause)
+        if not missed:
+            break
+        log(f"  pass {attempt + 1}: {len(missed)} stocks came back empty" + (", asking again" if attempt + 1 < tries else ""))
+        waiting = missed
+        if pause:
+            time.sleep(pause * 5)
+    table = pd.concat(parts, ignore_index=True) if parts else tidy(None, [])
+    return table.sort_values(["symbol", "date"]).reset_index(drop=True)
+
+
+def save(table, path):
+    out = table.copy()
+    for column in ["open", "high", "low", "close"]:
+        out[column] = out[column].astype("float32")
+    out["volume"] = out["volume"].astype("float64")
+    out["symbol"] = out["symbol"].astype("category")
+    out.to_parquet(path, index=False, compression="zstd")
+
+
+def load(path):
+    table = pd.read_parquet(path)
+    table["symbol"] = table["symbol"].astype(str)
+    table["date"] = pd.to_datetime(table["date"])
+    for column in PRICE_COLUMNS:
+        table[column] = table[column].astype("float64")
+    return table.sort_values(["symbol", "date"]).reset_index(drop=True)
