@@ -260,6 +260,14 @@ def test_the_daily_build_writes_the_feed_the_page_data_and_the_log(tmp_path, mon
     monkeypatch.setattr("sys.argv", args + ["--now", "2026-12-14 11:00"])
     build.main()
     assert set(pd.read_csv(tmp_path / "feed" / "todaysstocks.csv")["for_date"]) == {"2026-12-14"}
+    # Started after the close but before the day's final prices are in: nothing is written.
+    monkeypatch.setattr("sys.argv", args + ["--now", "2026-12-14 17:10"])
+    with pytest.raises(SystemExit, match="session is over"):
+        build.main()
+    # After 6 PM the day's bar is used and the list is for the next session.
+    monkeypatch.setattr("sys.argv", args + ["--now", "2026-12-14 18:05"])
+    build.main()
+    assert set(pd.read_csv(tmp_path / "feed" / "todaysstocks.csv")["for_date"]) == {"2026-12-15"}
     # Stale prices: nothing is published for a day already gone.
     monkeypatch.setattr("sys.argv", args + ["--now", "2026-12-17 06:20"])
     with pytest.raises(SystemExit, match="past"):
