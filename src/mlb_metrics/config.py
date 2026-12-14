@@ -2432,11 +2432,27 @@ NFL_FORM_SEASON_KEEP = 0.5
 # The trend is what a team's last this many games added up to.
 NFL_FORM_TREND_GAMES = 6
 
-# ---- Stocks for the day-trading page (stock_data.py) ----
+# ---- Stocks for the day-trading page (stock_data.py, daytrading.py) ----
 # The S&P 500's members, kept up to date from Wikipedia's list by the
 # "datasets" project on GitHub.
 STOCK_UNIVERSE_URL = "https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv"
 STOCK_RAW_DATA_DIR = "data/raw/stocks"
+DAYTRADING_MODEL_PATH = "data/models/daytrading_range_model.json"
+DAYTRADING_LOG_PATH = "data/predictions/daytrading_log.csv"
+# A "big" day: the high at least this far above the low. About one
+# stock-day in four clears it (27.5%, 2019-2026), so a list of stocks
+# likely to is a list of the day's movers, and the move is several times
+# what a heavily traded stock costs to get in and out of.
+DAYTRADING_BIG_RANGE = 0.03
+# How many stocks the list holds. Ranked by the chance of a big day and
+# replayed over 2019-2026 (scripts/train_daytrading_model.py), ranks
+# 1-10 had one 93% of the time, 11-25 80%, 26-50 65% and 51-100 49%: past
+# fifty the list would be adding coin flips.
+DAYTRADING_LIST_SIZE = 50
+# Left off the list: a stock trading less than this a day (dollars, its
+# average over the last month). A guard, not a tested number - every
+# member of the index is far above it today.
+DAYTRADING_MIN_DOLLAR_VOLUME = 20e6
 
 # ---- NFL playoff odds (nfl_playoffs.py) ----
 # Seasons played out for the page. 20,000 keeps a team's chance within

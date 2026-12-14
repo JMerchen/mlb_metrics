@@ -1,0 +1,65 @@
+name: Day trading daily update
+
+on:
+  # Every weekday morning, twice, well before the 9:30 AM New York open in
+  # both winter and summer: 10:17 UTC (5:17 AM Eastern in winter, 6:17 in
+  # summer) and again 12:23 UTC (7:23 / 8:23) in case the first run is
+  # skipped or Yahoo was not answering. The second run changes nothing
+  # but the file's timestamp when the first worked. Off the top of the
+  # hour to avoid peak scheduled-workflow load.
+  schedule:
+    - cron: "17 10 * * 1-5"
+    - cron: "23 12 * * 1-5"
+  workflow_dispatch:
+
+concurrency:
+  group: daytrading-daily-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Build today's list
+        run: |
+          python scripts/build_daytrading.py
+
+      - name: Commit updates
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+
+          # Every output path the build writes is listed here.
+          git add docs/daytrading/todaysstocks.csv docs/daytrading/todaysstocks docs/data/daytrading.json
+          git add data/predictions/daytrading_log.csv data/raw/stocks/earnings.csv data/raw/stocks/universe.csv
+
+          git commit -m "Day trading daily update" || echo "No changes"
+
+          branch=$(git rev-parse --abbrev-ref HEAD)
+          for attempt in 1 2 3 4 5; do
+            if git push; then
+              exit 0
+            fi
+            echo "Push attempt $attempt failed - pulling/rebasing and retrying..."
+            git pull --rebase origin "$branch"
+            sleep 5
+          done
+          echo "::error::Failed to push after 5 attempts"
+          exit 1

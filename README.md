@@ -6445,6 +6445,58 @@ real file can throw a pitch). `batting.js` draws the view from behind the
 plate on a canvas and takes swings from a click, a tap or the space bar.
 The best score at each speed is kept in the browser only.
 
+## Day trading list (`docs/daytrading/`, `daytrading.py`, `stock_data.py`)
+
+The Stocks page (`stats-reference.com/daytrading/`): each trading morning, the 50 S&P 500 stocks most likely to
+move at least 3% between their low and high that day, and the same list as a CSV file for trading programs
+(`/daytrading/todaysstocks.csv`, also served without the ending at `/daytrading/todaysstocks`).
+
+**What is forecast, and what is not.** The day's range (high over low), not its direction. Range is forecastable
+(volatility clusters); direction is not, by anything tested here. `scripts/backtest_daytrading_direction.py` is
+the record: of seven things known at the prior close, the best (yesterday's open-to-close move, reversing) is
+worth 4.6 hundredths of a percent top tenth against bottom tenth (t -2.2) and under 1 since 2022; fading the
+opening gap made 3.6 a trade (t 4.3 by day) but lost in 4 of 11 years and is about the size of trading costs.
+So the feed's `lean` column is `none` on every row. One lead is left open there: gap fades among the widest-ranging
+stocks made 15.6 a trade, too unevenly to count (t 0.9 by day), and would need minute-by-minute prices to test.
+
+**The model** (`daytrading.fit`): least squares on the log of the log range, from the stock's own range over
+1, 5, 22 and 252 days, the median stock's over 1, 5 and 22, yesterday's move (its fall and its size), yesterday's
+dollar volume against its month, and three earnings flags (the first session after a quarterly report, and the
+day either side). The earnings-day weight is 0.79, a range 2.2 times the usual. The chance of a 3% day and the
+80% band come from the fit's own past misses (their quantiles, kept apart for earnings days), not from a normal
+curve. The weights and quantiles live in `data/models/daytrading_range_model.json`.
+
+**The test** (`scripts/train_daytrading_model.py`, walk-forward: each year 2019-2026 forecast by a model fitted
+on earlier years only; 978,058 stock-days):
+
+| | |
+|---|---|
+| Miss on the log of the range | 0.290 (last month's average 0.333, yesterday's range 0.379) |
+| The daily 50: chance said, big day came | 74.5%, 75.1% (any stock: 27.5%) |
+| The daily 50's average range | 4.91% (typical stock 2.66%, last month's 50 widest 4.71%, best possible 5.86%) |
+| Said 70-80% | happened 75%; every band is within 2 points |
+| 80% band | held 80.5% |
+| By rank | 1-10: 93%, 11-25: 80%, 26-50: 65%, 51-100: 49% (why the list stops at 50) |
+| What the earnings flags add (2018-2026) | R-squared on the log range 0.50 to 0.53; of the day's true 50 widest movers, the forecast's top 50 holds 26.8 against 24.6 |
+
+The stop and target guides are measured the same way: on 3 days in 4 the smaller of a stock's two moves from its
+open stayed within 0.33 of the expected range, and on half of days the larger reached 0.74 of it. They describe
+how stocks move; they are not a tested trading system.
+
+**Each day** (`scripts/build_daytrading.py`, the "Day trading daily update" job, weekdays 10:17 and 12:23 UTC):
+download two years of prices, look up earnings dates that are stale or near (`stock_data.refresh_reports`),
+forecast, write the feed and the page's data, and add the list to `data/predictions/daytrading_log.csv`, where
+it is graded against the real ranges once the session is played. The page shows that running record. The build
+refuses to publish if prices are stale or have holes, and the feed carries its trading day in `for_date` so a
+program can refuse a list that is not today's.
+
+**Refitting** ("Day trading model refit" job, by hand): downloads 12 years of prices and earnings dates
+(`scripts/fetch_stock_history.py`), refits, reruns the test and commits the model and the test summary. The
+30 MB price history is not kept in the repository.
+
+**Limits.** Daily prices only. Today's index members looked back on (survivorship). Earnings dates were exact in
+the test and can move live. Yahoo Finance is an unofficial source. No trading costs anywhere. Not advice.
+
 ## Running
 
 ```
