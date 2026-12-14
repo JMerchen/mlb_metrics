@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8">
+
+<title>Stats Reference - Day trading</title>
+
+<link
+rel="icon"
+type="image/svg+xml"
+href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjQ2IiByeD0iMTIiIGZpbGw9IiNjZmU1Y2YiIHN0cm9rZT0iIzgzYTk4NiIvPjx0ZXh0IHg9IjE3IiB5PSIyOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgJ1NlZ29lIFVJJywgUm9ib3RvLCBJbnRlciwgSGVsdmV0aWNhLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zaXplPSIyMSIgZmlsbD0iIzE0MjMxYSI+UzwvdGV4dD48dGV4dCB4PSIzMSIgeT0iMjkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIFJvYm90bywgSW50ZXIsIEhlbHZldGljYSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI5MDAiIGZvbnQtc2l6ZT0iMjEiIGZpbGw9IiMwYjZiM2EiPlI8L3RleHQ+PHJlY3QgeD0iMTEiIHk9IjMzIiB3aWR0aD0iMjYiIGhlaWdodD0iMi42IiByeD0iMS4zIiBmaWxsPSIjZDQ4MDFhIi8+PC9zdmc+">
+
+<script src="../mode.js"></script>
+
+<script src="../help.js"></script>
+
+<link
+rel="stylesheet"
+href="../style.css">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="manifest" href="../manifest.webmanifest">
+
+<meta name="theme-color" content="#0b0d10">
+
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+
+<meta name="apple-mobile-web-app-title" content="Stats Reference">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="siteHeader">
+
+<div class="brandRow">
+<svg class="brandBadge" viewBox="0 0 48 48" role="img" aria-label="Stats Reference" xmlns="http://www.w3.org/2000/svg">
+<rect x="1" y="1" width="46" height="46" rx="12" fill="#cfe5cf" stroke="#83a986"/><text x="17" y="29" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-weight="900" font-size="21" fill="#14231a">S</text><text x="31" y="29" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-weight="900" font-size="21" fill="#0b6b3a">R</text><rect x="11" y="33" width="26" height="2.6" rx="1.3" fill="#d4801a"/>
+</svg>
+<div class="brandText">
+<h1>Stats <span class="brandAccent">Reference</span></h1>
+<span class="brandTag">The numbers driving the leagues, by Jackson Merchen</span>
+</div>
+</div>
+
+<div class="tabGroup pageTabs">
+<a class="tabButton" href="../index.html">Today</a>
+<a class="tabButton" href="../predictive.html">MLB</a>
+<a class="tabButton" href="../nfl.html">NFL</a>
+<a class="tabButton" href="../cbb.html"><span class="navLong">College </span>Hoops</a>
+<a class="tabButton active" href="./">Stocks</a>
+<a class="tabButton" href="../methodology.html">How it works</a>
+</div>
+
+</div>
+
+<div class="sportHeader">
+<h2 class="sportHeading">Day trading</h2>
+</div>
+
+<div id="dayTrading" data-base="..">
+
+<div id="dtHeadline"><p class="recordLine">Loading the list...</p></div>
+
+<p class="dtFeed"><a class="dtDownload" href="./todaysstocks.csv" download>Download the list (CSV)</a></p>
+
+<div id="dtList"></div>
+
+<div class="listKey"><span>Open a stock for its last three months and its trading guides.</span><span><b>Earnings</b>: the first session after its quarterly report.</span></div>
+
+<p class="sectionIntro">A day trader needs a stock to move between the open and the close. How far a stock moves in a day can be forecast: quiet days follow quiet days and wild ones follow wild ones, and the session after a quarterly report runs about twice the usual. Which way it moves cannot, by anything we could find that survives trading costs, so this list says where the movement is likely to be and leaves direction to you. We watch the S&amp;P 500's members, which trade heavily enough to get in and out of cheaply. <a href="../methodology.html#daytrading">How it works</a>.</p>
+
+<h3>How it has done</h3>
+
+<div id="dtRecord"></div>
+
+<div class="deep-only" id="dtBacktest"></div>
+
+<div class="deep-only">
+
+<h3>The market's mood</h3>
+
+<p class="sectionIntro">How far the typical stock we watch has moved each day over the last year, against what we expected that morning. When the whole market gets jumpy, every stock's forecast rises with it.</p>
+
+<div class="vizCard nfChart" id="dtMarket"></div>
+<div class="vizKey dtKey"><span><i class="dtKeyActual"></i>What the typical stock moved</span><span><i class="dtKeyLine"></i>What we expected that morning</span></div>
+
+</div>
+
+<h3>For trading programs</h3>
+
+<p class="dtText">The list is a plain CSV file, rebuilt early each trading morning, hours before the 9:30 open in New York, from prices through the last close:</p>
+
+<p class="dtUrl"><code>https://stats-reference.com/daytrading/todaysstocks.csv</code></p>
+
+<p class="dtText">The same file is at <code>/daytrading/todaysstocks</code> without the ending. Three rules for a program reading it:</p>
+
+<ul class="dtRules">
+<li><b>Check <code>for_date</code> first.</b> It is the trading day the list is for. If it is not today, do not trade on it: the day's build has not run, or the market is shut.</li>
+<li><b>The list says where, not which way.</b> <code>lean</code> is <code>none</code> on every row because nothing we tested predicts direction well enough to trade on. Decide direction from the day's own price action.</li>
+<li><b>Size by <code>size_weight</code>.</b> Multiply your usual position by it so each stock puts about the same money at risk.</li>
+</ul>
+
+<div class="scrollbox statTableBox dtColumnsBox deep-only"><table class="statTable pvTable dtTable dtColumns"><thead><tr><th>Column</th><th>What it holds</th></tr></thead><tbody>
+<tr><td><code>for_date</code></td><td>The trading day the list is for (YYYY-MM-DD).</td></tr>
+<tr><td><code>rank</code></td><td>1 is the stock most likely to make a big move.</td></tr>
+<tr><td><code>symbol</code>, <code>name</code>, <code>sector</code></td><td>The stock.</td></tr>
+<tr><td><code>confidence</code></td><td>The chance, 0 to 100, that the day's high is at least 3% above its low. Tested: of stocks given 70 to 80, 75% did it.</td></tr>
+<tr><td><code>expected_range_pct</code></td><td>The middle forecast of the day's range: high over low, less one, in percent.</td></tr>
+<tr><td><code>range_low_pct</code>, <code>range_high_pct</code></td><td>The range should land between these 8 days in 10.</td></tr>
+<tr><td><code>range_vs_usual</code></td><td>The expected range over the stock's own average of the last year. 2.0 means twice its usual.</td></tr>
+<tr><td><code>earnings_day</code></td><td><code>yes</code> if this is the first session after a quarterly report. Much of the move can come at the open.</td></tr>
+<tr><td><code>stop_guide_pct</code></td><td>3 days in 4, a stock's smaller move from its open (whichever side that turned out to be) stayed inside this. A tighter stop is mostly hit by noise.</td></tr>
+<tr><td><code>target_guide_pct</code></td><td>Half of days, a stock's larger move from its open reached this.</td></tr>
+<tr><td><code>size_weight</code></td><td>Position size against the list's average, for equal money at risk.</td></tr>
+<tr><td><code>avg_dollar_volume_m</code></td><td>Dollars traded a day, in millions, averaged over the last month.</td></tr>
+<tr><td><code>last_close</code></td><td>The last closing price the forecast used, adjusted for splits and dividends.</td></tr>
+<tr><td><code>lean</code></td><td>Always <code>none</code>: no direction is given.</td></tr>
+<tr><td><code>generated_at</code></td><td>When the file was built, New York time.</td></tr>
+</tbody></table></div>
+
+<h3>What this is, and is not</h3>
+
+<p class="dtText">This is a forecast of movement, tested on eight years it had not seen. It is not advice, and it is not a way to make money by itself: a stock that moves 5% moves against you as easily as for you. Most people who day trade lose money, and the costs of trading (the gap between buying and selling prices, fees, and prices moving as you trade) are not in any number on this page. The prices come from Yahoo Finance and can be wrong or late; the list of stocks is today's index members, which flatters nothing here but is worth knowing. Nothing on this page is a recommendation to buy or sell anything.</p>
+
+</div>
+
+</div>
+
+<script src="../mlb_render.js"></script>
+
+<script src="../daytrading.js"></script>
+
+<footer class="siteFooter">Stats Reference: the numbers driving the leagues, by Jackson Merchen.</footer>
+
+</body>
+
+</html>

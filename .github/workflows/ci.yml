@@ -95,6 +95,9 @@ jobs:
       - name: Run NFL team form rendering tests
         run: node --test docs/nfl_form.test.js
 
+      - name: Run day trading page rendering tests
+        run: node --test docs/daytrading.test.js
+
       - name: Run the simulator fit's unit tests
         run: node --test docs/nfl_sim_fit.test.js
 

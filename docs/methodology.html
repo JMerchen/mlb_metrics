@@ -148,6 +148,7 @@ color:var(--text);
 <a class="tabButton" href="./predictive.html">MLB</a>
 <a class="tabButton" href="./nfl.html">NFL</a>
 <a class="tabButton" href="./cbb.html"><span class="navLong">College </span>Hoops</a>
+<a class="tabButton" href="./daytrading/">Stocks</a>
 <a class="tabButton active" href="./methodology.html">How it works</a>
 </div>
 
@@ -335,6 +336,12 @@ bracket of the 64 best, and every team of the era in one ranking.</p>
 </div>
 
 <div class="methodCard">
+<h3>Stocks · Day trading</h3>
+<p>Each trading morning, the 50 stocks most likely to move at least 3% between their low and high that day,
+each with the chance, the range to expect and guides for stops, targets and position size
+(<a href="#daytrading">how</a>). It forecasts how far a stock moves, not which way. The same list is a
+CSV file for trading programs at <code>stats-reference.com/daytrading/todaysstocks.csv</code>.</p>
+
 <h3>Install app</h3>
 <p>The button in the header installs the site as an app with its own
 icon: one tap in Chrome, Edge or on Android; on iPhone and iPad, Share →
@@ -1166,6 +1173,49 @@ where a team has come from, not as a sign of where it is going.</p>
 <p><span class="lbl">Limits</span> Home field is not in it; home teams' net EPA per play has averaged almost
 exactly zero, their edge showing up in kicks, penalties and turnovers instead. It covers the regular season
 only, and it does not know who is hurt until that shows up in the games.</p></dd>
+
+<dt id="daytrading">Day trading list, stocks</dt>
+<dd><p><span class="lbl">The idea</span> A day trader buys and sells inside one session, so the stock has to
+move that day. This finds the stocks most likely to. It is on the <a href="./daytrading/">Stocks</a> page.</p>
+<p><span class="lbl">What we forecast</span> A stock's range for the day: how far its high is above its low,
+in percent. A "big" day is 3% or more, which about one stock-day in four reaches.</p>
+<p><span class="lbl">Why range and not direction</span> How far a stock moves tomorrow is forecastable; which
+way is not. Quiet days follow quiet days and wild days follow wild ones, in every market studied. We tested
+seven things known before the open for whether they say which way a stock goes that day. The best one,
+yesterday's move reversing, was worth 0.02% a side before costs and has faded since 2022. Trading against the
+opening gap made 0.04% a trade on average but lost in 4 years of 11. Neither covers what trading costs, so
+the list gives no direction.</p>
+<p><span class="lbl">The forecast</span> For each stock, from prices through the last close: its own range
+yesterday, over the last week, the last month and the last year (the month counts most); the typical
+stock's range over the same spans, since the whole market gets jumpy together; yesterday's move, where a
+fall adds more than a rise; how heavy yesterday's trading was against its month; and whether the day is the
+first session after a quarterly earnings report, when the range runs about 2.2 times the usual, or the day
+either side of it.</p>
+<p><span class="lbl">The chance and the band</span> The forecast has been off by some amount on every past
+day. The chance of a big day is the share of those past misses that would carry today's forecast to 3%.
+The band is where 8 in 10 of them would put the range. Earnings days get their own, wider set of misses.</p>
+<p><span class="lbl">How it was tested</span> On 978,000 stock-days from 2019 to 2026, each year forecast by
+a model fitted only on the years before it. The 50 stocks it would have listed each day were given a 75%
+chance on average and 75% had a big day; any stock on any day, 28%. They moved 4.9% on average against 2.7%
+for a typical stock, 4.7% for simply listing last month's widest movers, and 5.9% for a list picked knowing
+the answers. Stocks given 70 to 80% had a big day 75% of the time, and the same held in every band. The
+80% band held 81% of ranges.</p>
+<p><span class="lbl">Why 50</span> Ranked by chance, places 1 to 10 had a big day 93% of the time, 11 to 25
+80%, 26 to 50 65%, and 51 to 100 49%. Past 50 the list would be adding coin flips.</p>
+<p><span class="lbl">The guides</span> From its open, a stock moves some way up and some way down. On 3 days
+in 4 the smaller of those two moves stayed inside a third of the expected range: that is the stop guide, the
+distance inside which a stop is mostly hit by noise. On half of days the larger move reached three quarters
+of the expected range: the target guide. Position size is set so each stock puts the same money at risk.
+These describe how stocks have moved; they are not a tested trading system.</p>
+<p><span class="lbl">The stocks and the data</span> The S&amp;P 500's members, about 500 heavily traded US
+stocks, with daily prices and earnings dates from Yahoo Finance. A stock trading under $20 million a day is
+left off.</p>
+<p><span class="lbl">Limits</span> Daily prices only: nothing here sees inside the session. The list is
+today's index members looked back on, so stocks that dropped out are missing from the test. Earnings dates
+were known exactly in the test; live, a company can move its date. News that breaks overnight is not in a
+forecast made from yesterday's close. Trading costs are not in any figure. Every published list is graded
+against what the stocks did, and the running count is on the page.</p>
+<p class="where">On the site: <a href="./daytrading/">Stocks</a>. This is not financial advice.</p></dd>
 
 <dt id="play-calling">Play-calling tree</dt>
 <dd><p>How a team's drives open, drawn as a tree that reads left to right: the drive starts, the first play is

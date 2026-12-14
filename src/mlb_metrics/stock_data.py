@@ -123,3 +123,77 @@ def load(path):
     for column in PRICE_COLUMNS:
         table[column] = table[column].astype("float64")
     return table.sort_values(["symbol", "date"]).reset_index(drop=True)
+
+
+def _yahoo_earnings(symbol, limit):
+    import yfinance
+
+    return yfinance.Ticker(yahoo_symbol(symbol)).get_earnings_dates(limit=limit)
+
+
+def earnings_times(symbols, limit=100, pause=0.4, fetch=_yahoo_earnings, log=print):
+    """When each stock reported (and is next due to report) its quarterly
+    results, as Yahoo lists it: one row per report, with the New York
+    clock time, since a report after the close moves the next day's
+    trading and one before the open moves the same day's. A stock Yahoo
+    gives nothing for is skipped."""
+    rows = []
+    failed = 0
+    for symbol in symbols:
+        try:
+            table = fetch(symbol, limit)
+        except Exception as error:  # noqa: BLE001 - one stock must not lose the rest
+            table = None
+            if failed < 5:
+                log(f"  {symbol}: {error}")
+        if table is None or len(table) == 0:
+            failed += 1
+        else:
+            for when in pd.DatetimeIndex(table.index):
+                if when.tzinfo is not None:
+                    when = when.tz_convert("America/New_York").tz_localize(None)
+                rows.append({"symbol": symbol, "reported_at": when.strftime("%Y-%m-%d %H:%M")})
+        if pause:
+            time.sleep(pause)
+    log(f"  report dates for {len(symbols) - failed} of {len(symbols)} stocks")
+    return pd.DataFrame(rows, columns=["symbol", "reported_at"]).drop_duplicates().sort_values(["symbol", "reported_at"]).reset_index(drop=True)
+
+
+REPORT_COLUMNS = ["symbol", "reported_at", "checked_on"]
+
+
+def reports_due(cache, symbols, today, every=7, near=7):
+    """The stocks whose report dates should be looked up again today:
+    never looked up, not looked up for `every` days, or with the next
+    report inside `near` days (or unknown) and not yet looked up today -
+    a date firms up, or moves, as it nears."""
+    today = pd.Timestamp(today).normalize()
+    checked = {}
+    upcoming = {}
+    if cache is not None and len(cache):
+        checked = pd.to_datetime(cache.groupby("symbol")["checked_on"].max()).to_dict()
+        ahead = cache[pd.to_datetime(cache["reported_at"]) >= today]
+        upcoming = pd.to_datetime(ahead.groupby("symbol")["reported_at"].min()).to_dict()
+    due = []
+    for symbol in symbols:
+        last = checked.get(symbol)
+        if last is None or (today - last).days >= every:
+            due.append(symbol)
+        elif last < today and (symbol not in upcoming or (upcoming[symbol].normalize() - today).days <= near):
+            due.append(symbol)
+    return due
+
+
+def refresh_reports(cache, symbols, today, keep_days=500, fetch=None, log=print):
+    """`cache` with the due stocks' report dates looked up again. A
+    stock Yahoo gives nothing for keeps what it had."""
+    today = pd.Timestamp(today).normalize()
+    cache = pd.DataFrame(columns=REPORT_COLUMNS) if cache is None else cache[REPORT_COLUMNS].copy()
+    due = reports_due(cache, symbols, today)
+    if due:
+        log(f"Looking up report dates for {len(due)} stocks...")
+        fresh = earnings_times(due, limit=12, log=log) if fetch is None else earnings_times(due, limit=12, pause=0, fetch=fetch, log=log)
+        fresh["checked_on"] = today.strftime("%Y-%m-%d")
+        cache = pd.concat([cache[~cache["symbol"].isin(set(fresh["symbol"]))], fresh], ignore_index=True)
+    recent = pd.to_datetime(cache["reported_at"]) >= today - pd.Timedelta(days=keep_days)
+    return cache[recent & cache["symbol"].isin(set(symbols))].sort_values(["symbol", "reported_at"]).reset_index(drop=True)

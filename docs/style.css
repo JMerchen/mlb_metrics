@@ -2788,3 +2788,62 @@ td .dim{font-size:12px;}
 .nfChange{grid-template-columns:auto 44px auto;gap:8px;}
 .nfChange .cellDiv{display:inline-block;width:44px;}
 }
+
+/* ---- Day trading (daytrading/index.html, daytrading.js): the stocks
+   likeliest to make a big move, a row each, opening into a chart of the
+   stock's daily range against what was expected. The rows reuse the game
+   list's; the chart reuses the team-form chart's grid, line and dot. */
+.dtFeed{margin:0 0 18px;}
+.dtDownload{display:inline-block;padding:8px 14px;border-radius:8px;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:15px;text-decoration:none;}
+.dtDownload:hover{background:var(--accent-strong);}
+.dtStale{color:var(--text);}
+.dtListHead,.dtStock>summary{grid-template-columns:minmax(0,1fr) 150px 130px 76px 16px;}
+.dtListHead span:nth-child(n+2){text-align:right;}
+.dtName small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
+.dtTag{color:var(--text);font-weight:600;}
+.dtChance{display:flex;align-items:center;justify-content:flex-end;}
+.dtChance .cellBar{float:none;margin:0 9px 0 0;}
+.dtStock .mkt small{font-size:12px;color:var(--text-dim);font-variant-numeric:tabular-nums;}
+.dtStock[open]>summary{background:var(--bg-hover);}
+.dtBody{padding:14px 12px 22px 40px;}
+.dtNote{margin:0 0 12px;max-width:68ch;font-size:15px;}
+.dtChart{margin:0 0 6px;}
+.dtBar{fill:var(--text);fill-opacity:.28;}
+.dtBar.dtReport{fill:var(--mlb-worse);fill-opacity:.85;}
+.dtBand{stroke:var(--mlb-better);stroke-width:6;stroke-opacity:.28;stroke-linecap:round;}
+.dtActual{fill:none;stroke:var(--text);stroke-opacity:.38;stroke-width:1.5;stroke-linejoin:round;}
+.dtKey{margin:0 0 14px;}
+.dtKey{gap:4px 16px;}
+.dtKey span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;}
+.dtKey i{margin-left:0;flex:none;}
+.dtKey .dtKeyBar{width:4px;height:12px;border-radius:2px;background:color-mix(in srgb,var(--text) 28%,transparent);}
+.dtKey .dtKeyReport{width:4px;height:12px;border-radius:2px;background:var(--mlb-worse);}
+.dtKey .dtKeyLine{width:18px;height:0;border-top:2px solid var(--mlb-better);}
+.dtKey .dtKeyBand{width:6px;height:14px;border-radius:3px;background:color-mix(in srgb,var(--mlb-better) 28%,transparent);}
+.dtKey .dtKeyActual{width:18px;height:0;border-top:1.5px solid color-mix(in srgb,var(--text) 38%,transparent);}
+.dtFacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 24px;margin:0;}
+.dtFacts dt{font-size:13px;color:var(--text-dim);margin:0 0 2px;}
+.dtFacts dd{margin:0;}
+.dtFacts dd b{display:block;font-family:var(--font-display);font-size:18px;font-weight:700;}
+.dtFacts dd small{display:block;font-size:13px;color:var(--text-dim);line-height:1.4;}
+.dtTable{min-width:0;}
+.dtTable td:first-child{white-space:nowrap;}
+.dtColumnsBox{max-height:none;}
+.dtColumns td,.dtColumns td:first-child{white-space:normal;}
+.dtColumns td:first-child{min-width:150px;}
+.dtColumns td{font-size:15px;}
+#dtBacktest h4{margin:22px 0 8px;}
+.dtText{font-size:15px;max-width:68ch;margin:0 0 12px;}
+.dtUrl{margin:0 0 12px;}
+.dtUrl code,.dtRules code,.dtColumns code,#dayTrading .dtText code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;padding:2px 6px;border-radius:5px;background:color-mix(in srgb,var(--text) 7%,transparent);overflow-wrap:anywhere;}
+.dtUrl code{font-size:15px;padding:6px 10px;display:inline-block;}
+.dtRules{margin:0 0 16px;padding-left:20px;max-width:68ch;font-size:15px;}
+.dtRules li{margin:0 0 8px;}
+@media (max-width:640px){
+.dtListHead,.dtStock>summary,:root[data-mode="deep"] :is(.dtListHead,.dtStock>summary){grid-template-columns:minmax(0,1fr) 84px 58px 12px;}
+.dtListHead span:nth-child(4),.dtStock .dtUsual,.dtStock .dtBandText{display:none;}
+.dtName{flex-wrap:wrap;gap:2px 6px;}
+.dtName small{flex-basis:100%;padding-left:26px;white-space:normal;}
+.dtStock .gameMore{grid-column:4;grid-row:1;}
+.dtBody{padding:12px 4px 20px;}
+}

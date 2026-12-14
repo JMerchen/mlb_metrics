@@ -40,3 +40,21 @@ def test_the_pattern_reader_understands_the_commit_step():
     patterns = _commit_patterns("run: |\n  git add docs/data/a.csv data/raw/nfl/\n  for f in docs/data/nfl_* docs/data/bet_evidence.json; do\n")
     assert patterns == {"docs/data/a.csv", "data/raw/nfl/", "docs/data/nfl_*", "docs/data/bet_evidence.json"}
     assert fnmatch.fnmatch("docs/data/nfl_matchup_history.csv", "docs/data/nfl_*")
+
+
+def test_the_daily_stock_job_saves_every_file_its_build_writes():
+    script = _read("scripts", "build_daytrading.py")
+    written = set(re.findall(r"^  ((?:docs|data)/[\w./]+)", script[:script.index("Usage:")], flags=re.M))
+    assert "docs/daytrading/todaysstocks.csv" in written and "data/predictions/daytrading_log.csv" in written and len(written) == 6
+    step = _read(".github", "workflows", "daytrading_update.yml")
+    step = step[step.index("git add"):]
+    missing = sorted(path for path in written if path not in step.split())
+    assert not missing, f"the daily stock job builds but never commits: {missing}"
+
+
+def test_the_daily_stock_job_runs_before_the_open_in_winter_and_summer():
+    workflow = _read(".github", "workflows", "daytrading_update.yml")
+    times = [(int(hour), int(minute)) for minute, hour in re.findall(r'cron: "(\d+) (\d+) \* \* 1-5"', workflow)]
+    assert len(times) == 2
+    # New York is 4 hours behind UTC in summer, when the open (9:30) comes earliest in UTC: 13:30.
+    assert all(hour * 60 + minute <= 13 * 60 + 30 - 60 for hour, minute in times)
