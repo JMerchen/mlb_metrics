@@ -11,6 +11,10 @@ on:
         description: "Years of history"
         required: false
         default: "12"
+      only_earnings:
+        description: "Skip prices; fetch only the dates of quarterly reports"
+        type: boolean
+        default: false
 
 jobs:
   fetch:
@@ -41,12 +45,18 @@ jobs:
 
       - name: Download prices
         run: |
-          python scripts/fetch_stock_history.py --years "${{ inputs.years }}"
+          if [ "${{ inputs.only_earnings }}" = "true" ]; then
+            python scripts/fetch_stock_history.py --only-earnings
+          else
+            python scripts/fetch_stock_history.py --years "${{ inputs.years }}"
+          fi
 
       - name: Commit the history to this branch
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
-          git add -f data/raw/stocks/history.parquet data/raw/stocks/universe.csv
+          for f in data/raw/stocks/history.parquet data/raw/stocks/universe.csv data/raw/stocks/earnings.csv; do
+            [ -e "$f" ] && git add -f "$f"
+          done
           git commit -m "Stock price history (research data, not for main)" || echo "No changes"
           git push

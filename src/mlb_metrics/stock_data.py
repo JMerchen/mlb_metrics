@@ -123,3 +123,37 @@ def load(path):
     for column in PRICE_COLUMNS:
         table[column] = table[column].astype("float64")
     return table.sort_values(["symbol", "date"]).reset_index(drop=True)
+
+
+def _yahoo_earnings(symbol, limit):
+    import yfinance
+
+    return yfinance.Ticker(yahoo_symbol(symbol)).get_earnings_dates(limit=limit)
+
+
+def earnings_times(symbols, limit=100, pause=0.4, fetch=_yahoo_earnings, log=print):
+    """When each stock reported (and is next due to report) its quarterly
+    results, as Yahoo lists it: one row per report, with the New York
+    clock time, since a report after the close moves the next day's
+    trading and one before the open moves the same day's. A stock Yahoo
+    gives nothing for is skipped."""
+    rows = []
+    failed = 0
+    for symbol in symbols:
+        try:
+            table = fetch(symbol, limit)
+        except Exception as error:  # noqa: BLE001 - one stock must not lose the rest
+            table = None
+            if failed < 5:
+                log(f"  {symbol}: {error}")
+        if table is None or len(table) == 0:
+            failed += 1
+        else:
+            for when in pd.DatetimeIndex(table.index):
+                if when.tzinfo is not None:
+                    when = when.tz_convert("America/New_York").tz_localize(None)
+                rows.append({"symbol": symbol, "reported_at": when.strftime("%Y-%m-%d %H:%M")})
+        if pause:
+            time.sleep(pause)
+    log(f"  report dates for {len(symbols) - failed} of {len(symbols)} stocks")
+    return pd.DataFrame(rows, columns=["symbol", "reported_at"]).drop_duplicates().sort_values(["symbol", "reported_at"]).reset_index(drop=True)

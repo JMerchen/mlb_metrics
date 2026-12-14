@@ -24,11 +24,17 @@ def main():
     parser.add_argument("--years", type=int, default=12)
     parser.add_argument("--out-dir", default=config.STOCK_RAW_DATA_DIR)
     parser.add_argument("--limit", type=int, default=None, help="only the first N stocks (for a quick check)")
+    parser.add_argument("--only-earnings", action="store_true", help="skip the prices; fetch only the dates of quarterly reports")
     args = parser.parse_args()
     os.makedirs(args.out_dir, exist_ok=True)
     universe = stock_data.read_universe()
     if args.limit:
         universe = universe.head(args.limit)
+    if args.only_earnings:
+        reports = stock_data.earnings_times(universe["symbol"])
+        reports.to_csv(os.path.join(args.out_dir, "earnings.csv"), index=False)
+        print(f"Wrote {len(reports):,} report dates for {reports['symbol'].nunique()} stocks.")
+        return
     start = (pd.Timestamp.today().normalize() - pd.DateOffset(years=args.years)).strftime("%Y-%m-%d")
     print(f"Asking Yahoo for {len(universe)} stocks since {start}...")
     table = stock_data.download(universe["symbol"], start=start)
