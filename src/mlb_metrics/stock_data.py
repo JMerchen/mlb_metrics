@@ -20,6 +20,10 @@ import pandas as pd
 from mlb_metrics import config
 
 PRICE_COLUMNS = ["open", "high", "low", "close", "volume"]
+# How far outside a day's high-low an open or close may sit and still be
+# believed (the opening trades Yahoo leaves out run up to about half a
+# percent; anything past 3% is a bad row).
+RANGE_REPAIR = 0.03
 
 
 def yahoo_symbol(symbol):
@@ -39,8 +43,8 @@ def read_universe(source=None):
 def tidy(frame, symbols, rejects=None):
     """One row per stock per day from Yahoo's wide table (a column for
     each stock and price). Days a stock did not trade, or whose prices
-    cannot be right (a high under the low, a price of zero), are left
-    out. `rejects`, a list, is given each stock's latest day when that
+    cannot be right (a high under the low, a price of zero, a close far
+    outside the day's range), are left out. `rejects`, a list, is given each stock's latest day when that
     day was left out, with the prices Yahoo sent for it."""
     if frame is None or len(frame) == 0:
         return pd.DataFrame(columns=["date", "symbol"] + PRICE_COLUMNS)
@@ -56,9 +60,17 @@ def tidy(frame, symbols, rejects=None):
         latest = one[PRICE_COLUMNS].iloc[-1] if len(one) else None
         one = one[PRICE_COLUMNS].dropna()
         good = (one["low"] > 0) & (one["high"] >= one["low"]) & (one["open"] > 0) & (one["close"] > 0) & (one["volume"] > 0)
-        good &= (one["open"] <= one["high"] * 1.0001) & (one["open"] >= one["low"] * 0.9999)
-        good &= (one["close"] <= one["high"] * 1.0001) & (one["close"] >= one["low"] * 0.9999)
-        one = one[good]
+        # Yahoo's high and low can leave out the opening or closing trade
+        # for some hours after the close (an open of 37.00 on a day whose
+        # "high" is 36.85). Those trades happened, so the day's range is
+        # widened to take them in - unless they sit so far outside it that
+        # the row is simply wrong.
+        top = one[["open", "close"]].max(axis=1)
+        bottom = one[["open", "close"]].min(axis=1)
+        good &= (top <= one["high"] * (1 + RANGE_REPAIR)) & (bottom >= one["low"] * (1 - RANGE_REPAIR))
+        one = one[good].copy()
+        one["high"] = one[["high", "open", "close"]].max(axis=1)
+        one["low"] = one[["low", "open", "close"]].min(axis=1)
         if rejects is not None and latest is not None and (one.empty or one.index[-1] != latest.name):
             rejects.append({"symbol": symbol, "date": str(pd.Timestamp(latest.name).date()), **{c: (None if pd.isna(latest[c]) else float(latest[c])) for c in PRICE_COLUMNS}})
         if one.empty:
