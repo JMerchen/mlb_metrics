@@ -109,9 +109,12 @@ href="../style.css">
 <li><b>Check <code>for_date</code> first.</b> It is the trading day the list is for. If it is not today, do not trade on it: the day's build has not run, or the market is shut.</li>
 <li><b>The list says where, not which way.</b> <code>lean</code> is <code>none</code> on every row because nothing we tested predicts direction well enough to trade on. Decide direction from the day's own price action.</li>
 <li><b>Size by <code>size_weight</code>.</b> Multiply your usual position by it so each stock puts about the same money at risk.</li>
+<li><b>The guides are not a stop and target for a trade.</b> <code>stop_guide_pct</code> and <code>target_guide_pct</code> are measured from the day's open, in both directions, to describe how far a stock tends to move. Used as a stop below and a target above a long bought at the open, the stop was hit on 60% of days and the target on 26% (2019&ndash;2026).</li>
 </ul>
 
-<div class="scrollbox statTableBox dtColumnsBox deep-only"><table class="statTable pvTable dtTable dtColumns"><thead><tr><th>Column</th><th>What it holds</th></tr></thead><tbody>
+<p class="dtText">Every column ending in <code>_pct</code> is in percent: <code>3.59</code> means 3.59%.</p>
+
+<div class="scrollbox statTableBox dtColumnsBox"><table class="statTable pvTable dtTable dtColumns"><thead><tr><th>Column</th><th>What it holds</th></tr></thead><tbody>
 <tr><td><code>for_date</code></td><td>The trading day the list is for (YYYY-MM-DD).</td></tr>
 <tr><td><code>rank</code></td><td>1 is the stock most likely to make a big move.</td></tr>
 <tr><td><code>symbol</code>, <code>name</code>, <code>sector</code></td><td>The stock.</td></tr>
@@ -120,12 +123,12 @@ href="../style.css">
 <tr><td><code>range_low_pct</code>, <code>range_high_pct</code></td><td>The range should land between these 8 days in 10.</td></tr>
 <tr><td><code>range_vs_usual</code></td><td>The expected range over the stock's own average of the last year. 2.0 means twice its usual.</td></tr>
 <tr><td><code>earnings_day</code></td><td><code>yes</code> if this is the first session after a quarterly report. Much of the move can come at the open.</td></tr>
-<tr><td><code>stop_guide_pct</code></td><td>3 days in 4, a stock's smaller move from its open (whichever side that turned out to be) stayed inside this. A tighter stop is mostly hit by noise.</td></tr>
-<tr><td><code>target_guide_pct</code></td><td>Half of days, a stock's larger move from its open reached this.</td></tr>
-<tr><td><code>size_weight</code></td><td>Position size against the list's average, for equal money at risk.</td></tr>
+<tr><td><code>stop_guide_pct</code></td><td>A distance from the day's opening price, not from your entry; if you buy later, re-base it from your own price. Measured both ways from the open: 3 days in 4, the smaller of a stock's two moves (up and down) stayed inside this, so a stop tighter than this is mostly hit by noise. It is not a stop for a trade in one direction: set this far below the open under a long bought at the open, it was hit on 60% of days, because half the time the move against you is the larger one.</td></tr>
+<tr><td><code>target_guide_pct</code></td><td>A distance from the day's opening price. Half of days, the larger of a stock's two moves from its open reached this; which side that will be is not known in advance. Set this far above the open as a long's target, it was reached on 26% of days.</td></tr>
+<tr><td><code>size_weight</code></td><td>Multiply your usual position size by this. Stocks expected to move further get less (an earnings day's often about half), so each puts about the same money at risk. It narrows the gap in risk between the calmest and wildest picks but does not close it.</td></tr>
 <tr><td><code>avg_dollar_volume_m</code></td><td>Dollars traded a day, in millions, averaged over the last month.</td></tr>
 <tr><td><code>last_close</code></td><td>The last closing price the forecast used, adjusted for splits and dividends.</td></tr>
-<tr><td><code>lean</code></td><td>Always <code>none</code>: no direction is given.</td></tr>
+<tr><td><code>lean</code></td><td>Only ever <code>none</code>. There are no bullish or bearish values, because nothing we tested predicts direction well enough to publish. If a program ever sees another value, the file's format has changed: stop and check rather than guess.</td></tr>
 <tr><td><code>generated_at</code></td><td>When the file was built, New York time.</td></tr>
 </tbody></table></div>
 
