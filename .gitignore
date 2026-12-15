@@ -223,3 +223,5 @@ data/backtest/*.pkl
 # Day-trading research data: downloaded afresh by the "Day trading model refit" job, never kept on main.
 data/raw/stocks/history.parquet
 data/raw/stocks/earnings_history.csv
+data/raw/stocks/bars5/
+data/backtest/intraday_sample.csv
