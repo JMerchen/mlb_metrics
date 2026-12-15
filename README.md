@@ -6500,6 +6500,20 @@ program can refuse a list that is not today's.
 **Limits.** Daily prices only. Today's index members looked back on (survivorship). Earnings dates were exact in
 the test and can move live. Yahoo Finance is an unofficial source. No trading costs anywhere. Not advice.
 
+### Intraday strategies on five-minute bars (`intraday.py`, `scripts/backtest_intraday.py`)
+
+Daily bars cannot test a strategy that waits for something during the session (an opening range breakout, a stop),
+so this replays long-only strategies bar by bar on Alpaca's five-minute bars for each day's list (2019-2026, as it
+would have been published) and for 25 random other stocks a day as a control. Strategies: buy the open and sell the
+close; opening range breakouts on the first 5, 15 and 30 minutes (stop at the range's low or middle, entries any time
+or by 11:00); and buying a stock that opens more than half its usual range below the last close, at the open or at
+10:00. Fills are taken the way that is worse for us when a bar cannot say what came first. Results are given gross
+and net of 3 and 5 hundredths of a percent each way, per trade and per day (t by day), and year by year.
+
+The "Intraday strategy test" job runs it with the repository's Actions secrets `ALPACA_API_KEY_ID` and
+`ALPACA_API_SECRET_KEY` (paper-trading keys are enough), on a research branch holding the sample
+(`--make-sample`, built from the 12-year daily history). The bars and the sample are not kept on main.
+
 ## Running
 
 ```
