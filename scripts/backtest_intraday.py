@@ -101,6 +101,9 @@ STRATEGIES = {
     "orb30": "Opening range breakout, first 30 minutes, stop at the range's low",
     "orb15_mid": "Opening range breakout, first 15 minutes, stop at the range's middle",
     "orb15_by11": "Opening range breakout, first 15 minutes, only entries by 11:00",
+    "orb15_2r": "Opening range breakout, first 15 minutes, target twice the risk",
+    "last30_if_up": "Up from the last close by 10:00: buy at 3:30, sell at the close",
+    "last30_if_down": "Down from the last close by 10:00: buy at 3:30, sell at the close",
     "gap_down_open": f"Buy a stock that opens more than {GAP_DOWN} of its usual range below the last close, at the open; sell at the close",
     "gap_down_10am": "The same, buying at 10:00 instead",
 }
@@ -120,11 +123,17 @@ def replay(sample, bars):
         base = {"for_date": day, "symbol": symbol, "group": meta["group"], "size": float(meta["size"]), "e0": float(meta["e0"])}
         entry, exit = intraday.hold(one)
         rows.append({**base, "strategy": "hold", "gross": exit / entry - 1})
-        for name, minutes, stop, last in [("orb5", 5, "low", None), ("orb15", 15, "low", None), ("orb30", 30, "low", None),
-                                          ("orb15_mid", 15, "mid", None), ("orb15_by11", 15, "low", 17)]:
-            trade = intraday.opening_range_breakout(one, minutes, stop=stop, last_entry_slot=last)
+        for name, minutes, stop, last, target in [("orb5", 5, "low", None, None), ("orb15", 15, "low", None, None), ("orb30", 30, "low", None, None),
+                                                  ("orb15_mid", 15, "mid", None, None), ("orb15_by11", 15, "low", 17, None), ("orb15_2r", 15, "low", None, 2)]:
+            trade = intraday.opening_range_breakout(one, minutes, stop=stop, last_entry_slot=last, target_r=target)
             if trade:
                 rows.append({**base, "strategy": name, "gross": trade[1] / trade[0] - 1})
+        # The last half hour, by how the day began (up or down from the last close by 10:00).
+        slots = one.set_index("slot")
+        if 6 in slots.index and 72 in slots.index:
+            since_close = (1 + meta["gap"]) * float(slots.loc[6, "open"]) / entry - 1
+            late = exit / float(slots.loc[72, "open"]) - 1
+            rows.append({**base, "strategy": "last30_if_up" if since_close > 0 else "last30_if_down", "gross": late})
         if meta["gap"] < -GAP_DOWN * meta["usual"]:
             rows.append({**base, "strategy": "gap_down_open", "gross": exit / entry - 1})
             ten = one[one["slot"] == 6]
@@ -133,22 +142,32 @@ def replay(sample, bars):
     return pd.DataFrame(rows)
 
 
-def analyze(sample):
-    files = sorted(f for f in os.listdir(BARS_DIR) if f.endswith(".parquet"))
+def _replay_file(args):
+    sample, path = args
+    bars = pd.read_parquet(path)
+    bars["date"] = bars["date"].astype(str)
+    bars["symbol"] = bars["symbol"].astype(str)
+    feeds = {str(k): int(v) for k, v in bars.groupby("feed", observed=True)["date"].nunique().items()}
+    return replay(sample, bars), feeds
+
+
+def analyze(sample, bars_dir=BARS_DIR):
+    from multiprocessing import Pool
+
+    files = sorted(f for f in os.listdir(bars_dir) if f.endswith(".parquet"))
     if not files:
-        raise SystemExit(f"No bars in {BARS_DIR} - run --fetch first.")
-    trades = []
+        raise SystemExit(f"No bars in {bars_dir} - run --fetch first.")
+    with Pool(min(4, len(files))) as pool:
+        results = pool.map(_replay_file, [(sample, os.path.join(bars_dir, name)) for name in files])
+    trades = pd.concat([r[0] for r in results], ignore_index=True)
     feeds = {}
-    for name in files:
-        bars = pd.read_parquet(os.path.join(BARS_DIR, name))
-        for feed, count in bars.groupby("feed", observed=True)["date"].nunique().items():
-            feeds[feed] = feeds.get(feed, 0) + int(count)
-        trades.append(replay(sample, bars))
-        print(f"  replayed {name}")
-    trades = pd.concat(trades, ignore_index=True)
+    for _, counts in results:
+        for feed, count in counts.items():
+            feeds[feed] = feeds.get(feed, 0) + count
     report = {"years": [f[:4] for f in files], "days_by_feed": feeds, "gap_down": GAP_DOWN, "strategies": {}}
-    print(f"\nDays by feed: {feeds}. Long only; returns in hundredths of a percent; t is by day.")
-    print(f"{'strategy':<15}{'group':<9}{'trades':>8}{'won':>7}{'gross':>8}{'net 3':>8}{'t net 3':>9}{'losing yrs':>11}")
+    print(f"\nDays by feed: {feeds}. Long only; returns in hundredths of a percent a trade; net of 3 each way;")
+    print("t judges the same money in every trade, by day; best 10 = the share of the total made on the ten best days.")
+    print(f"{'strategy':<15}{'group':<9}{'trades':>8}{'won':>7}{'gross':>8}{'net 3':>8}{'median':>8}{'t':>7}{'losing yrs':>11}{'best 10':>9}")
     for name, label in STRATEGIES.items():
         report["strategies"][name] = {"label": label}
         for group in ["list", "control"]:
@@ -156,8 +175,10 @@ def analyze(sample):
             result = intraday.summarize(sub)
             report["strategies"][name][group] = result
             if result["trades"]:
+                c3 = result["cost_3"]
+                best = "-" if c3["best10_share"] is None else f"{c3['best10_share']:.2f}"
                 print(f"{name:<15}{group:<9}{result['trades']:>8,}{result['won']:>6.1f}%{result['cost_0']['per_trade_bps']:>8.1f}"
-                      f"{result['cost_3']['per_trade_bps']:>8.1f}{result['cost_3']['t']:>9.2f}{result['cost_3']['losing_years']:>8} of {len(result['cost_3']['years'])}")
+                      f"{c3['per_trade_bps']:>8.1f}{c3['median_bps']:>8.1f}{c3['t']:>7.2f}{c3['losing_years']:>8} of {len(c3['years'])}{best:>9}")
     return report
 
 
@@ -170,6 +191,8 @@ def main():
     parser.add_argument("--first-year", type=int, default=2019)
     parser.add_argument("--years", default=None, help="e.g. 2024-2026; all years in the sample if left out")
     parser.add_argument("--feed", default="sip", choices=["sip", "iex"])
+    parser.add_argument("--bars-dir", default=BARS_DIR)
+    parser.add_argument("--sample", default=SAMPLE_PATH)
     args = parser.parse_args()
     if args.make_sample:
         sample = make_sample(args.raw_dir, args.first_year)
@@ -178,11 +201,11 @@ def main():
         print(f"Wrote {SAMPLE_PATH}: {len(sample):,} stock-days over {sample['for_date'].nunique():,} days "
               f"({(sample['group'] == 'list').sum():,} listed, {(sample['group'] == 'control').sum():,} control).")
     if args.fetch or args.analyze:
-        sample = pd.read_csv(SAMPLE_PATH, dtype={"for_date": str, "symbol": str, "group": str})
+        sample = pd.read_csv(args.sample, dtype={"for_date": str, "symbol": str, "group": str})
     if args.fetch:
         fetch(sample, _year_span(args.years), args.feed)
     if args.analyze:
-        report = analyze(sample)
+        report = analyze(sample, args.bars_dir)
         with open(OUT_PATH, "w") as f:
             json.dump(report, f, indent=1)
         print(f"\nWrote {OUT_PATH}")

@@ -6504,15 +6504,45 @@ the test and can move live. Yahoo Finance is an unofficial source. No trading co
 
 Daily bars cannot test a strategy that waits for something during the session (an opening range breakout, a stop),
 so this replays long-only strategies bar by bar on Alpaca's five-minute bars for each day's list (2019-2026, as it
-would have been published) and for 25 random other stocks a day as a control. Strategies: buy the open and sell the
-close; opening range breakouts on the first 5, 15 and 30 minutes (stop at the range's low or middle, entries any time
-or by 11:00); and buying a stock that opens more than half its usual range below the last close, at the open or at
-10:00. Fills are taken the way that is worse for us when a bar cannot say what came first. Results are given gross
-and net of 3 and 5 hundredths of a percent each way, per trade and per day (t by day), and year by year.
+would have been published) and for 25 random other stocks a day as a control. Fills are taken the way that is worse
+for us when a bar cannot say what came first (a bar reaching both entry and stop counts as stopped; a stop jumped
+through fills at the bar's open). The "Intraday strategy test" job fetches the bars with the repository's Actions
+secrets `ALPACA_API_KEY_ID` and `ALPACA_API_SECRET_KEY` (paper-trading keys are enough) on a research branch holding
+the sample (`--make-sample`, built from the 12-year daily history); the bars and the sample are not kept on main.
 
-The "Intraday strategy test" job runs it with the repository's Actions secrets `ALPACA_API_KEY_ID` and
-`ALPACA_API_SECRET_KEY` (paper-trading keys are enough), on a research branch holding the sample
-(`--make-sample`, built from the 12-year daily history). The bars and the sample are not kept on main.
+**Judge it as a program trades.** The per-trade average misleads here. On a strong morning dozens of the list's
+stocks break out at once and those trades make +78 hundredths of a percent; on a weak one a handful break out and lose
+65. Averaging per trade lets the strong mornings dominate, so a breakout looks like it works when it is mostly the
+market's direction. The test therefore reports `t` for the same money in every trade, day by day (above 2 is hard to
+get by luck), and how much of the total the ten best days made (`best 10`; over 1 means the rest lost money).
+
+**Results** (December 2026; 1,999 days, all on the consolidated "sip" feed; hundredths of a percent a trade, net of 3
+each way; list unless marked):
+
+| Strategy | Trades | Won | Net | t | Losing years | Best 10 days |
+|---|---|---|---|---|---|---|
+| Buy the open, sell the close | 98,720 | 50.4% | +1.1 | 0.28 | 4 of 8 | 3.48 |
+| ... the control stocks | 49,858 | 51.2% | -4.2 | -2.17 | 8 of 8 | |
+| Breakout, first 5 minutes | 72,337 | 40.1% | -0.2 | -0.07 | 4 of 8 | |
+| Breakout, first 15 minutes | 62,843 | 46.9% | +2.1 | 0.79 | 2 of 8 | 1.71 |
+| ... the control stocks | 33,564 | 45.6% | -4.4 | -3.37 | 8 of 8 | |
+| Breakout, first 30 minutes | 55,307 | 49.3% | +1.4 | 0.50 | 3 of 8 | 2.72 |
+| Breakout, 15 minutes, stop at the middle | 62,843 | 34.0% | -6.5 | -3.67 | 8 of 8 | |
+| Breakout, 15 minutes, entries by 11:00 | 51,053 | 46.4% | +3.1 | 1.00 | 3 of 8 | 1.37 |
+| Breakout, 15 minutes, target twice the risk | 62,843 | 47.3% | +1.8 | 0.71 | 3 of 8 | 1.77 |
+| Last half hour, day up by 10:00 | 50,599 | 48.6% | -6.6 | -6.63 | 7 of 8 | |
+| Last half hour, day down by 10:00 | 47,142 | 49.6% | -5.4 | -4.35 | 7 of 8 | |
+| Buy a gap down at the open | 10,901 | 52.4% | +16.2 | 1.42 | 2 of 8 | 1.44 |
+| ... the control stocks | 2,968 | 51.2% | -11.0 | -1.15 | 5 of 8 | |
+| Buy a gap down at 10:00 | 10,883 | 51.7% | +1.3 | 0.14 | 2 of 8 | 12.74 |
+
+Nothing clears t 2. The breakouts on the list come out where buying the open and holding does: the list's stocks
+simply rose more than the control's over 2019-2026 (high-volatility technology names in a rising market), and the
+breakout adds about one hundredth of a percent on top. Buying a gap down looks best per trade, but the ten best days
+made 144% of its gain, all market-wide sell-offs at the open that bounced; on days when only one or two listed stocks
+opened down, buying them lost 14 a trade. The late-day momentum effect published for the index does not show up in
+single stocks. The full table, with year-by-year results and 0 and 5 cost levels, is
+`data/backtest/intraday_strategies.json`.
 
 ## Running
 
