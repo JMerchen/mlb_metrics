@@ -6481,7 +6481,10 @@ on earlier years only; 978,058 stock-days):
 
 The stop and target guides are measured the same way: on 3 days in 4 the smaller of a stock's two moves from its
 open stayed within 0.33 of the expected range, and on half of days the larger reached 0.74 of it. They describe
-how stocks move; they are not a tested trading system.
+how stocks move; they are not a tested trading system. Used as a bracket on a long bought at the open (2019-2026, each
+day's list as published), the stop was hit on 60% of days and the target on 26%; with 5.6% of days hitting both and
+daily bars unable to say which came first, the average was -3 to +23 hundredths of a percent a trade before costs,
+against +7 for holding open to close. The page's column notes say so, and that `lean` is only ever `none`.
 
 **Each day** (`scripts/build_daytrading.py`, the "Day trading daily update" job, weekdays 10:17 and 12:23 UTC):
 download two years of prices, look up earnings dates that are stale or near (`stock_data.refresh_reports`),

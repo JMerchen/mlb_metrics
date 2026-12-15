@@ -127,8 +127,8 @@ function dtStockBodyHtml(data, stock, opts = {}){
 const chart = dtChartSvg(stock, {width: opts.width, forDate: data.for_date})
 const facts = [
 ["Expected range", `${dtPct(stock.expected)}`, `8 days in 10 it should land between ${dtPct(stock.low)} and ${dtPct(stock.high)}; its usual is ${dtPct(stock.usual)}.`],
-["Stop guide", `${dtPct(stock.stop)} from the open`, `3 days in 4, a stock's smaller move from its open (up or down) stayed inside this. A stop set tighter is mostly hit by noise.`],
-["Target guide", `${dtPct(stock.target)} from the open`, `Half of days, a stock's larger move from its open reached this.`],
+["Stop guide", `${dtPct(stock.stop)} from the open`, `3 days in 4, a stock's smaller move from its open (up or down) stayed inside this, so a stop set tighter is mostly hit by noise. Not a stop for a long: placed this far below the open, it was hit on 60% of days.`],
+["Target guide", `${dtPct(stock.target)} from the open`, `Half of days, a stock's larger move from its open (up or down) reached this. Above the open as a long's target, it was reached on 26% of days.`],
 ["Position size", `${dtTimes(stock.size)}`, `Against an average stock on the list, for the same money at risk: the further a stock is expected to move, the smaller the position.`],
 ["Trades", `${dtDollars(stock.dollar_volume_m)} a day`, `Its average over the last month. Last close $${Number(stock.close).toFixed(2)}.`],
 ]
