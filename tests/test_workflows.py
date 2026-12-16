@@ -61,3 +61,9 @@ def test_the_daily_stock_job_runs_after_the_close_and_before_the_open_in_winter_
     assert evening and all(at >= 23 * 60 and days == "1-5" for at, days in evening)
     # Before the open even in summer (9:30 is 13:30 UTC then), on the morning of each trading day.
     assert len(morning) >= 2 and all(at <= 13 * 60 + 30 - 60 and days == "1-5" for at, days in morning)
+
+
+def test_the_morning_research_fetch_never_reaches_past_915():
+    script = _read("scripts", "research_morning_context.py")
+    ends = re.findall(r'f"\{day\} (\d\d:\d\d(?::\d\d)?)"', script)
+    assert ends and all(end <= "09:15" for end in ends), ends                 # the open is 9:30; the refresh is built at 9:15
