@@ -18,6 +18,28 @@ movers), ranks 41-50, and 10 of the random control stocks
              (there are no historical bid and ask prices, so this is a
              guess, given at several levels). Writes data/backtest/straddles.json.
 
+Result (December 2026; 21,023 straddles picked from February 2024 to
+December 2026, 8,401 with trades in both legs early enough and late
+enough to replay - option prices here are built from trades, which are
+sparse, so the replay leans to the busiest options):
+- Held to the close, straddles lost money in every expiry group, band and
+  year at 2% each way, and nearly everywhere before costs too. Those
+  bought on their expiry day lost 10-18% of what they cost before costs:
+  the option price already allows for more movement than the day brings.
+- The higher our forecast stood next to the option price, the less they
+  lost (3-5 days to expiry: -6.5% in the lowest fifth to -1.2% in the
+  highest, at 2% each way). The highest fifth made +2.8% before costs
+  (t 2.3) - and +0.8% at 1% each way (t 0.7), -1.2% at 2%. Spreads on
+  single-stock options are rarely under 1% each way.
+- Profit targets (sell when up 25% or 50%, with or without a 30% stop)
+  did no better than holding.
+- Our forecast of the day's high-low range, made from the night before,
+  explains it about as well as the option price the next morning, and
+  better with a few days to expiry (R-squared on the log range: expiry
+  day 0.573 against 0.568; 4 days 0.571 against 0.498; both together
+  0.618 and 0.597). The option market knows something ours does not, and
+  the other way round - but buying the movement costs more than it pays.
+
 Usage:
   python scripts/backtest_straddles.py --fetch [--start 2024-02-01] [--end 2026-12-31]
   python scripts/backtest_straddles.py --analyze
