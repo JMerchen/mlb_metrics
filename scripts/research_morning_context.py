@@ -119,8 +119,10 @@ def main():
                     print(f"  {day}: {str(error)[:200]}", flush=True)
             if (at + 1) % 50 == 0:
                 print(f"  {at + 1} of {len(mine)} days, {sum(len(b) for b in bars):,} bars, {sum(len(n) for n in news):,} stories", flush=True)
-        bars = pd.concat([b for b in bars if len(b)], ignore_index=True) if bars else pd.DataFrame()
-        news = pd.concat([n for n in news if len(n)], ignore_index=True) if news else pd.DataFrame()
+        bars = [b for b in bars if len(b)]
+        news = [n for n in news if len(n)]
+        bars = pd.concat(bars, ignore_index=True) if bars else pd.DataFrame()
+        news = pd.concat(news, ignore_index=True) if news else pd.DataFrame()
         if bars.empty:
             print(f"  nothing for {year} ({failed} days failed)")
             continue
