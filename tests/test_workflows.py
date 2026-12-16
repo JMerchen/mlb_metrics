@@ -52,9 +52,12 @@ def test_the_daily_stock_job_saves_every_file_its_build_writes():
     assert not missing, f"the daily stock job builds but never commits: {missing}"
 
 
-def test_the_daily_stock_job_runs_before_the_open_in_winter_and_summer():
+def test_the_daily_stock_job_runs_after_the_close_and_before_the_open_in_winter_and_summer():
     workflow = _read(".github", "workflows", "daytrading_update.yml")
-    times = [(int(hour), int(minute)) for minute, hour in re.findall(r'cron: "(\d+) (\d+) \* \* 1-5"', workflow)]
-    assert len(times) == 2
-    # New York is 4 hours behind UTC in summer, when the open (9:30) comes earliest in UTC: 13:30.
-    assert all(hour * 60 + minute <= 13 * 60 + 30 - 60 for hour, minute in times)
+    runs = [(int(hour) * 60 + int(minute), days) for minute, hour, days in re.findall(r'cron: "(\d+) (\d+) \* \* ([\d-]+)"', workflow)]
+    evening = [(at, days) for at, days in runs if at >= 18 * 60]
+    morning = [(at, days) for at, days in runs if at < 12 * 60 + 30]
+    # After 6 PM New York time even in winter (23:00 UTC), on the trading day itself.
+    assert evening and all(at >= 23 * 60 and days == "1-5" for at, days in evening)
+    # Before the open even in summer (9:30 is 13:30 UTC then), on the morning of each trading day.
+    assert len(morning) >= 2 and all(at <= 13 * 60 + 30 - 60 and days == "1-5" for at, days in morning)
