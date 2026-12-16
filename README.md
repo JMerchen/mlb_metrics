@@ -6544,6 +6544,26 @@ opened down, buying them lost 14 a trade. The late-day momentum effect published
 single stocks. The full table, with year-by-year results and 0 and 5 cost levels, is
 `data/backtest/intraday_strategies.json`.
 
+**Buy at the open, sell at a target or a stop** (`scripts/backtest_intraday_brackets.py`): the way a day trader
+means to catch a stock's swing during the session rather than where it closes. 40 settings: fixed targets of
++1/2/3/5% or none against stops of -1/2/3/5% or none, and both set as a share of the stock's expected range. On an
+average day the list's stocks rose 2.41% above the open at some point and fell 2.36% below it at some point. None of the
+40 settings made money after 3 hundredths of a percent each way, on the list or the control; the best on the list
+lost 0.2 a trade (t -0.07). Where the target and stop sit changes how often a trade wins and how big the wins and
+losses are, not the average:
+
+| Target / stop | Target hit | Stop hit | Won | Net a trade | t |
+|---|---|---|---|---|---|
+| +1% / -1% | 46% | 52% | 47% | -12.0 (-0.3 if a bar reaching both took the target) | -17.7 |
+| +1% / none | 69% | - | 72% | -7.4 | -4.5 |
+| +3% / -3% | 27% | 26% | 50% | -4.0 | -1.7 |
+| +5% / none | 11% | - | 50% | -0.2 | -0.1 |
+| none / -2% | - | 45% | 41% | -0.9 | -0.4 |
+| 1x / 1x the expected range | 14% | 13% | 50% | -0.7 | -0.2 |
+
+Capturing the swing needs knowing which way it will go first, and nothing tested here says that.
+`data/backtest/intraday_brackets.json` has all 40, with the control.
+
 ## Running
 
 ```
