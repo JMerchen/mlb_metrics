@@ -1,0 +1,97 @@
+{
+ "stock_days": 968678,
+ "night before": {
+  "r2": 0.5279,
+  "mae": 0.2888,
+  "list_range_pct": 5.12,
+  "list_big_pct": 78.0,
+  "list_said_pct": 76.2,
+  "overlap_with_best": 27.4,
+  "best_possible_range_pct": 6.02,
+  "weights_last_year": {
+   "intercept": -0.025,
+   "central": 0.997
+  }
+ },
+ "night before + the stock's morning": {
+  "r2": 0.5376,
+  "mae": 0.2863,
+  "list_range_pct": 5.15,
+  "list_big_pct": 78.3,
+  "list_said_pct": 77.2,
+  "overlap_with_best": 27.6,
+  "best_possible_range_pct": 6.02,
+  "weights_last_year": {
+   "intercept": -0.195,
+   "central": 0.963,
+   "om_move": 0.164,
+   "om_range": 0.071,
+   "om_volume": -0.011,
+   "om_news": 0.0
+  }
+ },
+ "night before + the stock's morning + the market's": {
+  "r2": 0.5425,
+  "mae": 0.2855,
+  "list_range_pct": 5.14,
+  "list_big_pct": 78.3,
+  "list_said_pct": 76.4,
+  "overlap_with_best": 27.6,
+  "best_possible_range_pct": 6.02,
+  "weights_last_year": {
+   "intercept": -0.026,
+   "central": 0.931,
+   "om_move": 0.12,
+   "om_range": 0.073,
+   "om_volume": -0.008,
+   "om_news": -0.0,
+   "mkt_move": 0.04,
+   "mkt_spy": 0.005,
+   "mkt_news": 0.0
+  }
+ },
+ "session_by_overnight_move": {
+  "(-inf, -1.0]": {
+   "n": 13776.0,
+   "session_bps": -19.08,
+   "up_share": 48.24,
+   "range_pct": 5.21
+  },
+  "(-1.0, -0.5]": {
+   "n": 32877.0,
+   "session_bps": 12.27,
+   "up_share": 51.86,
+   "range_pct": 3.54
+  },
+  "(-0.5, -0.2]": {
+   "n": 77934.0,
+   "session_bps": 3.11,
+   "up_share": 51.01,
+   "range_pct": 2.99
+  },
+  "(-0.2, 0.2]": {
+   "n": 576487.0,
+   "session_bps": 2.29,
+   "up_share": 50.82,
+   "range_pct": 2.5
+  },
+  "(0.2, 0.5]": {
+   "n": 102451.0,
+   "session_bps": 0.8,
+   "up_share": 49.9,
+   "range_pct": 2.92
+  },
+  "(0.5, 1.0]": {
+   "n": 36156.0,
+   "session_bps": 1.04,
+   "up_share": 50.05,
+   "range_pct": 3.39
+  },
+  "(1.0, inf]": {
+   "n": 12042.0,
+   "session_bps": -3.89,
+   "up_share": 48.21,
+   "range_pct": 4.76
+  }
+ }
+}

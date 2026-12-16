@@ -6597,6 +6597,30 @@ which played no part in finding it (t -0.8), comes mostly from 2020 and 2025, ra
 nothing for the target-and-stop trade. How the first 15 minutes went says a little about the breakout that follows
 (t 2.3), but the breakout lost money in every fifth of it.
 
+### Does the page inform a trading program? (`scripts/backtest_bot_value.py`, `scripts/backtest_morning_context.py`)
+
+The page's job is the morning research - which 50 stocks to watch, and context on each - for a program that watches
+their prices and decides every trade itself. So the test is how much what the page gives changes a program's own
+decisions. It stands in four common long-only setups on five-minute bars, each acting only on what has already
+happened: an opening range breakout, a VWAP reclaim after 10:00, an opening drive at 10:00, and a pullback to VWAP in
+a stock that is up. Each comparison is within the same day (so a strong or weak market cannot pass for an effect),
+2019-2026, net of costs, 40 comparisons in all:
+
+| What the page gives | What it changed (hundredths of a percent a trade) |
+|---|---|
+| Expected range well above the stock's usual (`range_vs_usual` 1.3+) | breakouts +16.3 against the rest of the list (t 4.0; 7 of 8 years) |
+| Earnings day | breakouts +13.6 (t 3.1) |
+| Being on the list, against random stocks | pullbacks +6.1 (t 3.1), breakouts -6.2 (t -3.6) |
+| Being on the list, against last month's 50 widest movers | about nothing (breakouts +4.3, t 1.9) |
+| Rank 1-10 against 41-50 | nothing |
+| Expected range as the scale for stops and targets, against the stock's own last month | nothing |
+| Overnight: big move, heavy trading | nothing |
+| Overnight news (2026 only), up overnight | breakouts +14.3 (t 1.8), +5.1 (t 2.1) |
+
+A 9:15 refresh with overnight trading barely changes the list (it moved 5.15% against 5.12%). Alpaca's news reaches
+back only to 2026. The page's value to a program is its context - which stocks are unusually active today and which
+report - more than the list of names.
+
 ## Running
 
 ```
