@@ -1,0 +1,220 @@
+{
+ "setups": {
+  "breakout": {
+   "trades_list": 56110,
+   "net_list_bps": -1.7,
+   "net_control_bps": -5.0,
+   "list_vs_random": {
+    "diff_bps": -6.2,
+    "t": -3.56,
+    "days": 1987
+   },
+   "ours_only_vs_theirs_only": {
+    "diff_bps": 4.3,
+    "t": 1.89,
+    "days": 1918
+   },
+   "top10_vs_41_50": {
+    "diff_bps": -5.3,
+    "t": -1.56,
+    "days": 1940
+   },
+   "earnings_vs_not": {
+    "diff_bps": 13.6,
+    "t": 3.05,
+    "days": 1220
+   },
+   "above_usual_vs_not": {
+    "diff_bps": 16.3,
+    "t": 4.01,
+    "days": 1431
+   },
+   "big_overnight_move_vs_not": {
+    "diff_bps": -0.6,
+    "t": -0.18,
+    "days": 1764
+   },
+   "heavy_overnight_trading_vs_not": {
+    "diff_bps": 1.4,
+    "t": 0.42,
+    "days": 1762
+   },
+   "overnight_news_vs_none": {
+    "diff_bps": 14.3,
+    "t": 1.77,
+    "days": 157
+   },
+   "up_overnight_vs_down": {
+    "diff_bps": 5.1,
+    "t": 2.12,
+    "days": 1922
+   },
+   "our_scale_vs_own": {
+    "diff_bps": 0.3,
+    "t": 0.52
+   }
+  },
+  "vwap": {
+   "trades_list": 73357,
+   "net_list_bps": -3.1,
+   "net_control_bps": -4.7,
+   "list_vs_random": {
+    "diff_bps": -0.1,
+    "t": -0.09,
+    "days": 1990
+   },
+   "ours_only_vs_theirs_only": {
+    "diff_bps": 0.2,
+    "t": 0.09,
+    "days": 1982
+   },
+   "top10_vs_41_50": {
+    "diff_bps": 1.3,
+    "t": 0.51,
+    "days": 1991
+   },
+   "earnings_vs_not": {
+    "diff_bps": 2.3,
+    "t": 0.66,
+    "days": 1350
+   },
+   "above_usual_vs_not": {
+    "diff_bps": 1.9,
+    "t": 0.61,
+    "days": 1543
+   },
+   "big_overnight_move_vs_not": {
+    "diff_bps": -1.0,
+    "t": -0.43,
+    "days": 1896
+   },
+   "heavy_overnight_trading_vs_not": {
+    "diff_bps": 1.6,
+    "t": 0.59,
+    "days": 1848
+   },
+   "overnight_news_vs_none": {
+    "diff_bps": 2.0,
+    "t": 0.39,
+    "days": 158
+   },
+   "up_overnight_vs_down": {
+    "diff_bps": 0.5,
+    "t": 0.26,
+    "days": 1969
+   },
+   "our_scale_vs_own": {
+    "diff_bps": 0.2,
+    "t": 0.53
+   }
+  },
+  "drive": {
+   "trades_list": 11348,
+   "net_list_bps": 3.8,
+   "net_control_bps": -5.8,
+   "list_vs_random": {
+    "diff_bps": 5.9,
+    "t": 1.37,
+    "days": 1243
+   },
+   "ours_only_vs_theirs_only": {
+    "diff_bps": -1.0,
+    "t": -0.15,
+    "days": 664
+   },
+   "top10_vs_41_50": {
+    "diff_bps": 4.2,
+    "t": 0.42,
+    "days": 759
+   },
+   "earnings_vs_not": {
+    "diff_bps": 0.7,
+    "t": 0.1,
+    "days": 852
+   },
+   "above_usual_vs_not": {
+    "diff_bps": 3.2,
+    "t": 0.44,
+    "days": 926
+   },
+   "big_overnight_move_vs_not": {
+    "diff_bps": -6.1,
+    "t": -1.0,
+    "days": 1173
+   },
+   "heavy_overnight_trading_vs_not": {
+    "diff_bps": 5.2,
+    "t": 0.72,
+    "days": 1016
+   },
+   "overnight_news_vs_none": {
+    "diff_bps": 5.7,
+    "t": 0.28,
+    "days": 118
+   },
+   "up_overnight_vs_down": {
+    "diff_bps": 1.3,
+    "t": 0.21,
+    "days": 1169
+   },
+   "our_scale_vs_own": {
+    "diff_bps": 0.0,
+    "t": 0.02
+   }
+  },
+  "pullback": {
+   "trades_list": 32371,
+   "net_list_bps": -1.0,
+   "net_control_bps": -5.6,
+   "list_vs_random": {
+    "diff_bps": 6.1,
+    "t": 3.1,
+    "days": 1947
+   },
+   "ours_only_vs_theirs_only": {
+    "diff_bps": 0.1,
+    "t": 0.04,
+    "days": 1632
+   },
+   "top10_vs_41_50": {
+    "diff_bps": 4.6,
+    "t": 1.15,
+    "days": 1688
+   },
+   "earnings_vs_not": {
+    "diff_bps": -4.1,
+    "t": -0.83,
+    "days": 1030
+   },
+   "above_usual_vs_not": {
+    "diff_bps": 4.5,
+    "t": 0.98,
+    "days": 1219
+   },
+   "big_overnight_move_vs_not": {
+    "diff_bps": -1.1,
+    "t": -0.31,
+    "days": 1554
+   },
+   "heavy_overnight_trading_vs_not": {
+    "diff_bps": 2.0,
+    "t": 0.5,
+    "days": 1504
+   },
+   "overnight_news_vs_none": {
+    "diff_bps": 9.0,
+    "t": 0.81,
+    "days": 152
+   },
+   "up_overnight_vs_down": {
+    "diff_bps": 4.5,
+    "t": 1.57,
+    "days": 1762
+   },
+   "our_scale_vs_own": {
+    "diff_bps": -0.0,
+    "t": -0.08
+   }
+  }
+ }
+}
