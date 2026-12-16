@@ -226,3 +226,4 @@ data/raw/stocks/earnings_history.csv
 data/raw/stocks/bars5/
 data/backtest/intraday_sample.csv
 data/raw/stocks/options/
+data/raw/stocks/morning/
