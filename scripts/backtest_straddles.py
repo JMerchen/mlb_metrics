@@ -1,5 +1,5 @@
 """Buy an at-the-money straddle (a call and a put at the same strike) on
-the day-trading list's stocks at 9:35 and sell it the same day: does it
+the day-trading list's stocks at 9:35 (by 10:00) and sell it the same day: does it
 pay, and does it pay more when our range forecast is high next to the
 move the option price already allows for? (src/mlb_metrics/straddles.py
 has the replay.)
@@ -63,8 +63,8 @@ def _clients():
 
 
 def contracts_for(trading, symbols, day):
-    """Every call and put on `symbols` expiring within ten days of `day`,
-    expired or not."""
+    """Every call and put on `symbols` expiring within a month of `day`,
+    expired or not (some stocks list only monthly options)."""
     from alpaca.trading.enums import AssetStatus
     from alpaca.trading.requests import GetOptionContractsRequest
 
@@ -73,7 +73,7 @@ def contracts_for(trading, symbols, day):
         token = None
         while True:
             request = GetOptionContractsRequest(underlying_symbols=list(symbols), status=status, expiration_date_gte=day,
-                                                expiration_date_lte=(pd.Timestamp(day) + pd.Timedelta(days=10)).date(), limit=10000, page_token=token)
+                                                expiration_date_lte=(pd.Timestamp(day) + pd.Timedelta(days=35)).date(), limit=10000, page_token=token)
             response = trading.get_option_contracts(request)
             for c in response.get("option_contracts") or []:
                 rows.append({"underlying": c["underlying_symbol"], "symbol": c["symbol"], "type": c["type"],
@@ -173,7 +173,7 @@ def analyze():
                 row[f"r{int(cost * 100)}"] = exit * (1 - cost) / (entry * (1 + cost)) - 1
             rows.append(row)
     trades = pd.DataFrame(rows)
-    trades["expiry"] = np.select([trades["days_left"] == 0, trades["days_left"] <= 2], ["expiry day", "1-2 days"], "3+ days")
+    trades["expiry"] = np.select([trades["days_left"] == 0, trades["days_left"] <= 2, trades["days_left"] <= 5], ["expiry day", "1-2 days", "3-5 days"], "6+ days")
     # Our forecast next to the option market's: the day's expected high-low range over the straddle's price.
     trades["ratio"] = trades["forecast"] / trades["implied"]
     report = {"stock_days": int(picks.shape[0]), "traded": {}, "by_ratio": {}, "first_day": str(trades["date"].min()), "last_day": str(trades["date"].max())}

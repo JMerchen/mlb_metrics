@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 
 ENTRY_SLOT = 1          # the 9:35-9:40 bar: the opening minutes' quotes are the widest
-LAST_ENTRY_SLOT = 3     # no trade in either leg by 9:50: no entry
+LAST_ENTRY_SLOT = 5     # no trade in either leg by 10:00: no entry (option trades are sparse early)
 EXIT_SLOT = 77          # the last bar, 3:55-4:00
 STALE_SLOTS = 6         # an exit price older than 30 minutes is not used
 
@@ -68,11 +68,13 @@ def first_trade(bars, start, last):
 
 
 def trade(call_bars, put_bars, take_profit=None, stop=None):
-    """Buy both legs at their first trade from 9:35 (by 9:50), sell at the
-    first slot the pair's value is up `take_profit` or down `stop` (both
-    as fractions of what it cost), else at the last trade of the day.
-    Returns (entry, exit, exit slot) or None when either leg did not
-    trade when it had to."""
+    """Buy both legs at their first trade from 9:35 (by 10:00). Once the
+    pair's last traded value is up `take_profit` or down `stop` (both as
+    fractions of what it cost), sell at the next slot in which both legs
+    trade - not at the price that set it off, since one stray trade at
+    the ask can show a gain that was never there to sell into. Otherwise
+    sell at the last trade of the day. Returns (entry, exit, exit slot)
+    or None when either leg did not trade when it had to."""
     call_in, put_in = first_trade(call_bars, ENTRY_SLOT, LAST_ENTRY_SLOT), first_trade(put_bars, ENTRY_SLOT, LAST_ENTRY_SLOT)
     if call_in is None or put_in is None or call_in + put_in <= 0:
         return None
@@ -85,10 +87,12 @@ def trade(call_bars, put_bars, take_profit=None, stop=None):
             continue
         fresh = slot - call_when[slot] <= STALE_SLOTS and slot - put_when[slot] <= STALE_SLOTS
         value = call[slot] + put[slot]
-        if fresh and take_profit is not None and value >= entry * (1 + take_profit):
-            return entry, value, slot
-        if fresh and stop is not None and value <= entry * (1 - stop):
-            return entry, value, slot
+        hit = (take_profit is not None and value >= entry * (1 + take_profit)) or (stop is not None and value <= entry * (1 - stop))
+        if fresh and hit:
+            for later in range(slot + 1, EXIT_SLOT + 1):
+                if call_when[later] == later and put_when[later] == later:
+                    return entry, call[later] + put[later], later
+            break
     if np.isnan(call[EXIT_SLOT]) or np.isnan(put[EXIT_SLOT]):
         return None
     if EXIT_SLOT - call_when[EXIT_SLOT] > STALE_SLOTS or EXIT_SLOT - put_when[EXIT_SLOT] > STALE_SLOTS:
