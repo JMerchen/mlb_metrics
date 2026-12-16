@@ -1,0 +1,1601 @@
+{
+ "stock_days": 21023,
+ "traded": {
+  "hold|1-2 days|control": {
+   "cost_0": {
+    "n": 496,
+    "mean_pct": -0.41,
+    "median_pct": -7.14,
+    "won": 36.7,
+    "t": -0.28,
+    "losing_years": 1,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 496,
+    "mean_pct": -4.32,
+    "median_pct": -10.78,
+    "won": 31.2,
+    "t": -3.05,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 496,
+    "mean_pct": -9.89,
+    "median_pct": -15.98,
+    "won": 23.0,
+    "t": -7.31,
+    "losing_years": 3,
+    "years": 3
+   }
+  },
+  "hold|1-2 days|rank 1-10": {
+   "cost_0": {
+    "n": 1725,
+    "mean_pct": -2.03,
+    "median_pct": -9.95,
+    "won": 31.0,
+    "t": -1.9,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 1725,
+    "mean_pct": -5.87,
+    "median_pct": -13.48,
+    "won": 26.0,
+    "t": -5.67,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 1725,
+    "mean_pct": -11.36,
+    "median_pct": -18.52,
+    "won": 20.3,
+    "t": -11.42,
+    "losing_years": 3,
+    "years": 3
+   }
+  },
+  "hold|1-2 days|rank 41-50": {
+   "cost_0": {
+    "n": 947,
+    "mean_pct": 1.49,
+    "median_pct": -5.71,
+    "won": 39.3,
+    "t": 1.16,
+    "losing_years": 1,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 947,
+    "mean_pct": -2.49,
+    "median_pct": -9.41,
+    "won": 32.1,
+    "t": -2.02,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 947,
+    "mean_pct": -8.18,
+    "median_pct": -14.69,
+    "won": 25.6,
+    "t": -6.94,
+    "losing_years": 3,
+    "years": 3
+   }
+  },
+  "hold|3-5 days|control": {
+   "cost_0": {
+    "n": 467,
+    "mean_pct": -0.97,
+    "median_pct": -4.33,
+    "won": 35.8,
+    "t": -1.26,
+    "losing_years": 2,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 467,
+    "mean_pct": -4.85,
+    "median_pct": -8.09,
+    "won": 27.4,
+    "t": -6.35,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 467,
+    "mean_pct": -10.4,
+    "median_pct": -13.45,
+    "won": 16.3,
+    "t": -13.04,
+    "losing_years": 3,
+    "years": 3
+   }
+  },
+  "hold|3-5 days|rank 1-10": {
+   "cost_0": {
+    "n": 1690,
+    "mean_pct": -0.51,
+    "median_pct": -4.57,
+    "won": 34.3,
+    "t": -0.92,
+    "losing_years": 2,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 1690,
+    "mean_pct": -4.41,
+    "median_pct": -8.32,
+    "won": 26.1,
+    "t": -8.16,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 1690,
+    "mean_pct": -9.99,
+    "median_pct": -13.66,
+    "won": 17.8,
+    "t": -18.87,
+    "losing_years": 3,
+    "years": 3
+   }
+  },
+  "hold|3-5 days|rank 41-50": {
+   "cost_0": {
+    "n": 896,
+    "mean_pct": 0.05,
+    "median_pct": -3.33,
+    "won": 37.3,
+    "t": 0.08,
+    "losing_years": 2,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 896,
+    "mean_pct": -3.87,
+    "median_pct": -7.12,
+    "won": 27.2,
+    "t": -6.33,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 896,
+    "mean_pct": -9.48,
+    "median_pct": -12.53,
+    "won": 15.8,
+    "t": -15.52,
+    "losing_years": 3,
+    "years": 3
+   }
+  },
+  "hold|6+ days|control": {
+   "cost_0": {
+    "n": 95,
+    "mean_pct": 2.77,
+    "median_pct": 0.57,
+    "won": 50.5,
+    "t": 2.09,
+    "losing_years": 1,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 95,
+    "mean_pct": -1.26,
+    "median_pct": -3.37,
+    "won": 33.7,
+    "t": -0.99,
+    "losing_years": 1,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 95,
+    "mean_pct": -7.02,
+    "median_pct": -9.01,
+    "won": 17.9,
+    "t": -5.76,
+    "losing_years": 3,
+    "years": 3
+   }
+  },
+  "hold|6+ days|rank 1-10": {
+   "cost_0": {
+    "n": 175,
+    "mean_pct": 0.65,
+    "median_pct": -1.96,
+    "won": 41.7,
+    "t": 0.44,
+    "losing_years": 2,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 175,
+    "mean_pct": -3.29,
+    "median_pct": -5.81,
+    "won": 28.6,
+    "t": -2.28,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 175,
+    "mean_pct": -8.93,
+    "median_pct": -11.3,
+    "won": 18.9,
+    "t": -6.46,
+    "losing_years": 3,
+    "years": 3
+   }
+  },
+  "hold|6+ days|rank 41-50": {
+   "cost_0": {
+    "n": 146,
+    "mean_pct": 4.26,
+    "median_pct": 1.02,
+    "won": 52.7,
+    "t": 2.33,
+    "losing_years": 0,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 146,
+    "mean_pct": 0.17,
+    "median_pct": -2.94,
+    "won": 40.4,
+    "t": 0.1,
+    "losing_years": 1,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 146,
+    "mean_pct": -5.67,
+    "median_pct": -8.6,
+    "won": 22.6,
+    "t": -3.48,
+    "losing_years": 3,
+    "years": 3
+   }
+  },
+  "hold|expiry day|control": {
+   "cost_0": {
+    "n": 319,
+    "mean_pct": -18.16,
+    "median_pct": -35.47,
+    "won": 25.4,
+    "t": -4.38,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 319,
+    "mean_pct": -21.37,
+    "median_pct": -38.0,
+    "won": 24.8,
+    "t": -5.29,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 319,
+    "mean_pct": -25.95,
+    "median_pct": -41.62,
+    "won": 22.3,
+    "t": -6.66,
+    "losing_years": 3,
+    "years": 3
+   }
+  },
+  "hold|expiry day|rank 1-10": {
+   "cost_0": {
+    "n": 912,
+    "mean_pct": -9.62,
+    "median_pct": -26.63,
+    "won": 35.5,
+    "t": -2.84,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 912,
+    "mean_pct": -13.16,
+    "median_pct": -29.5,
+    "won": 34.0,
+    "t": -4.03,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 912,
+    "mean_pct": -18.22,
+    "median_pct": -33.61,
+    "won": 31.7,
+    "t": -5.89,
+    "losing_years": 3,
+    "years": 3
+   }
+  },
+  "hold|expiry day|rank 41-50": {
+   "cost_0": {
+    "n": 533,
+    "mean_pct": -17.59,
+    "median_pct": -34.01,
+    "won": 30.6,
+    "t": -5.63,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 533,
+    "mean_pct": -20.82,
+    "median_pct": -36.59,
+    "won": 28.9,
+    "t": -6.83,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 533,
+    "mean_pct": -25.44,
+    "median_pct": -40.29,
+    "won": 25.5,
+    "t": -8.62,
+    "losing_years": 3,
+    "years": 3
+   }
+  },
+  "target25|1-2 days|control": {
+   "cost_0": {
+    "n": 538,
+    "mean_pct": 2.15,
+    "median_pct": -2.55,
+    "won": 46.1,
+    "t": 1.98,
+    "losing_years": 1,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 538,
+    "mean_pct": -1.85,
+    "median_pct": -6.37,
+    "won": 41.8,
+    "t": -1.79,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 538,
+    "mean_pct": -7.58,
+    "median_pct": -11.83,
+    "won": 32.3,
+    "t": -7.57,
+    "losing_years": 3,
+    "years": 3
+   }
+  },
+  "target25|1-2 days|rank 1-10": {
+   "cost_0": {
+    "n": 1854,
+    "mean_pct": 0.11,
+    "median_pct": -4.77,
+    "won": 43.1,
+    "t": 0.15,
+    "losing_years": 1,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 1854,
+    "mean_pct": -3.82,
+    "median_pct": -8.51,
+    "won": 38.7,
+    "t": -5.54,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 1854,
+    "mean_pct": -9.42,
+    "median_pct": -13.84,
+    "won": 32.5,
+    "t": -14.08,
+    "losing_years": 3,
+    "years": 3
+   }
+  },
+  "target25|1-2 days|rank 41-50": {
+   "cost_0": {
+    "n": 1043,
+    "mean_pct": 3.4,
+    "median_pct": -0.8,
+    "won": 49.0,
+    "t": 3.9,
+    "losing_years": 0,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 1043,
+    "mean_pct": -0.66,
+    "median_pct": -4.69,
+    "won": 42.7,
+    "t": -0.79,
+    "losing_years": 2,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 1043,
+    "mean_pct": -6.45,
+    "median_pct": -10.25,
+    "won": 36.4,
+    "t": -7.97,
+    "losing_years": 3,
+    "years": 3
+   }
+  },
+  "target25|3-5 days|control": {
+   "cost_0": {
+    "n": 491,
+    "mean_pct": 0.25,
+    "median_pct": -3.32,
+    "won": 39.3,
+    "t": 0.36,
+    "losing_years": 1,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 491,
+    "mean_pct": -3.68,
+    "median_pct": -7.11,
+    "won": 31.4,
+    "t": -5.32,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 491,
+    "mean_pct": -9.29,
+    "median_pct": -12.53,
+    "won": 20.8,
+    "t": -13.06,
+    "losing_years": 3,
+    "years": 3
+   }
+  },
+  "target25|3-5 days|rank 1-10": {
+   "cost_0": {
+    "n": 1755,
+    "mean_pct": 0.43,
+    "median_pct": -3.97,
+    "won": 37.8,
+    "t": 0.86,
+    "losing_years": 1,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 1755,
+    "mean_pct": -3.51,
+    "median_pct": -7.74,
+    "won": 30.8,
+    "t": -7.26,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 1755,
+    "mean_pct": -9.13,
+    "median_pct": -13.12,
+    "won": 23.5,
+    "t": -19.45,
+    "losing_years": 3,
+    "years": 3
+   }
+  },
+  "target25|3-5 days|rank 41-50": {
+   "cost_0": {
+    "n": 949,
+    "mean_pct": 1.25,
+    "median_pct": -2.3,
+    "won": 41.9,
+    "t": 2.06,
+    "losing_years": 0,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 949,
+    "mean_pct": -2.72,
+    "median_pct": -6.13,
+    "won": 32.9,
+    "t": -4.68,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 949,
+    "mean_pct": -8.4,
+    "median_pct": -11.6,
+    "won": 22.1,
+    "t": -14.47,
+    "losing_years": 3,
+    "years": 3
+   }
+  },
+  "target25|6+ days|control": {
+   "cost_0": {
+    "n": 97,
+    "mean_pct": 2.78,
+    "median_pct": 0.6,
+    "won": 51.5,
+    "t": 2.29,
+    "losing_years": 1,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 97,
+    "mean_pct": -1.25,
+    "median_pct": -3.34,
+    "won": 35.1,
+    "t": -1.06,
+    "losing_years": 1,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 97,
+    "mean_pct": -7.01,
+    "median_pct": -8.98,
+    "won": 19.6,
+    "t": -6.1,
+    "losing_years": 3,
+    "years": 3
+   }
+  },
+  "target25|6+ days|rank 1-10": {
+   "cost_0": {
+    "n": 194,
+    "mean_pct": 3.82,
+    "median_pct": -0.0,
+    "won": 49.5,
+    "t": 2.76,
+    "losing_years": 0,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 194,
+    "mean_pct": -0.25,
+    "median_pct": -3.92,
+    "won": 37.6,
+    "t": -0.19,
+    "losing_years": 2,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 194,
+    "mean_pct": -6.07,
+    "median_pct": -9.52,
+    "won": 27.8,
+    "t": -4.77,
+    "losing_years": 3,
+    "years": 3
+   }
+  },
+  "target25|6+ days|rank 41-50": {
+   "cost_0": {
+    "n": 159,
+    "mean_pct": 5.13,
+    "median_pct": 2.42,
+    "won": 57.9,
+    "t": 3.41,
+    "losing_years": 0,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 159,
+    "mean_pct": 1.01,
+    "median_pct": -1.59,
+    "won": 46.5,
+    "t": 0.71,
+    "losing_years": 0,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 159,
+    "mean_pct": -4.88,
+    "median_pct": -7.33,
+    "won": 30.8,
+    "t": -3.71,
+    "losing_years": 3,
+    "years": 3
+   }
+  },
+  "target25|expiry day|control": {
+   "cost_0": {
+    "n": 356,
+    "mean_pct": -6.32,
+    "median_pct": 0.6,
+    "won": 51.4,
+    "t": -2.08,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 356,
+    "mean_pct": -9.99,
+    "median_pct": -3.35,
+    "won": 48.6,
+    "t": -3.37,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 356,
+    "mean_pct": -15.24,
+    "median_pct": -8.98,
+    "won": 44.7,
+    "t": -5.32,
+    "losing_years": 3,
+    "years": 3
+   }
+  },
+  "target25|expiry day|rank 1-10": {
+   "cost_0": {
+    "n": 1054,
+    "mean_pct": -0.71,
+    "median_pct": 10.78,
+    "won": 56.9,
+    "t": -0.35,
+    "losing_years": 1,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 1054,
+    "mean_pct": -4.6,
+    "median_pct": 6.44,
+    "won": 54.5,
+    "t": -2.38,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 1054,
+    "mean_pct": -10.16,
+    "median_pct": 0.23,
+    "won": 50.2,
+    "t": -5.53,
+    "losing_years": 3,
+    "years": 3
+   }
+  },
+  "target25|expiry day|rank 41-50": {
+   "cost_0": {
+    "n": 611,
+    "mean_pct": -2.23,
+    "median_pct": 2.72,
+    "won": 52.2,
+    "t": -0.99,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 611,
+    "mean_pct": -6.06,
+    "median_pct": -1.31,
+    "won": 48.6,
+    "t": -2.79,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 611,
+    "mean_pct": -11.54,
+    "median_pct": -7.06,
+    "won": 44.8,
+    "t": -5.51,
+    "losing_years": 3,
+    "years": 3
+   }
+  },
+  "target50|1-2 days|control": {
+   "cost_0": {
+    "n": 508,
+    "mean_pct": 0.59,
+    "median_pct": -6.56,
+    "won": 38.4,
+    "t": 0.45,
+    "losing_years": 1,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 508,
+    "mean_pct": -3.36,
+    "median_pct": -10.23,
+    "won": 33.3,
+    "t": -2.67,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 508,
+    "mean_pct": -8.99,
+    "median_pct": -15.46,
+    "won": 25.6,
+    "t": -7.47,
+    "losing_years": 3,
+    "years": 3
+   }
+  },
+  "target50|1-2 days|rank 1-10": {
+   "cost_0": {
+    "n": 1776,
+    "mean_pct": -0.73,
+    "median_pct": -9.09,
+    "won": 34.4,
+    "t": -0.82,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 1776,
+    "mean_pct": -4.62,
+    "median_pct": -12.66,
+    "won": 29.7,
+    "t": -5.35,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 1776,
+    "mean_pct": -10.18,
+    "median_pct": -17.75,
+    "won": 24.5,
+    "t": -12.26,
+    "losing_years": 3,
+    "years": 3
+   }
+  },
+  "target50|1-2 days|rank 41-50": {
+   "cost_0": {
+    "n": 974,
+    "mean_pct": 2.74,
+    "median_pct": -4.75,
+    "won": 41.7,
+    "t": 2.46,
+    "losing_years": 1,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 974,
+    "mean_pct": -1.28,
+    "median_pct": -8.48,
+    "won": 34.7,
+    "t": -1.2,
+    "losing_years": 2,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 974,
+    "mean_pct": -7.04,
+    "median_pct": -13.82,
+    "won": 28.3,
+    "t": -6.89,
+    "losing_years": 3,
+    "years": 3
+   }
+  },
+  "target50|3-5 days|control": {
+   "cost_0": {
+    "n": 473,
+    "mean_pct": -0.44,
+    "median_pct": -4.24,
+    "won": 36.6,
+    "t": -0.57,
+    "losing_years": 2,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 473,
+    "mean_pct": -4.34,
+    "median_pct": -7.99,
+    "won": 28.3,
+    "t": -5.72,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 473,
+    "mean_pct": -9.92,
+    "median_pct": -13.36,
+    "won": 17.3,
+    "t": -12.6,
+    "losing_years": 3,
+    "years": 3
+   }
+  },
+  "target50|3-5 days|rank 1-10": {
+   "cost_0": {
+    "n": 1706,
+    "mean_pct": 0.16,
+    "median_pct": -4.43,
+    "won": 34.9,
+    "t": 0.27,
+    "losing_years": 1,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 1706,
+    "mean_pct": -3.77,
+    "median_pct": -8.18,
+    "won": 26.9,
+    "t": -6.73,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 1706,
+    "mean_pct": -9.38,
+    "median_pct": -13.54,
+    "won": 18.9,
+    "t": -17.16,
+    "losing_years": 3,
+    "years": 3
+   }
+  },
+  "target50|3-5 days|rank 41-50": {
+   "cost_0": {
+    "n": 906,
+    "mean_pct": 0.56,
+    "median_pct": -3.23,
+    "won": 38.1,
+    "t": 0.87,
+    "losing_years": 0,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 906,
+    "mean_pct": -3.38,
+    "median_pct": -7.03,
+    "won": 28.4,
+    "t": -5.37,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 906,
+    "mean_pct": -9.01,
+    "median_pct": -12.45,
+    "won": 17.0,
+    "t": -14.31,
+    "losing_years": 3,
+    "years": 3
+   }
+  },
+  "target50|6+ days|control": {
+   "cost_0": {
+    "n": 95,
+    "mean_pct": 2.77,
+    "median_pct": 0.57,
+    "won": 50.5,
+    "t": 2.09,
+    "losing_years": 1,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 95,
+    "mean_pct": -1.26,
+    "median_pct": -3.37,
+    "won": 33.7,
+    "t": -0.99,
+    "losing_years": 1,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 95,
+    "mean_pct": -7.02,
+    "median_pct": -9.01,
+    "won": 17.9,
+    "t": -5.76,
+    "losing_years": 3,
+    "years": 3
+   }
+  },
+  "target50|6+ days|rank 1-10": {
+   "cost_0": {
+    "n": 178,
+    "mean_pct": 1.81,
+    "median_pct": -1.87,
+    "won": 42.7,
+    "t": 1.13,
+    "losing_years": 2,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 178,
+    "mean_pct": -2.18,
+    "median_pct": -5.72,
+    "won": 29.8,
+    "t": -1.41,
+    "losing_years": 2,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 178,
+    "mean_pct": -7.89,
+    "median_pct": -11.22,
+    "won": 20.2,
+    "t": -5.3,
+    "losing_years": 3,
+    "years": 3
+   }
+  },
+  "target50|6+ days|rank 41-50": {
+   "cost_0": {
+    "n": 148,
+    "mean_pct": 4.37,
+    "median_pct": 1.25,
+    "won": 53.4,
+    "t": 2.51,
+    "losing_years": 0,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 148,
+    "mean_pct": 0.28,
+    "median_pct": -2.72,
+    "won": 41.2,
+    "t": 0.17,
+    "losing_years": 1,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 148,
+    "mean_pct": -5.57,
+    "median_pct": -8.39,
+    "won": 23.6,
+    "t": -3.64,
+    "losing_years": 3,
+    "years": 3
+   }
+  },
+  "target50|expiry day|control": {
+   "cost_0": {
+    "n": 339,
+    "mean_pct": -14.06,
+    "median_pct": -23.88,
+    "won": 35.4,
+    "t": -3.99,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 339,
+    "mean_pct": -17.43,
+    "median_pct": -26.87,
+    "won": 33.9,
+    "t": -5.08,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 339,
+    "mean_pct": -22.24,
+    "median_pct": -31.13,
+    "won": 31.0,
+    "t": -6.71,
+    "losing_years": 3,
+    "years": 3
+   }
+  },
+  "target50|expiry day|rank 1-10": {
+   "cost_0": {
+    "n": 1001,
+    "mean_pct": -1.7,
+    "median_pct": -5.57,
+    "won": 48.0,
+    "t": -0.68,
+    "losing_years": 2,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 1001,
+    "mean_pct": -5.56,
+    "median_pct": -9.27,
+    "won": 46.8,
+    "t": -2.3,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 1001,
+    "mean_pct": -11.06,
+    "median_pct": -14.56,
+    "won": 44.9,
+    "t": -4.84,
+    "losing_years": 3,
+    "years": 3
+   }
+  },
+  "target50|expiry day|rank 41-50": {
+   "cost_0": {
+    "n": 587,
+    "mean_pct": -3.78,
+    "median_pct": -12.26,
+    "won": 45.3,
+    "t": -1.4,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 587,
+    "mean_pct": -7.56,
+    "median_pct": -15.7,
+    "won": 43.6,
+    "t": -2.89,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 587,
+    "mean_pct": -12.95,
+    "median_pct": -20.61,
+    "won": 40.5,
+    "t": -5.14,
+    "losing_years": 3,
+    "years": 3
+   }
+  },
+  "target50_stop30|1-2 days|control": {
+   "cost_0": {
+    "n": 522,
+    "mean_pct": 0.02,
+    "median_pct": -7.18,
+    "won": 37.4,
+    "t": 0.01,
+    "losing_years": 1,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 522,
+    "mean_pct": -3.9,
+    "median_pct": -10.82,
+    "won": 32.2,
+    "t": -3.2,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 522,
+    "mean_pct": -9.51,
+    "median_pct": -16.02,
+    "won": 24.5,
+    "t": -8.08,
+    "losing_years": 3,
+    "years": 3
+   }
+  },
+  "target50_stop30|1-2 days|rank 1-10": {
+   "cost_0": {
+    "n": 1811,
+    "mean_pct": -1.13,
+    "median_pct": -9.72,
+    "won": 33.0,
+    "t": -1.32,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 1811,
+    "mean_pct": -5.0,
+    "median_pct": -13.26,
+    "won": 28.5,
+    "t": -6.05,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 1811,
+    "mean_pct": -10.54,
+    "median_pct": -18.32,
+    "won": 23.5,
+    "t": -13.23,
+    "losing_years": 3,
+    "years": 3
+   }
+  },
+  "target50_stop30|1-2 days|rank 41-50": {
+   "cost_0": {
+    "n": 1006,
+    "mean_pct": 2.12,
+    "median_pct": -5.79,
+    "won": 40.1,
+    "t": 2.0,
+    "losing_years": 1,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 1006,
+    "mean_pct": -1.88,
+    "median_pct": -9.49,
+    "won": 33.4,
+    "t": -1.85,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 1006,
+    "mean_pct": -7.6,
+    "median_pct": -14.76,
+    "won": 27.2,
+    "t": -7.79,
+    "losing_years": 3,
+    "years": 3
+   }
+  },
+  "target50_stop30|3-5 days|control": {
+   "cost_0": {
+    "n": 479,
+    "mean_pct": -0.73,
+    "median_pct": -4.33,
+    "won": 36.1,
+    "t": -0.94,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 479,
+    "mean_pct": -4.62,
+    "median_pct": -8.09,
+    "won": 28.0,
+    "t": -6.06,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 479,
+    "mean_pct": -10.18,
+    "median_pct": -13.45,
+    "won": 17.1,
+    "t": -12.9,
+    "losing_years": 3,
+    "years": 3
+   }
+  },
+  "target50_stop30|3-5 days|rank 1-10": {
+   "cost_0": {
+    "n": 1715,
+    "mean_pct": 0.02,
+    "median_pct": -4.49,
+    "won": 34.6,
+    "t": 0.03,
+    "losing_years": 1,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 1715,
+    "mean_pct": -3.9,
+    "median_pct": -8.24,
+    "won": 26.7,
+    "t": -6.97,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 1715,
+    "mean_pct": -9.51,
+    "median_pct": -13.59,
+    "won": 18.8,
+    "t": -17.38,
+    "losing_years": 3,
+    "years": 3
+   }
+  },
+  "target50_stop30|3-5 days|rank 41-50": {
+   "cost_0": {
+    "n": 917,
+    "mean_pct": 0.42,
+    "median_pct": -3.28,
+    "won": 37.8,
+    "t": 0.65,
+    "losing_years": 1,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 917,
+    "mean_pct": -3.52,
+    "median_pct": -7.07,
+    "won": 28.1,
+    "t": -5.64,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 917,
+    "mean_pct": -9.14,
+    "median_pct": -12.49,
+    "won": 16.9,
+    "t": -14.61,
+    "losing_years": 3,
+    "years": 3
+   }
+  },
+  "target50_stop30|6+ days|control": {
+   "cost_0": {
+    "n": 95,
+    "mean_pct": 2.77,
+    "median_pct": 0.57,
+    "won": 50.5,
+    "t": 2.09,
+    "losing_years": 1,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 95,
+    "mean_pct": -1.26,
+    "median_pct": -3.37,
+    "won": 33.7,
+    "t": -0.99,
+    "losing_years": 1,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 95,
+    "mean_pct": -7.02,
+    "median_pct": -9.01,
+    "won": 17.9,
+    "t": -5.76,
+    "losing_years": 3,
+    "years": 3
+   }
+  },
+  "target50_stop30|6+ days|rank 1-10": {
+   "cost_0": {
+    "n": 180,
+    "mean_pct": 1.62,
+    "median_pct": -1.92,
+    "won": 42.2,
+    "t": 1.02,
+    "losing_years": 2,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 180,
+    "mean_pct": -2.37,
+    "median_pct": -5.77,
+    "won": 29.4,
+    "t": -1.55,
+    "losing_years": 2,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 180,
+    "mean_pct": -8.06,
+    "median_pct": -11.26,
+    "won": 20.0,
+    "t": -5.48,
+    "losing_years": 3,
+    "years": 3
+   }
+  },
+  "target50_stop30|6+ days|rank 41-50": {
+   "cost_0": {
+    "n": 153,
+    "mean_pct": 3.39,
+    "median_pct": 0.46,
+    "won": 51.6,
+    "t": 1.89,
+    "losing_years": 0,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 153,
+    "mean_pct": -0.67,
+    "median_pct": -3.48,
+    "won": 39.9,
+    "t": -0.39,
+    "losing_years": 2,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 153,
+    "mean_pct": -6.46,
+    "median_pct": -9.11,
+    "won": 22.9,
+    "t": -4.0,
+    "losing_years": 3,
+    "years": 3
+   }
+  },
+  "target50_stop30|expiry day|control": {
+   "cost_0": {
+    "n": 377,
+    "mean_pct": -11.56,
+    "median_pct": -26.77,
+    "won": 27.1,
+    "t": -4.46,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 377,
+    "mean_pct": -15.03,
+    "median_pct": -29.64,
+    "won": 25.5,
+    "t": -5.88,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 377,
+    "mean_pct": -19.98,
+    "median_pct": -33.75,
+    "won": 23.1,
+    "t": -7.92,
+    "losing_years": 3,
+    "years": 3
+   }
+  },
+  "target50_stop30|expiry day|rank 1-10": {
+   "cost_0": {
+    "n": 1099,
+    "mean_pct": -0.83,
+    "median_pct": -24.26,
+    "won": 33.8,
+    "t": -0.48,
+    "losing_years": 2,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 1099,
+    "mean_pct": -4.72,
+    "median_pct": -27.23,
+    "won": 33.3,
+    "t": -2.83,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 1099,
+    "mean_pct": -10.27,
+    "median_pct": -31.48,
+    "won": 32.1,
+    "t": -6.46,
+    "losing_years": 3,
+    "years": 3
+   }
+  },
+  "target50_stop30|expiry day|rank 41-50": {
+   "cost_0": {
+    "n": 643,
+    "mean_pct": -3.6,
+    "median_pct": -25.22,
+    "won": 32.2,
+    "t": -1.72,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_2": {
+    "n": 643,
+    "mean_pct": -7.38,
+    "median_pct": -28.15,
+    "won": 31.1,
+    "t": -3.61,
+    "losing_years": 3,
+    "years": 3
+   },
+   "cost_5": {
+    "n": 643,
+    "mean_pct": -12.78,
+    "median_pct": -32.34,
+    "won": 29.7,
+    "t": -6.43,
+    "losing_years": 3,
+    "years": 3
+   }
+  }
+ },
+ "by_ratio": {
+  "1-2 days|0": {
+   "n": 634,
+   "mean_pct": -6.75,
+   "median_pct": -9.29,
+   "won": 25.9,
+   "t": -6.39,
+   "losing_years": 3,
+   "years": 3,
+   "ratio": 0.81
+  },
+  "1-2 days|1": {
+   "n": 633,
+   "mean_pct": -4.31,
+   "median_pct": -11.28,
+   "won": 27.2,
+   "t": -2.99,
+   "losing_years": 3,
+   "years": 3,
+   "ratio": 0.99
+  },
+  "1-2 days|2": {
+   "n": 634,
+   "mean_pct": -3.94,
+   "median_pct": -12.24,
+   "won": 28.2,
+   "t": -2.3,
+   "losing_years": 3,
+   "years": 3,
+   "ratio": 1.12
+  },
+  "1-2 days|3": {
+   "n": 633,
+   "mean_pct": -3.67,
+   "median_pct": -14.73,
+   "won": 30.0,
+   "t": -2.12,
+   "losing_years": 3,
+   "years": 3,
+   "ratio": 1.29
+  },
+  "1-2 days|4": {
+   "n": 634,
+   "mean_pct": -4.41,
+   "median_pct": -13.75,
+   "won": 31.9,
+   "t": -3.12,
+   "losing_years": 3,
+   "years": 3,
+   "ratio": 1.7
+  },
+  "3-5 days|0": {
+   "n": 611,
+   "mean_pct": -6.49,
+   "median_pct": -7.39,
+   "won": 22.3,
+   "t": -10.63,
+   "losing_years": 3,
+   "years": 3,
+   "ratio": 0.57
+  },
+  "3-5 days|1": {
+   "n": 610,
+   "mean_pct": -5.55,
+   "median_pct": -8.91,
+   "won": 22.0,
+   "t": -7.45,
+   "losing_years": 3,
+   "years": 3,
+   "ratio": 0.71
+  },
+  "3-5 days|2": {
+   "n": 611,
+   "mean_pct": -5.02,
+   "median_pct": -8.36,
+   "won": 26.8,
+   "t": -6.96,
+   "losing_years": 3,
+   "years": 3,
+   "ratio": 0.79
+  },
+  "3-5 days|3": {
+   "n": 610,
+   "mean_pct": -3.35,
+   "median_pct": -7.64,
+   "won": 29.0,
+   "t": -3.81,
+   "losing_years": 3,
+   "years": 3,
+   "ratio": 0.89
+  },
+  "3-5 days|4": {
+   "n": 611,
+   "mean_pct": -1.2,
+   "median_pct": -8.03,
+   "won": 33.1,
+   "t": -0.98,
+   "losing_years": 2,
+   "years": 3,
+   "ratio": 1.12
+  },
+  "6+ days|0": {
+   "n": 84,
+   "mean_pct": -2.2,
+   "median_pct": -4.22,
+   "won": 28.6,
+   "t": -1.6,
+   "losing_years": 3,
+   "years": 3,
+   "ratio": 0.33
+  },
+  "6+ days|1": {
+   "n": 83,
+   "mean_pct": -1.49,
+   "median_pct": -3.07,
+   "won": 34.9,
+   "t": -1.26,
+   "losing_years": 3,
+   "years": 3,
+   "ratio": 0.44
+  },
+  "6+ days|2": {
+   "n": 83,
+   "mean_pct": 0.03,
+   "median_pct": -4.8,
+   "won": 39.8,
+   "t": 0.01,
+   "losing_years": 1,
+   "years": 3,
+   "ratio": 0.58
+  },
+  "6+ days|3": {
+   "n": 83,
+   "mean_pct": -4.19,
+   "median_pct": -5.9,
+   "won": 31.3,
+   "t": -2.47,
+   "losing_years": 3,
+   "years": 3,
+   "ratio": 0.77
+  },
+  "6+ days|4": {
+   "n": 83,
+   "mean_pct": -0.22,
+   "median_pct": -4.59,
+   "won": 34.9,
+   "t": -0.1,
+   "losing_years": 2,
+   "years": 3,
+   "ratio": 1.04
+  },
+  "expiry day|0": {
+   "n": 353,
+   "mean_pct": -27.46,
+   "median_pct": -40.14,
+   "won": 27.2,
+   "t": -6.67,
+   "losing_years": 3,
+   "years": 3,
+   "ratio": 1.48
+  },
+  "expiry day|1": {
+   "n": 353,
+   "mean_pct": -16.42,
+   "median_pct": -33.88,
+   "won": 30.3,
+   "t": -4.36,
+   "losing_years": 3,
+   "years": 3,
+   "ratio": 1.77
+  },
+  "expiry day|2": {
+   "n": 352,
+   "mean_pct": -14.09,
+   "median_pct": -32.15,
+   "won": 32.4,
+   "t": -3.69,
+   "losing_years": 3,
+   "years": 3,
+   "ratio": 1.96
+  },
+  "expiry day|3": {
+   "n": 353,
+   "mean_pct": -13.55,
+   "median_pct": -33.02,
+   "won": 31.4,
+   "t": -3.02,
+   "losing_years": 3,
+   "years": 3,
+   "ratio": 2.18
+  },
+  "expiry day|4": {
+   "n": 353,
+   "mean_pct": -13.28,
+   "median_pct": -28.21,
+   "won": 32.6,
+   "t": -3.05,
+   "losing_years": 3,
+   "years": 3,
+   "ratio": 2.62
+  }
+ },
+ "first_day": "2024-02-01",
+ "last_day": "2026-12-14"
+}

@@ -6564,6 +6564,39 @@ losses are, not the average:
 Capturing the swing needs knowing which way it will go first, and nothing tested here says that.
 `data/backtest/intraday_brackets.json` has all 40, with the control.
 
+### Straddles: paying for movement either way (`straddles.py`, `scripts/backtest_straddles.py`)
+
+A straddle (a call and a put at the same strike) pays when a stock moves far enough in either direction, which is the
+one trade that profits from the list's forecast without knowing which way. The "Straddle test" job fetches Alpaca's
+option contracts (expired too) and five-minute option bars for each day's ranks 1-10, ranks 41-50 and 10 control
+stocks, February 2024 (where Alpaca's option history begins) to December 2026. It buys the nearest expiry's
+at-the-money pair at its first trades from 9:35 (by 10:00) and sells at the last trade of the day, or at a profit
+target sold at the next trade once reached. Alpaca has no historical bid and ask prices, so the cost of crossing the
+spread is a stated guess, at 0, 2 and 5% of the price each way.
+
+Of 21,023 straddles picked, 8,401 traded in both legs early and late enough to replay (option trades are sparse, so
+the results lean to the busiest options). Held to the close at 2% each way they lost money in every expiry group,
+band and year; bought on their expiry day they lost 10-18% before costs. Profit targets did no better. The higher
+our forecast stood next to the option price, the less they lost (3-5 days to expiry: -6.5% in the lowest fifth to
+-1.2% in the highest, at 2% each way); the highest fifth made +2.8% before costs (t 2.3), but +0.8% at 1% each way
+(t 0.7) and -1.2% at 2%.
+
+One finding for the list itself: its forecast of the day's high-low range, made from the night before, explains the
+day about as well as the option price does the next morning, and better with a few days to expiry (R-squared on the
+log range, expiry day 0.573 against 0.568; four days 0.571 against 0.498; the two together 0.618 and 0.597).
+
+### Telling a good day in advance (`scripts/backtest_good_days.py`)
+
+Fourteen measures known by the open (the market's move yesterday and over the last week and month, how jumpy it has
+been, how far stocks opened from their last close and how many opened up, the turn of the month, the day of the
+week), set against the list's day results 2019-2026 for buying the open and selling the close, the 15-minute
+breakout and the 3% target-and-stop trade. A model of all fourteen, fitted each year on the years before, did not
+pick better days: its forecasts ran the wrong way out of sample (correlation -0.08). One measure stood out - after
+the market fell from open to close, buying the open did better the next day (t -4.8) - but it was weak in 2015-2018,
+which played no part in finding it (t -0.8), comes mostly from 2020 and 2025, ran the other way in 2026, and made
+nothing for the target-and-stop trade. How the first 15 minutes went says a little about the breakout that follows
+(t 2.3), but the breakout lost money in every fifth of it.
+
 ## Running
 
 ```
