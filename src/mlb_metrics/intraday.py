@@ -103,12 +103,15 @@ def hold(day_bars):
     return float(day_bars["open"].iloc[0]), float(day_bars["close"].iloc[-1])
 
 
-def opening_range_breakout(day_bars, minutes, stop="low", last_entry_slot=None):
+def opening_range_breakout(day_bars, minutes, stop="low", last_entry_slot=None, target_r=None):
     """Long only. The opening range is the high and low of the first
     `minutes`. Buy when a later bar trades above its high - at the high,
     or the bar's open if it opened above - with a stop at the range's low
-    ("low") or middle ("mid"); otherwise hold to the close. Returns
-    (entry, exit, risk per share) or None when there was no breakout."""
+    ("low") or middle ("mid"), and if `target_r` is given a target that
+    many times the risk above the entry; otherwise hold to the close. A
+    bar that reaches both the stop and the target counts as stopped.
+    Returns (entry, exit, risk per share) or None when there was no
+    breakout."""
     first = minutes // BAR_MINUTES
     rows = day_bars.sort_values("slot")
     opening = rows[rows["slot"] < first]
@@ -132,9 +135,12 @@ def opening_range_breakout(day_bars, minutes, stop="low", last_entry_slot=None):
     # The breakout bar itself: if it also reached the stop, count it stopped.
     if float(bar["low"]) <= level:
         return entry, level, risk
+    target = entry + target_r * risk if target_r else None
     for row in later[later["slot"] > bar["slot"]].itertuples():
         if row.low <= level:
             return entry, min(level, float(row.open)), risk
+        if target is not None and row.high >= target:
+            return entry, max(target, float(row.open)), risk
     return entry, float(rows["close"].iloc[-1]), risk
 
 
@@ -143,19 +149,32 @@ def returns(entry, exit, cost_bps):
     return exit / entry - 1.0 - 2 * cost_bps / 1e4
 
 
+def _t(values):
+    return float(values.mean() / values.std() * np.sqrt(len(values))) if len(values) > 2 and values.std() > 0 else float("nan")
+
+
 def summarize(trades, cost_bps=(0, 3, 5)):
-    """Trades (for_date, gross return, size weight) -> what they made: per
-    trade, per day (each day's trades averaged, size-weighted), its t,
-    the share won and the result year by year."""
+    """Trades (for_date, gross return, size weight) -> what they made.
+
+    Judged as a program trades: the same money in every trade, so a day's
+    result is the sum of its trades. `t` is that daily result's mean over
+    its spread (above 2 is hard to get by luck). The per-trade average
+    alone misleads here: on a strong morning many stocks break out at
+    once, so a handful of market-wide days can carry it - `best10_share`
+    is how much of the total the ten best days made (over 1 means the
+    rest lost money). `per_day_bps` averages each day's trades instead,
+    every day counting the same."""
     if trades is None or len(trades) == 0:
         return {"trades": 0}
     out = {"trades": int(len(trades)), "days": int(trades["for_date"].nunique()), "won": round(float((trades["gross"] > 0).mean()) * 100, 1)}
     for cost in cost_bps:
         net = trades["gross"] - 2 * cost / 1e4
-        daily = (net * trades["size"]).groupby(trades["for_date"]).sum() / trades["size"].groupby(trades["for_date"]).sum()
-        t = float(daily.mean() / daily.std() * np.sqrt(len(daily))) if len(daily) > 2 and daily.std() > 0 else float("nan")
-        years = daily.groupby(pd.to_datetime(daily.index).year).mean()
-        out[f"cost_{cost}"] = {"per_trade_bps": round(float(net.mean()) * 1e4, 1), "per_day_bps": round(float(daily.mean()) * 1e4, 1),
-                               "t": round(t, 2), "years": {int(y): round(float(v) * 1e4, 1) for y, v in years.items()},
-                               "losing_years": int((years < 0).sum())}
+        total = net.groupby(trades["for_date"]).sum()
+        average = net.groupby(trades["for_date"]).mean()
+        years = net.groupby(pd.to_datetime(trades["for_date"]).dt.year).mean()
+        best = float(total.nlargest(10).sum() / total.sum()) if total.sum() > 0 else None
+        out[f"cost_{cost}"] = {"per_trade_bps": round(float(net.mean()) * 1e4, 1), "median_bps": round(float(net.median()) * 1e4, 1),
+                               "t": round(_t(total), 2), "per_day_bps": round(float(average.mean()) * 1e4, 1),
+                               "best10_share": None if best is None else round(best, 2),
+                               "years": {int(y): round(float(v) * 1e4, 1) for y, v in years.items()}, "losing_years": int((years < 0).sum())}
     return out

@@ -62,6 +62,14 @@ def test_stops_are_taken_the_way_that_is_worse_for_us():
     assert intraday.opening_range_breakout(through, 5)[:2] == (10.3, 9.9)
 
 
+def test_a_target_takes_profit_and_a_bar_reaching_both_counts_as_stopped():
+    rise = _bars([(0, 10.0, 10.3, 9.9, 10.2), (1, 10.2, 10.4, 10.1, 10.35), (2, 10.4, 11.2, 10.4, 11.0), (77, 11.0, 11.5, 10.9, 11.4)])
+    assert intraday.opening_range_breakout(rise, 5, target_r=2)[:2] == (10.3, pytest.approx(11.1))   # 10.3 + 2 x 0.4
+    assert intraday.opening_range_breakout(rise, 5)[:2] == (10.3, 11.4)                                # no target: to the close
+    both = _bars([(0, 10.0, 10.3, 9.9, 10.2), (1, 10.2, 10.4, 10.1, 10.35), (2, 10.4, 11.2, 9.8, 10.0), (77, 10.0, 10.1, 9.9, 10.0)])
+    assert intraday.opening_range_breakout(both, 5, target_r=2)[:2] == (10.3, 9.9)
+
+
 def test_the_feed_falls_back_to_iex_when_the_consolidated_feed_is_refused():
     calls = []
 
@@ -78,14 +86,19 @@ def test_the_feed_falls_back_to_iex_when_the_consolidated_feed_is_refused():
     assert sum("refused" in n for n in notes) == 1                           # said once, not every day
 
 
-def test_the_summary_weighs_each_day_by_size_and_nets_out_costs():
+def test_the_summary_judges_the_same_money_in_every_trade_and_flags_a_few_big_days():
     trades = pd.DataFrame({"for_date": ["2025-01-02", "2025-01-02", "2025-01-03", "2026-01-05"],
                            "gross": [0.01, -0.02, 0.004, -0.001], "size": [1.0, 0.5, 1.0, 1.0]})
     out = intraday.summarize(trades, cost_bps=(0, 5))
     assert out["trades"] == 4 and out["days"] == 3 and out["won"] == 50.0
     assert out["cost_0"]["per_trade_bps"] == pytest.approx(-17.5, abs=0.05)
-    day_one = (0.01 * 1 - 0.02 * 0.5) / 1.5                                    # size-weighted: 0
-    assert out["cost_0"]["per_day_bps"] == pytest.approx((day_one + 0.004 - 0.001) / 3 * 1e4, abs=0.05)
+    assert out["cost_0"]["median_bps"] == pytest.approx(15.0, abs=0.05)                # between -10 and +40
+    assert out["cost_0"]["per_day_bps"] == pytest.approx((-0.005 + 0.004 - 0.001) / 3 * 1e4, abs=0.05)   # each day's trades averaged
+    totals = np.array([-0.01, 0.004, -0.001])                                    # each day's trades summed
+    assert out["cost_0"]["t"] == pytest.approx(totals.mean() / totals.std(ddof=1) * np.sqrt(3), abs=0.01)
+    assert out["cost_0"]["best10_share"] is None                                 # it lost money overall
     assert out["cost_5"]["per_trade_bps"] == pytest.approx(-27.5, abs=0.05)    # 5 each way
-    assert out["cost_0"]["years"] == {2025: 20.0, 2026: -10.0} and out["cost_0"]["losing_years"] == 1
+    assert out["cost_0"]["years"] == {2025: pytest.approx(-20.0, abs=0.05), 2026: -10.0} and out["cost_0"]["losing_years"] == 2
+    winners = pd.DataFrame({"for_date": [f"2025-01-{d:02d}" for d in range(2, 14)], "gross": [0.05] + [0.0] * 10 + [-0.01], "size": 1.0})
+    assert intraday.summarize(winners, cost_bps=(0,))["cost_0"]["best10_share"] == pytest.approx(1.25)   # the worst two days gave back a quarter
     assert intraday.summarize(trades.head(0)) == {"trades": 0}
