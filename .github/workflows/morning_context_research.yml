@@ -1,0 +1,81 @@
+name: Morning context research
+
+# Fetches each S&P 500 stock's after-hours and premarket trading and its
+# overnight news from Alpaca for every trading day in the range
+# (scripts/research_morning_context.py), to test whether a morning
+# refresh of the day-trading list picks better stocks. Run by hand on a
+# research branch; the data is never kept on main, so the job stops if
+# started there.
+#
+# Needs the repository's Actions secrets ALPACA_API_KEY_ID and
+# ALPACA_API_SECRET_KEY.
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: "First day (YYYY-MM-DD)"
+        required: false
+        default: "2019-01-02"
+      end:
+        description: "Last day (YYYY-MM-DD)"
+        required: false
+        default: "2099-12-31"
+
+concurrency:
+  group: morning-context-research
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Refuse to run on main
+        if: github.ref == 'refs/heads/main'
+        run: |
+          echo "::error::Start this job on a research branch, not main."
+          exit 1
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt alpaca-py==0.45.0
+
+      - name: Fetch overnight trading and news
+        env:
+          ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+          ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+        run: |
+          python scripts/research_morning_context.py --start "${{ inputs.start }}" --end "${{ inputs.end }}"
+
+      - name: Commit the data to this branch
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -f data/raw/stocks/morning || true
+          git commit -m "Morning context research data (not for main)" || echo "No changes"
+
+          branch=$(git rev-parse --abbrev-ref HEAD)
+          for attempt in 1 2 3 4 5; do
+            if git push; then
+              exit 0
+            fi
+            echo "Push attempt $attempt failed - pulling/rebasing and retrying..."
+            git pull --rebase origin "$branch"
+            sleep 5
+          done
+          echo "::error::Failed to push after 5 attempts"
+          exit 1
