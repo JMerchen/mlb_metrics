@@ -73,8 +73,8 @@ def _year_span(text):
     return range(int(first), int(last or first) + 1)
 
 
-def fetch(sample, years, feed):
-    os.makedirs(BARS_DIR, exist_ok=True)
+def fetch(sample, years, feed, bars_dir=BARS_DIR):
+    os.makedirs(bars_dir, exist_ok=True)
     sample = sample.assign(year=sample["for_date"].str[:4].astype(int))
     for year, rows in sample.groupby("year"):
         if years is not None and year not in years:
@@ -91,7 +91,7 @@ def fetch(sample, years, feed):
             out[column] = out[column].astype("float32")
         out["slot"] = out["slot"].astype("int8")
         out[["symbol", "date", "feed"]] = out[["symbol", "date", "feed"]].astype("category")
-        out.to_parquet(os.path.join(BARS_DIR, f"{year}.parquet"), index=False, compression="zstd")
+        out.to_parquet(os.path.join(bars_dir, f"{year}.parquet"), index=False, compression="zstd")
 
 
 STRATEGIES = {
@@ -203,7 +203,7 @@ def main():
     if args.fetch or args.analyze:
         sample = pd.read_csv(args.sample, dtype={"for_date": str, "symbol": str, "group": str})
     if args.fetch:
-        fetch(sample, _year_span(args.years), args.feed)
+        fetch(sample, _year_span(args.years), args.feed, args.bars_dir)
     if args.analyze:
         report = analyze(sample, args.bars_dir)
         with open(OUT_PATH, "w") as f:
