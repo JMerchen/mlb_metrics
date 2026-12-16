@@ -6622,7 +6622,10 @@ of a 3% day, which favors stocks that are always jumpy (its median stock is expe
 usual). Ranked instead by expected range over the stock's own last month, among stocks expected to move 3% or more
 (about 42 qualify a day, 28 of them already on the current list), breakouts did better: the stocks only on that list
 beat those only on the current one by 15.1 hundredths a trade (t 4.35; 7 of 8 years). Pullbacks went the other way
-(-7.4, t -1.84; behind in 7 of 8). The best list depends on the program's setups.
+(-7.4, t -1.84; behind in 7 of 8). The best list depends on the program's setups, so the page and feed now carry both (`daytrading.todays_list`): the 50
+movers (`rank`) and up to 50 in play (`in_play_rank`), with `list` saying which (`movers`, `in_play`, `both`) and
+`range_vs_last_month`, added as the feed's last three columns. Replayed on 2019-2026, the file would hold a median of 61
+rows a day (50-84 on most days; 78 in 2026). The running record grades the two lists apart (`record(log)["in_play"]`).
 
 A 9:15 refresh with overnight trading barely changes the list (it moved 5.15% against 5.12%). Alpaca's news reaches
 back only to 2026. The page's value to a program is its context - which stocks are unusually active today and which

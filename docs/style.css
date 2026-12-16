@@ -2847,3 +2847,11 @@ td .dim{font-size:12px;}
 .dtStock .gameMore{grid-column:4;grid-row:1;}
 .dtBody{padding:12px 4px 20px;}
 }
+/* The two day-trading lists' switch. */
+.dtViews{margin:0 0 6px;}
+.dtCount{font-size:13px;color:var(--text-dim);font-variant-numeric:tabular-nums;}
+.tabButton.active .dtCount{color:inherit;}
+.dtViewNote{margin:0 0 12px;color:var(--text-dim);}
+@media (max-width:640px){
+.dtMonth .cellBar{display:none;}
+}
