@@ -1,0 +1,228 @@
+{
+ "lists": {
+  "current": {
+   "stocks_a_day": 50.0,
+   "share_with_bars": 97.7,
+   "moved_pct": 4.91,
+   "big_day_pct": 75.1,
+   "earnings_pct": 12.8,
+   "median_vs_usual": 0.96,
+   "setups": {
+    "breakout": {
+     "net_bps": -1.9,
+     "trades": 56110
+    },
+    "vwap": {
+     "net_bps": -3.4,
+     "trades": 73357
+    },
+    "drive": {
+     "net_bps": 2.6,
+     "trades": 11348
+    },
+    "pullback": {
+     "net_bps": -0.5,
+     "trades": 32371
+    }
+   }
+  },
+  "unusual_year": {
+   "stocks_a_day": 50.0,
+   "share_with_bars": 98.4,
+   "moved_pct": 3.71,
+   "big_day_pct": 48.0,
+   "earnings_pct": 15.1,
+   "median_vs_usual": 1.14,
+   "setups": {
+    "breakout": {
+     "net_bps": -3.2,
+     "trades": 56741,
+     "vs_current": {
+      "diff_bps": 6.1,
+      "t": 4.66,
+      "days": 1996
+     },
+     "only_new_vs_only_current": {
+      "diff_bps": 10.9,
+      "t": 5.32,
+      "days": 1986
+     }
+    },
+    "vwap": {
+     "net_bps": -3.2,
+     "trades": 75040,
+     "vs_current": {
+      "diff_bps": 1.2,
+      "t": 1.2,
+      "days": 1996
+     },
+     "only_new_vs_only_current": {
+      "diff_bps": 1.5,
+      "t": 0.92,
+      "days": 1993
+     }
+    },
+    "drive": {
+     "net_bps": -5.7,
+     "trades": 11859,
+     "vs_current": {
+      "diff_bps": -4.1,
+      "t": -1.65,
+      "days": 1769
+     },
+     "only_new_vs_only_current": {
+      "diff_bps": -10.5,
+      "t": -2.03,
+      "days": 1271
+     }
+    },
+    "pullback": {
+     "net_bps": -2.6,
+     "trades": 33341,
+     "vs_current": {
+      "diff_bps": -3.3,
+      "t": -2.32,
+      "days": 1980
+     },
+     "only_new_vs_only_current": {
+      "diff_bps": -4.6,
+      "t": -1.92,
+      "days": 1921
+     }
+    }
+   }
+  },
+  "unusual_year_3pct": {
+   "stocks_a_day": 41.6,
+   "share_with_bars": 98.2,
+   "moved_pct": 4.79,
+   "big_day_pct": 74.7,
+   "earnings_pct": 17.5,
+   "median_vs_usual": 1.12,
+   "setups": {
+    "breakout": {
+     "net_bps": -1.7,
+     "trades": 46676,
+     "vs_current": {
+      "diff_bps": 2.7,
+      "t": 2.52,
+      "days": 1992
+     },
+     "only_new_vs_only_current": {
+      "diff_bps": 10.5,
+      "t": 3.23,
+      "days": 1145
+     }
+    },
+    "vwap": {
+     "net_bps": -2.6,
+     "trades": 61551,
+     "vs_current": {
+      "diff_bps": 1.1,
+      "t": 1.3,
+      "days": 1996
+     },
+     "only_new_vs_only_current": {
+      "diff_bps": 1.1,
+      "t": 0.41,
+      "days": 1179
+     }
+    },
+    "drive": {
+     "net_bps": -2.2,
+     "trades": 10421,
+     "vs_current": {
+      "diff_bps": -1.8,
+      "t": -0.96,
+      "days": 1742
+     },
+     "only_new_vs_only_current": {
+      "diff_bps": -13.9,
+      "t": -1.56,
+      "days": 571
+     }
+    },
+    "pullback": {
+     "net_bps": 0.5,
+     "trades": 26879,
+     "vs_current": {
+      "diff_bps": -1.4,
+      "t": -1.17,
+      "days": 1965
+     },
+     "only_new_vs_only_current": {
+      "diff_bps": -4.8,
+      "t": -1.21,
+      "days": 1044
+     }
+    }
+   }
+  },
+  "unusual_month_3pct": {
+   "stocks_a_day": 41.6,
+   "share_with_bars": 98.2,
+   "moved_pct": 4.63,
+   "big_day_pct": 73.5,
+   "earnings_pct": 17.5,
+   "median_vs_usual": 1.04,
+   "setups": {
+    "breakout": {
+     "net_bps": -1.5,
+     "trades": 46832,
+     "vs_current": {
+      "diff_bps": 4.1,
+      "t": 3.45,
+      "days": 1992
+     },
+     "only_new_vs_only_current": {
+      "diff_bps": 15.1,
+      "t": 4.35,
+      "days": 1149
+     }
+    },
+    "vwap": {
+     "net_bps": -2.8,
+     "trades": 61558,
+     "vs_current": {
+      "diff_bps": 1.0,
+      "t": 1.03,
+      "days": 1996
+     },
+     "only_new_vs_only_current": {
+      "diff_bps": 0.4,
+      "t": 0.13,
+      "days": 1175
+     }
+    },
+    "drive": {
+     "net_bps": -0.5,
+     "trades": 10880,
+     "vs_current": {
+      "diff_bps": -1.0,
+      "t": -0.48,
+      "days": 1758
+     },
+     "only_new_vs_only_current": {
+      "diff_bps": 0.7,
+      "t": 0.08,
+      "days": 589
+     }
+    },
+    "pullback": {
+     "net_bps": -0.8,
+     "trades": 27167,
+     "vs_current": {
+      "diff_bps": -2.3,
+      "t": -1.76,
+      "days": 1966
+     },
+     "only_new_vs_only_current": {
+      "diff_bps": -7.4,
+      "t": -1.84,
+      "days": 1062
+     }
+    }
+   }
+  }
+ }
+}

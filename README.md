@@ -6617,6 +6617,13 @@ a stock that is up. Each comparison is within the same day (so a strong or weak 
 | Overnight: big move, heavy trading | nothing |
 | Overnight news (2026 only), up overnight | breakouts +14.3 (t 1.8), +5.1 (t 2.1) |
 
+**Choosing the 50 by unusual activity** (`scripts/backtest_list_choice.py`): the current list ranks by the chance
+of a 3% day, which favors stocks that are always jumpy (its median stock is expected to move 0.96 times its own
+usual). Ranked instead by expected range over the stock's own last month, among stocks expected to move 3% or more
+(about 42 qualify a day, 28 of them already on the current list), breakouts did better: the stocks only on that list
+beat those only on the current one by 15.1 hundredths a trade (t 4.35; 7 of 8 years). Pullbacks went the other way
+(-7.4, t -1.84; behind in 7 of 8). The best list depends on the program's setups.
+
 A 9:15 refresh with overnight trading barely changes the list (it moved 5.15% against 5.12%). Alpaca's news reaches
 back only to 2026. The page's value to a program is its context - which stocks are unusually active today and which
 report - more than the list of names.
