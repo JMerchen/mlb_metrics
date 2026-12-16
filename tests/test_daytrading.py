@@ -149,8 +149,8 @@ def test_the_list_is_the_likeliest_movers_best_first_without_the_thinly_traded()
     prices = _prices(symbols=12, days=200, thin=("S11",))
     universe = pd.DataFrame({"symbol": [f"S{k:02d}" for k in range(12)], "name": [f"Stock {k}" for k in range(12)], "sector": "Tech"})
     model = _model(llr22=1.0)
-    listed = daytrading.todays_list(daytrading.forecast(daytrading.features(prices), model), universe, model, count=5)
-    assert len(listed) == 5 and list(listed["rank"]) == [1, 2, 3, 4, 5]
+    listed = daytrading.todays_list(daytrading.forecast(daytrading.features(prices), model), universe, model, count=5, in_play_count=0)
+    assert len(listed) == 5 and list(listed["rank"]) == [1, 2, 3, 4, 5] and set(listed["list"]) == {"movers"}
     assert "S11" not in set(listed["symbol"])                                 # the widest range, but too thin to trade
     assert set(listed["symbol"]) <= {"S06", "S07", "S08", "S09", "S10"}       # the next widest
     assert listed["confidence"].is_monotonic_decreasing
@@ -162,12 +162,46 @@ def test_the_list_is_the_likeliest_movers_best_first_without_the_thinly_traded()
     assert (listed["range_low"] < listed["expected_range"]).all() and (listed["expected_range"] < listed["range_high"]).all()
 
 
+def _forecasts(rows):
+    """Forecast rows for the last day: (symbol, chance, expected range, last month's average day)."""
+    out = []
+    for symbol, chance, expected, month in rows:
+        out.append({"date": pd.Timestamp("2026-12-14"), "for_date": pd.Timestamp("2026-12-15"), "symbol": symbol, "dollar_volume_22": 5e8,
+                    "confidence": chance, "expected_range": expected, "range_low": expected * 0.6, "range_high": expected * 1.7,
+                    "usual_range": month, "llr22": np.log(np.log(1 + month)), "e0": 0.0, "close": 100.0})
+    return pd.DataFrame(out)
+
+
+def test_the_in_play_list_is_the_stocks_furthest_beyond_their_own_last_month():
+    forecasts = _forecasts([
+        ("WILD", 0.99, 0.080, 0.080),    # always wild: tops the movers, nothing unusual
+        ("BUSY", 0.95, 0.060, 0.050),    # a mover, a little above its month
+        ("WAKE", 0.70, 0.040, 0.016),    # quiet last month, expected 2.5 times that: in play
+        ("STIR", 0.60, 0.035, 0.020),    # 1.75 times: in play
+        ("CALM", 0.10, 0.020, 0.008),    # 2.5 times its month, but under 3%: not in play
+        ("FLAT", 0.50, 0.032, 0.032),
+    ])
+    universe = pd.DataFrame({"symbol": forecasts["symbol"], "name": forecasts["symbol"].str.title(), "sector": "Tech"})
+    listed = daytrading.todays_list(forecasts, universe, _model(), count=2, in_play_count=3)
+    assert list(listed["symbol"]) == ["WILD", "BUSY", "WAKE", "STIR"]        # movers first, then in play not among them
+    assert list(listed["rank"].astype("float").fillna(0)) == [1, 2, 0, 0]
+    assert list(listed["in_play_rank"].astype("float").fillna(0)) == [0, 3, 1, 2]
+    assert list(listed["list"]) == ["movers", "both", "in_play", "in_play"]
+    # Position size is against the average mover, for every row.
+    assert listed["size_weight"].iloc[2] == pytest.approx(0.07 / 0.04)
+    feed = daytrading.csv_table(listed, "2026-12-15T06:20:00-0500")
+    assert list(feed.columns[-3:]) == ["list", "in_play_rank", "range_vs_last_month"]       # added at the end
+    assert feed["range_vs_last_month"].tolist() == pytest.approx([1.0, 1.2, 2.5, 1.75], abs=0.01)
+    text = feed.to_csv(index=False).splitlines()
+    assert text[3].split(",")[1] == "" and text[3].split(",")[-3:-1] == ["in_play", "1"]   # no movers rank; in-play rank 1
+
+
 def test_the_feed_has_one_row_a_stock_in_percent_with_its_day():
     prices = _prices(symbols=8, days=200)
     universe = pd.DataFrame({"symbol": [f"S{k:02d}" for k in range(8)], "name": "Stock", "sector": "Tech"})
     reports = pd.DataFrame({"symbol": ["S07"], "reported_at": ["2026-12-11 16:30"]})
     model = _model(llr22=1.0, e0=0.8)
-    listed = daytrading.todays_list(daytrading.forecast(daytrading.features(prices, reports), model), universe, model, count=4)
+    listed = daytrading.todays_list(daytrading.forecast(daytrading.features(prices, reports), model), universe, model, count=4, in_play_count=0)
     feed = daytrading.csv_table(listed, "2026-12-14T06:20:00-0500")
     assert list(feed.columns) == daytrading.CSV_COLUMNS
     assert set(feed["for_date"]) == {"2026-12-14"} and set(feed["lean"]) == {"none"} and set(feed["generated_at"]) == {"2026-12-14T06:20:00-0500"}
@@ -176,6 +210,17 @@ def test_the_feed_has_one_row_a_stock_in_percent_with_its_day():
     assert 0 < top["confidence"] <= 99.7 and top["range_low_pct"] < top["expected_range_pct"] < top["range_high_pct"]
     assert top["expected_range_pct"] == pytest.approx(listed["expected_range"].iloc[0] * 100, abs=0.006)
     assert top["avg_dollar_volume_m"] > 100
+
+
+def test_the_record_keeps_the_two_lists_apart():
+    log = pd.DataFrame({"for_date": "2026-12-15", "rank": [1, 2, np.nan], "symbol": ["A", "B", "C"], "confidence": [90.0, 70.0, 60.0],
+                        "expected_range_pct": 5.0, "range_low_pct": 3.0, "range_high_pct": 8.0, "earnings_day": "no",
+                        "actual_range_pct": [6.0, 2.0, 4.0], "big_range": [1.0, 0.0, 1.0], "list": ["movers", "both", "in_play"], "in_play_rank": [np.nan, 2, 1]})
+    done = daytrading.record(log)
+    assert done["picks"] == 2 and done["said"] == 80.0 and done["happened"] == 50.0          # A and B
+    assert done["in_play"]["picks"] == 2 and done["in_play"]["said"] == 65.0 and done["in_play"]["happened"] == 50.0   # B and C
+    old = log.drop(columns=["list", "in_play_rank"])                          # lists logged before the in-play list count as movers
+    assert daytrading.record(old)["picks"] == 3
 
 
 def test_a_list_is_logged_and_graded_when_its_day_has_been_played():

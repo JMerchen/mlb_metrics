@@ -242,29 +242,53 @@ def forecast(table, model):
     return out
 
 
-def todays_list(forecasts, universe, model, count=None):
-    """The `count` stocks likeliest to make a big range in the session
-    after the last close, best first, with the guides a trading program
-    needs. Stocks too thinly traded to get in and out of are left off."""
+def last_month_range(table):
+    """A stock's average day over the last month, as a range (high over
+    low, less one): what a program could work out for itself at wakeup."""
+    return np.exp(np.exp(table["llr22"])) - 1.0
+
+
+def todays_list(forecasts, universe, model, count=None, in_play_count=None):
+    """Two lists for the session after the last close, with the guides a
+    trading program needs; stocks too thinly traded to get in and out of
+    are left off.
+
+    "movers": the `count` stocks likeliest to make a big range, best first
+    (`rank`). "in play": the `in_play_count` stocks expected to move
+    furthest beyond their own last month, among those expected to make a
+    big range (`in_play_rank`). A stock on both is listed once, with
+    both ranks; `list` says which ("movers", "in_play" or "both"). Rows
+    come movers first, then the in-play stocks not among them."""
     count = config.DAYTRADING_LIST_SIZE if count is None else count
+    in_play_count = config.DAYTRADING_IN_PLAY_SIZE if in_play_count is None else in_play_count
     last = forecasts["date"].max()
     rows = forecasts[(forecasts["date"] == last) & (forecasts["dollar_volume_22"] >= config.DAYTRADING_MIN_DOLLAR_VOLUME)].copy()
-    rows = rows.sort_values(["confidence", "expected_range"], ascending=False).head(count)
+    rows["vs_month"] = rows["expected_range"] / last_month_range(rows)
+    movers = rows.sort_values(["confidence", "expected_range"], ascending=False).head(count)
+    movers = pd.Series(np.arange(1, len(movers) + 1), index=movers.index)
+    candidates = rows[rows["expected_range"] >= config.DAYTRADING_BIG_RANGE].sort_values(["vs_month", "expected_range"], ascending=False).head(in_play_count)
+    in_play = pd.Series(np.arange(1, len(candidates) + 1), index=candidates.index)
+    rows = rows.loc[movers.index.union(in_play.index)].copy()
+    rows["rank"] = movers.reindex(rows.index).astype("Int64")
+    rows["in_play_rank"] = in_play.reindex(rows.index).astype("Int64")
+    rows["list"] = np.where(rows["rank"].notna() & rows["in_play_rank"].notna(), "both", np.where(rows["rank"].notna(), "movers", "in_play"))
+    rows["_order"] = np.where(rows["rank"].notna(), rows["rank"].astype("float").fillna(0), 1000 + rows["in_play_rank"].astype("float").fillna(0))
+    rows = rows.sort_values("_order").drop(columns="_order")
     rows = rows.merge(universe[["symbol", "name", "sector"]], on="symbol", how="left")
-    rows.insert(0, "rank", np.arange(1, len(rows) + 1))
     rows["stop_guide"] = rows["expected_range"] * model["stop_share"]
     rows["target_guide"] = rows["expected_range"] * model["target_share"]
     # The same money at risk in each: a stock expected to move twice as
-    # far gets half the position.
-    rows["size_weight"] = rows["expected_range"].mean() / rows["expected_range"]
+    # far gets half the position (against the average mover).
+    rows["size_weight"] = rows.loc[rows["rank"].notna(), "expected_range"].mean() / rows["expected_range"]
     return rows.reset_index(drop=True)
 
 
 # ---- the published files ----
 
+# New columns go at the end, so a program reading by position still works.
 CSV_COLUMNS = ["for_date", "rank", "symbol", "name", "sector", "confidence", "expected_range_pct", "range_low_pct", "range_high_pct",
                "range_vs_usual", "earnings_day", "stop_guide_pct", "target_guide_pct", "size_weight", "avg_dollar_volume_m",
-               "last_close", "lean", "generated_at"]
+               "last_close", "lean", "generated_at", "list", "in_play_rank", "range_vs_last_month"]
 
 
 def csv_table(rows, generated_at):
@@ -290,12 +314,15 @@ def csv_table(rows, generated_at):
         # enough to trade on; the column says so rather than leave it out.
         "lean": "none",
         "generated_at": generated_at,
+        "list": rows["list"],
+        "in_play_rank": rows["in_play_rank"],
+        "range_vs_last_month": (rows["expected_range"] / last_month_range(rows)).round(2),
     })
     return out[CSV_COLUMNS]
 
 
 LOG_COLUMNS = ["for_date", "rank", "symbol", "confidence", "expected_range_pct", "range_low_pct", "range_high_pct", "earnings_day",
-               "actual_range_pct", "big_range"]
+               "actual_range_pct", "big_range", "list", "in_play_rank"]
 
 
 def update_log(log, listed, prices):
@@ -324,16 +351,31 @@ def update_log(log, listed, prices):
     waiting = log["actual_range_pct"].isna().to_numpy() & ~np.isnan(found)
     log.loc[waiting, "actual_range_pct"] = np.round(found[waiting], 2)
     log.loc[waiting, "big_range"] = (found[waiting] >= config.DAYTRADING_BIG_RANGE * 100).astype(float)
-    return log[LOG_COLUMNS].sort_values(["for_date", "rank"]).reset_index(drop=True)
+    log = log.reindex(columns=LOG_COLUMNS)
+    order = log["rank"].astype("float").fillna(1000 + log["in_play_rank"].astype("float").fillna(0))
+    return log.assign(_order=order).sort_values(["for_date", "_order"]).drop(columns="_order").reset_index(drop=True)
 
 
-def record(log):
+def record(log, which="movers"):
     """How the published lists have done: of the graded picks, the
     chance said against how often the big range came, how often the
-    range landed in its band, and the same by day for the page."""
+    range landed in its band, and the same by day for the page.
+    `which` is "movers" (rows from before the in-play list count as
+    movers) or "in_play"; the in-play record rides along under that key."""
     if log is None or len(log) == 0:
         return {"picks": 0, "days": 0}
     graded = log.dropna(subset=["actual_range_pct"])
+    kind = graded["list"] if "list" in graded else pd.Series("movers", index=graded.index)
+    kind = kind.fillna("movers")
+    if which == "movers":
+        out = _record(graded[kind.isin(["movers", "both"])])
+        if out["picks"]:
+            out["in_play"] = _record(graded[kind.isin(["in_play", "both"])])
+        return out
+    return _record(graded[kind.isin(["in_play", "both"])])
+
+
+def _record(graded):
     if graded.empty:
         return {"picks": 0, "days": 0}
     in_band = (graded["actual_range_pct"] >= graded["range_low_pct"]) & (graded["actual_range_pct"] <= graded["range_high_pct"])

@@ -2449,6 +2449,16 @@ DAYTRADING_BIG_RANGE = 0.03
 # 1-10 had one 93% of the time, 11-25 80%, 26-50 65% and 51-100 49%: past
 # fifty the list would be adding coin flips.
 DAYTRADING_LIST_SIZE = 50
+# The second list, "in play": stocks expected to move furthest beyond
+# their own last month (expected range over last month's average day),
+# among those expected to move DAYTRADING_BIG_RANGE or more - about 42
+# qualify a day, 28 of them on the first list too. Replayed 2019-2026
+# (scripts/backtest_list_choice.py), a breakout set-up did better on the
+# stocks only on this list than on those only on the first, by 15
+# hundredths of a percent a trade (t 4.35, ahead in 7 of 8 years); a
+# pullback set-up did better on the first list's (-7.4, t -1.84). The
+# lists answer different set-ups, so the feed carries both.
+DAYTRADING_IN_PLAY_SIZE = 50
 # Left off the list: a stock trading less than this a day (dollars, its
 # average over the last month). A guard, not a tested number - every
 # member of the index is far above it today.

@@ -74,9 +74,12 @@ href="../style.css">
 
 <p class="dtFeed"><a class="dtDownload" href="./todaysstocks.csv" download>Download the list (CSV)</a></p>
 
+<div class="tabGroup dtViews" id="dtView" role="group" aria-label="Which list"></div>
+<div id="dtViewNote"></div>
+
 <div id="dtList"></div>
 
-<div class="listKey"><span>Open a stock for its last three months and its trading guides.</span><span><b>Earnings</b>: the first session after its quarterly report.</span></div>
+<div class="listKey"><span>Open a stock for its last three months and its trading guides.</span><span><b>Earnings</b>: the first session after its quarterly report.</span><span>A stock can be on both lists.</span></div>
 
 <p class="sectionIntro">A day trader needs a stock to move between the open and the close. How far a stock moves in a day can be forecast: quiet days follow quiet days and wild ones follow wild ones, and the session after a quarterly report runs about twice the usual. Which way it moves cannot, by anything we could find that survives trading costs, so this list says where the movement is likely to be and leaves direction to you. We watch the S&amp;P 500's members, which trade heavily enough to get in and out of cheaply. <a href="../methodology.html#daytrading">How it works</a>.</p>
 
@@ -108,6 +111,7 @@ href="../style.css">
 <ul class="dtRules">
 <li><b>Check <code>for_date</code> first.</b> It is the trading day the list is for. If it is not today, do not trade on it: the day's build has not run, or the market is shut.</li>
 <li><b>The list says where, not which way.</b> <code>lean</code> is <code>none</code> on every row because nothing we tested predicts direction well enough to trade on. Decide direction from the day's own price action.</li>
+<li><b>Two lists in one file.</b> <code>list</code> says which a stock is on: <code>movers</code> (the 50 likeliest to move 3%+, ranked by <code>rank</code>), <code>in_play</code> (expected to move furthest beyond its own last month, ranked by <code>in_play_rank</code>) or <code>both</code>. Tested on 2019&ndash;2026 prices, breakout set-ups did better on in-play stocks and pullback set-ups on the movers. The file holds 50 to about 100 rows; read the list you want by that column, not by row number.</li>
 <li><b>Size by <code>size_weight</code>.</b> Multiply your usual position by it so each stock puts about the same money at risk.</li>
 <li><b>The guides are not a stop and target for a trade.</b> <code>stop_guide_pct</code> and <code>target_guide_pct</code> are measured from the day's open, in both directions, to describe how far a stock tends to move. Used as a stop below and a target above a long bought at the open, the stop was hit on 60% of days and the target on 26% (2019&ndash;2026).</li>
 </ul>
@@ -116,7 +120,7 @@ href="../style.css">
 
 <div class="scrollbox statTableBox dtColumnsBox"><table class="statTable pvTable dtTable dtColumns"><thead><tr><th>Column</th><th>What it holds</th></tr></thead><tbody>
 <tr><td><code>for_date</code></td><td>The trading day the list is for (YYYY-MM-DD).</td></tr>
-<tr><td><code>rank</code></td><td>1 is the stock most likely to make a big move.</td></tr>
+<tr><td><code>rank</code></td><td>Its place among the movers: 1 is the stock most likely to make a big move. Blank for a stock only in play.</td></tr>
 <tr><td><code>symbol</code>, <code>name</code>, <code>sector</code></td><td>The stock.</td></tr>
 <tr><td><code>confidence</code></td><td>The chance, 0 to 100, that the day's high is at least 3% above its low. Tested: of stocks given 70 to 80, 75% did it.</td></tr>
 <tr><td><code>expected_range_pct</code></td><td>The middle forecast of the day's range: high over low, less one, in percent.</td></tr>
@@ -125,11 +129,14 @@ href="../style.css">
 <tr><td><code>earnings_day</code></td><td><code>yes</code> if this is the first session after a quarterly report. Much of the move can come at the open.</td></tr>
 <tr><td><code>stop_guide_pct</code></td><td>A distance from the day's opening price, not from your entry; if you buy later, re-base it from your own price. Measured both ways from the open: 3 days in 4, the smaller of a stock's two moves (up and down) stayed inside this, so a stop tighter than this is mostly hit by noise. It is not a stop for a trade in one direction: set this far below the open under a long bought at the open, it was hit on 60% of days, because half the time the move against you is the larger one.</td></tr>
 <tr><td><code>target_guide_pct</code></td><td>A distance from the day's opening price. Half of days, the larger of a stock's two moves from its open reached this; which side that will be is not known in advance. Set this far above the open as a long's target, it was reached on 26% of days.</td></tr>
-<tr><td><code>size_weight</code></td><td>Multiply your usual position size by this. Stocks expected to move further get less (an earnings day's often about half), so each puts about the same money at risk. It narrows the gap in risk between the calmest and wildest picks but does not close it.</td></tr>
+<tr><td><code>size_weight</code></td><td>Multiply your usual position size by this (it is set against the average of the movers, for every row). Stocks expected to move further get less (an earnings day's often about half), so each puts about the same money at risk. It narrows the gap in risk between the calmest and wildest picks but does not close it.</td></tr>
 <tr><td><code>avg_dollar_volume_m</code></td><td>Dollars traded a day, in millions, averaged over the last month.</td></tr>
 <tr><td><code>last_close</code></td><td>The last closing price the forecast used, adjusted for splits and dividends.</td></tr>
 <tr><td><code>lean</code></td><td>Only ever <code>none</code>. There are no bullish or bearish values, because nothing we tested predicts direction well enough to publish. If a program ever sees another value, the file's format has changed: stop and check rather than guess.</td></tr>
 <tr><td><code>generated_at</code></td><td>When the file was built, New York time.</td></tr>
+<tr><td><code>list</code></td><td><code>movers</code>, <code>in_play</code> or <code>both</code>. Movers come first in the file, then the in-play stocks not among them.</td></tr>
+<tr><td><code>in_play_rank</code></td><td>Its place in play: 1 is expected to move furthest beyond its own last month. Only stocks expected to move 3% or more qualify, so on a calm day there can be fewer than 50. Blank for a stock only among the movers.</td></tr>
+<tr><td><code>range_vs_last_month</code></td><td>The expected range over the stock's average day across the last month. 1.3 means 30% more than it has been moving. What <code>in_play_rank</code> ranks by.</td></tr>
 </tbody></table></div>
 
 <h3>What this is, and is not</h3>

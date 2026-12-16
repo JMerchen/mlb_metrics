@@ -51,8 +51,10 @@ if(!data || !data.stocks || !data.stocks.length){ return "" }
 const big = Math.round(data.big_range_pct)
 const mood = data.typical.expected >= data.typical.usual * 1.1 ? "a busier day than usual" : data.typical.expected <= data.typical.usual * 0.9 ? "a quieter day than usual" : "about a normal day"
 const stale = dtIsStale(data, today) ? `<p class="recordLine dtStale"><b>This list was for ${dtEsc(dtDay(data.for_date))}.</b> The next one has not been built yet; it is made each trading day before the open.</p>` : ""
-return `${stale}<p class="recordLine">The ${data.stocks.length} stocks most likely to move at least ${big}% between their low and high on <b>${dtEsc(dtDay(data.for_date))}</b>, `
-+ `from prices through ${dtEsc(dtDay(data.prices_through))}'s close. The typical stock we watch is expected to move ${dtPct(data.typical.expected)} (its usual is ${dtPct(data.typical.usual)}): ${mood}. `
+const movers = data.movers_count || data.stocks.filter(s => s.rank != null).length
+const inPlay = data.in_play_count != null ? `, and the ${data.in_play_count} in play: expected to move furthest beyond their own last month` : ""
+return `${stale}<p class="recordLine">For <b>${dtEsc(dtDay(data.for_date))}</b>, from prices through ${dtEsc(dtDay(data.prices_through))}'s close: `
++ `the ${movers} stocks most likely to move at least ${big}% between their low and high${inPlay}. The typical stock we watch is expected to move ${dtPct(data.typical.expected)} (its usual is ${dtPct(data.typical.usual)}): ${mood}. `
 + `${data.likely} of ${data.watched} have a better-than-even chance of a ${big}% day.</p>`
 }
 
@@ -126,10 +128,10 @@ return `<svg class="nfSvg" viewBox="0 0 ${width} ${height}" width="${width}" hei
 function dtStockBodyHtml(data, stock, opts = {}){
 const chart = dtChartSvg(stock, {width: opts.width, forDate: data.for_date})
 const facts = [
-["Expected range", `${dtPct(stock.expected)}`, `8 days in 10 it should land between ${dtPct(stock.low)} and ${dtPct(stock.high)}; its usual is ${dtPct(stock.usual)}.`],
+["Expected range", `${dtPct(stock.expected)}`, `8 days in 10 it should land between ${dtPct(stock.low)} and ${dtPct(stock.high)}; its usual is ${dtPct(stock.usual)}${stock.month != null ? `, and it averaged ${dtPct(stock.month)} a day over the last month` : ""}.`],
 ["Stop guide", `${dtPct(stock.stop)} from the open`, `3 days in 4, a stock's smaller move from its open (up or down) stayed inside this, so a stop set tighter is mostly hit by noise. Not a stop for a long: placed this far below the open, it was hit on 60% of days.`],
 ["Target guide", `${dtPct(stock.target)} from the open`, `Half of days, a stock's larger move from its open (up or down) reached this. Above the open as a long's target, it was reached on 26% of days.`],
-["Position size", `${dtTimes(stock.size)}`, `Against an average stock on the list, for the same money at risk: the further a stock is expected to move, the smaller the position.`],
+["Position size", `${dtTimes(stock.size)}`, `Against the average stock among the biggest movers, for the same money at risk: the further a stock is expected to move, the smaller the position.`],
 ["Trades", `${dtDollars(stock.dollar_volume_m)} a day`, `Its average over the last month. Last close $${Number(stock.close).toFixed(2)}.`],
 ]
 return `${stock.earnings ? `<p class="dtNote"><b>Earnings day.</b> ${dtEsc(dtDay(data.for_date))} is the first session after its quarterly report. On those days the range has run about twice the usual, and much of it can come at the open.</p>` : ""}`
@@ -138,22 +140,52 @@ return `${stock.earnings ? `<p class="dtNote"><b>Earnings day.</b> ${dtEsc(dtDay
 + `<dl class="dtFacts">${facts.map(([label, value, note]) => `<div><dt>${label}</dt><dd><b>${value}</b><small>${note}</small></dd></div>`).join("")}</dl>`
 }
 
-// The list: a row a stock, best chance first, each opening into its chart.
+// The two lists. "movers": the likeliest to make a big move, best chance
+// first. "in_play": those expected to move furthest beyond their own last
+// month. A stock can be on both.
+const DT_VIEWS = {
+movers: {label: "Biggest movers", note: "The stocks most likely to move 3% or more today: mostly stocks that are always active. Tested on 2019&ndash;2026 prices, pullback set-ups (buying a dip back to the day&rsquo;s average price) did better on these."},
+in_play: {label: "In play", note: "Stocks expected to move furthest beyond their own last month, among those expected to move 3% or more: something is different about them today. Tested on 2019&ndash;2026 prices, breakout set-ups (buying a break above the early high) did better on these, in seven years of eight."},
+}
+
+function dtViewStocks(data, view){
+if(!data || !data.stocks){ return [] }
+if(view === "in_play"){ return data.stocks.filter(s => s.in_play_rank != null).sort((a, b) => a.in_play_rank - b.in_play_rank) }
+return data.stocks.filter(s => s.rank != null).sort((a, b) => a.rank - b.rank)
+}
+
+function dtViewNoteHtml(data, view){
+const v = DT_VIEWS[view] || DT_VIEWS.movers
+return `<p class="dtText dtViewNote">${v.note}</p>`
+}
+
 function dtListHtml(data, opts = {}){
-if(!data || !data.stocks || !data.stocks.length){ return "" }
+const view = opts.view === "in_play" ? "in_play" : "movers"
+const stocks = dtViewStocks(data, view)
+if(!stocks.length){ return view === "in_play" ? `<p class="recordLine">No stock is in play today: none expected to move ${data ? Math.round(data.big_range_pct) : 3}% stands out from its own last month.</p>` : "" }
 const open = opts.open || {}
 const big = Math.round(data.big_range_pct)
-const head = `<div class="gameListHead dtListHead" aria-hidden="true"><span>Stock</span><span>Chance of a ${big}%+ day</span><span>Expected range</span><span>Against its usual</span><span></span></div>`
-return head + data.stocks.map(s => `<details class="game dtStock" data-dt-stock="${dtEsc(s.symbol)}"${s.symbol in open ? " open" : ""}>
+const chance = s => `<span class="prob dtChance"><span class="cellBar" style="--v:${(Math.min(100, Math.max(0, s.confidence)) / 100).toFixed(3)}"></span><span class="srOnly">Chance of a ${big}% day </span><b class="probFig">${dtChance(s.confidence)}</b></span>`
+const month = s => `<span class="prob dtChance dtMonth"><span class="cellBar" style="--v:${Math.min(1, Math.max(0, ((s.vs_month || 1) - 0.5) / 1.5)).toFixed(3)}"></span><span class="srOnly">Against its last month </span><b class="probFig">${dtTimes(s.vs_month)}</b></span>`
+const range = s => `<span class="mkt"><span class="srOnly">Expected range </span><b>${dtPct(s.expected)}</b><small class="dtBandText"> ${s.low.toFixed(1)}&ndash;${s.high.toFixed(1)}</small></span>`
+const head = view === "in_play"
+? `<div class="gameListHead dtListHead" aria-hidden="true"><span>Stock</span><span>Against its last month</span><span>Expected range</span><span>Chance of a ${big}%+ day</span><span></span></div>`
+: `<div class="gameListHead dtListHead" aria-hidden="true"><span>Stock</span><span>Chance of a ${big}%+ day</span><span>Expected range</span><span>Against its usual</span><span></span></div>`
+return head + stocks.map(s => {
+const number = view === "in_play" ? s.in_play_rank : s.rank
+const both = view === "in_play" ? (s.rank != null ? ` &middot; <span class="dtTag">Also a mover</span>` : "") : (s.in_play_rank != null ? ` &middot; <span class="dtTag">In play</span>` : "")
+const cells = view === "in_play"
+? `${month(s)}${range(s)}<span class="mkt dtUsual"><span class="srOnly">Chance of a ${big}% day </span>${dtChance(s.confidence)}</span>`
+: `${chance(s)}${range(s)}<span class="mkt dtUsual"><span class="srOnly">Against its usual </span>${dtTimes(s.expected / s.usual)}</span>`
+return `<details class="game dtStock" data-dt-stock="${dtEsc(s.symbol)}"${s.symbol in open ? " open" : ""}>
 <summary>
-<div class="poTeamName dtName"><span class="rankNo">${s.rank}</span><b>${dtEsc(s.symbol)}</b><small>${dtEsc(s.name)}${s.earnings ? ` &middot; <span class="dtTag">Earnings</span>` : ""}</small></div>
-<span class="prob dtChance"><span class="cellBar" style="--v:${(Math.min(100, Math.max(0, s.confidence)) / 100).toFixed(3)}"></span><span class="srOnly">Chance of a ${big}% day </span><b class="probFig">${dtChance(s.confidence)}</b></span>
-<span class="mkt"><span class="srOnly">Expected range </span><b>${dtPct(s.expected)}</b><small class="dtBandText"> ${s.low.toFixed(1)}&ndash;${s.high.toFixed(1)}</small></span>
-<span class="mkt dtUsual"><span class="srOnly">Against its usual </span>${dtTimes(s.expected / s.usual)}</span>
+<div class="poTeamName dtName"><span class="rankNo">${number}</span><b>${dtEsc(s.symbol)}</b><small>${dtEsc(s.name)}${s.earnings ? ` &middot; <span class="dtTag">Earnings</span>` : ""}${both}</small></div>
+${cells}
 <span class="gameMore" aria-hidden="true"></span>
 </summary>
 <div class="gameDetail poTeamBody dtBody">${s.symbol in open ? dtStockBodyHtml(data, s, opts) : ""}</div>
-</details>`).join("")
+</details>`
+}).join("")
 }
 
 // How the published lists have done so far, in a sentence.
@@ -194,7 +226,7 @@ return `<p class="sectionIntro">Every trading day from ${test.first_year} throug
 }
 
 if (typeof module !== "undefined") {
-module.exports = { dtEsc, dtDay, dtPct, dtChance, dtDollars, dtTimes, dtIsStale, dtHeadlineHtml, dtNiceTop, dtChartSvg, dtMarketSvg, dtStockBodyHtml, dtListHtml, dtRecordHtml, dtBacktestHtml }
+module.exports = { DT_VIEWS, dtEsc, dtDay, dtPct, dtChance, dtDollars, dtTimes, dtIsStale, dtHeadlineHtml, dtNiceTop, dtChartSvg, dtMarketSvg, dtStockBodyHtml, dtViewStocks, dtViewNoteHtml, dtListHtml, dtRecordHtml, dtBacktestHtml }
 }
 
 // ---- the page ----
@@ -203,7 +235,7 @@ if (typeof document !== "undefined") {
 const section = document.getElementById("dayTrading")
 if(!section){ return }
 const base = section.dataset.base || "."
-const state = {data: null, test: null, open: {}, width: 0}
+const state = {data: null, test: null, open: {}, width: 0, view: "movers"}
 const list = document.getElementById("dtList"), market = document.getElementById("dtMarket")
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}` }
 const bodyWidth = () => Math.max(280, list.clientWidth - (list.clientWidth < 560 ? 12 : 56))
@@ -211,7 +243,15 @@ function draw(){
 if(!state.data){ return }
 state.width = list.clientWidth
 document.getElementById("dtHeadline").innerHTML = dtHeadlineHtml(state.data, today())
-list.innerHTML = dtListHtml(state.data, {open: state.open, width: bodyWidth()})
+list.innerHTML = dtListHtml(state.data, {open: state.open, width: bodyWidth(), view: state.view})
+const views = document.getElementById("dtView")
+if(views){
+views.innerHTML = Object.entries(DT_VIEWS).map(([key, v]) => {
+const count = dtViewStocks(state.data, key).length
+return `<button type="button" class="tabButton${key === state.view ? " active" : ""}" data-dt-view="${key}" aria-pressed="${key === state.view}">${v.label} <span class="dtCount">${count}</span></button>`
+}).join("")
+document.getElementById("dtViewNote").innerHTML = dtViewNoteHtml(state.data, state.view)
+}
 market.innerHTML = dtMarketSvg(state.data, {width: market.clientWidth - 24})
 document.getElementById("dtRecord").innerHTML = dtRecordHtml(state.data.record, state.test)
 document.getElementById("dtBacktest").innerHTML = dtBacktestHtml(state.test)
@@ -229,6 +269,16 @@ row.querySelector(".dtBody").innerHTML = dtStockBodyHtml(state.data, stock, {wid
 if(typeof installVizTips === "function"){ installVizTips() }
 }else{ delete state.open[symbol] }
 }, true)
+const viewSwitch = document.getElementById("dtView")
+if(viewSwitch){
+viewSwitch.addEventListener("click", e => {
+const button = e.target.closest ? e.target.closest("[data-dt-view]") : null
+if(!button || button.dataset.dtView === state.view){ return }
+state.view = button.dataset.dtView
+state.open = {}
+draw()
+})
+}
 window.addEventListener("resize", () => { if(list.clientWidth !== state.width){ draw() } })
 window.addEventListener("srmodechange", draw)                 // the yearly chart is hidden, and so unmeasured, in Basic
 const load = name => fetch(`${base}/data/${name}.json?t=${Date.now()}`, {cache: "no-store"}).then(r => r.ok ? r.json() : Promise.reject(r.status))

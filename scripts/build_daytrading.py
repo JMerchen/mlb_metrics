@@ -25,6 +25,7 @@ import os
 import shutil
 import sys
 
+import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
@@ -53,15 +54,17 @@ def read_universe(raw_dir):
 
 
 def page_data(forecasts, listed, model, now, log):
-    """What the page draws: the list, each listed stock's last months of
+    """What the page draws: both lists, each listed stock's last months of
     forecast against what happened, and the same for the typical stock."""
     played = forecasts.dropna(subset=["next_range"])
     days = sorted(played["for_date"].unique())
     stocks = []
     for row in listed.itertuples():
         past = played[(played["symbol"] == row.symbol) & (played["for_date"] >= days[-min(CHART_DAYS, len(days))])]
+        month = float(np.exp(np.exp(row.llr22)) - 1.0)                      # the stock's average day over the last month
         stocks.append({
-            "rank": int(row.rank), "symbol": row.symbol, "name": row.name if isinstance(row.name, str) else row.symbol,
+            "rank": None if pd.isna(row.rank) else int(row.rank), "in_play_rank": None if pd.isna(row.in_play_rank) else int(row.in_play_rank),
+            "list": row.list, "month": round(float(month) * 100, 2), "vs_month": round(float(row.expected_range / month), 2), "symbol": row.symbol, "name": row.name if isinstance(row.name, str) else row.symbol,
             "sector": row.sector if isinstance(row.sector, str) else "",
             "confidence": round(row.confidence * 100, 1), "expected": round(row.expected_range * 100, 2),
             "low": round(row.range_low * 100, 2), "high": round(row.range_high * 100, 2),
@@ -81,7 +84,9 @@ def page_data(forecasts, listed, model, now, log):
         "watched": int(latest["symbol"].nunique()),
         "likely": int((latest["confidence"] >= 0.5).sum()),
         "typical": {"expected": round(float(latest["expected_range"].median()) * 100, 2), "usual": round(float(latest["usual_range"].median()) * 100, 2)},
-        "list_expected": round(float(listed["expected_range"].mean()) * 100, 2),
+        "list_expected": round(float(listed.loc[listed["rank"].notna(), "expected_range"].mean()) * 100, 2),
+        "movers_count": int(listed["rank"].notna().sum()),
+        "in_play_count": int(listed["in_play_rank"].notna().sum()),
         "stop_share": model["stop_share"], "target_share": model["target_share"],
         "model_trained_through": model["trained_through"],
         "stocks": stocks,
@@ -146,8 +151,8 @@ def main():
 
     forecasts = daytrading.forecast(daytrading.features(prices, reports), model)
     listed = daytrading.todays_list(forecasts, universe, model)
-    if len(listed) < config.DAYTRADING_LIST_SIZE:
-        raise SystemExit(f"Only {len(listed)} stocks could be forecast.")
+    if listed["rank"].notna().sum() < config.DAYTRADING_LIST_SIZE:
+        raise SystemExit(f"Only {int(listed['rank'].notna().sum())} stocks could be forecast.")
     feed = daytrading.csv_table(listed, now.strftime("%Y-%m-%dT%H:%M:%S%z"))
     path = os.path.join(args.feed_dir, "todaysstocks.csv")
     feed.to_csv(path, index=False)
@@ -162,7 +167,8 @@ def main():
         json.dump(page_data(forecasts, listed, model, now, log), f, separators=(",", ":"))
 
     top = feed.iloc[0]
-    print(f"Wrote the list for {for_date:%a %Y-%m-%d} from prices through {last:%Y-%m-%d}: {len(feed)} stocks, "
+    print(f"Wrote the lists for {for_date:%a %Y-%m-%d} from prices through {last:%Y-%m-%d}: {int(feed['rank'].notna().sum())} movers and "
+          f"{int(feed['in_play_rank'].notna().sum())} in play ({len(feed)} stocks), "
           f"top {top['symbol']} {top['confidence']}% for a {top['expected_range_pct']}% range; "
           f"{int((feed['earnings_day'] == 'yes').sum())} report today.")
     done = daytrading.record(log)

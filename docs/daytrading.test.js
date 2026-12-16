@@ -42,7 +42,8 @@ assert.strictEqual(dt.dtDollars(3317), "$3.3 billion")
 
 test("the headline names the day, the prices it came from and the kind of day it looks like", () => {
 const line = text(dt.dtHeadlineHtml(page(), "2026-12-15"))
-assert.match(line, /The 2 stocks most likely to move at least 3% between their low and high on Tue, Dec 15/)
+assert.match(line, /For Tue, Dec 15 ?, from prices through Mon, Dec 14's close: the 2 stocks most likely to move at least 3% between their low and high\./)
+assert.match(text(dt.dtHeadlineHtml(page({movers_count: 2, in_play_count: 3}), "2026-12-15")), /the 2 stocks most likely to move at least 3% between their low and high, and the 3 in play: expected to move furthest beyond their own last month\./)
 assert.match(line, /from prices through Mon, Dec 14's close/)
 assert.match(line, /expected to move 2\.6% \(its usual is 2\.7%\): about a normal day/)
 assert.match(line, /175 of 503 have a better-than-even chance/)
@@ -145,4 +146,27 @@ assert.match(words, /70-80% \(average 75%\) 31,000 75%/)
 assert.match(words, /51-100 \(off the list\) 49% 49% 3\.40%/)
 assert.match(words, /2019 55% 53% 3\.62% 2\.04%/)
 assert.strictEqual(dt.dtBacktestHtml(null), "")
+})
+
+test("the two lists: movers by their chance, in play by how far beyond their own last month", () => {
+const data = page({stocks: [
+stock({rank: 1, in_play_rank: null, symbol: "AAA", confidence: 99, vs_month: 1.0}),
+stock({rank: 2, in_play_rank: 2, symbol: "BBB", confidence: 90, vs_month: 1.2}),
+stock({rank: null, in_play_rank: 1, symbol: "CCC", confidence: 70, vs_month: 1.5, month: 2.6}),
+], movers_count: 2, in_play_count: 2})
+assert.deepStrictEqual(dt.dtViewStocks(data, "movers").map(s => s.symbol), ["AAA", "BBB"])
+assert.deepStrictEqual(dt.dtViewStocks(data, "in_play").map(s => s.symbol), ["CCC", "BBB"])
+const movers = text(dt.dtListHtml(data))
+assert.match(movers, /Stock Chance of a 3%\+ day Expected range Against its usual/)
+assert.match(movers, /2 BBB Triple A &amp; Sons · In play Chance/)
+assert.doesNotMatch(movers, /CCC/)
+const inPlay = text(dt.dtListHtml(data, {view: "in_play"}))
+assert.match(inPlay, /Stock Against its last month Expected range Chance of a 3%\+ day/)
+assert.match(inPlay, /1 CCC Triple A &amp; Sons Against its last month 1\.5x Expected range 5\.2%.* Chance of a 3% day 70%/)
+assert.match(inPlay, /2 BBB Triple A &amp; Sons · Also a mover/)
+assert.doesNotMatch(inPlay, /AAA/)
+assert.match(text(dt.dtViewNoteHtml(data, "in_play")), /breakout set-ups/)
+assert.match(text(dt.dtViewNoteHtml(data, "movers")), /pullback set-ups/)
+assert.match(text(dt.dtListHtml(page({stocks: [stock()]}), {view: "in_play"})), /No stock is in play today/)
+assert.match(text(dt.dtStockBodyHtml(data, data.stocks[2], {width: 700})), /averaged 2\.6% a day over the last month/)
 })
