@@ -23,6 +23,18 @@ on:
         description: "Replay the bars already on the branch without fetching"
         type: boolean
         default: false
+      skip_analyze:
+        description: "Only fetch (for an extra sample whose bars are replayed elsewhere)"
+        type: boolean
+        default: false
+      sample:
+        description: "The stock-days to fetch"
+        required: false
+        default: "data/backtest/intraday_sample.csv"
+      bars_dir:
+        description: "Where to write the bars"
+        required: false
+        default: "data/raw/stocks/bars5"
 
 concurrency:
   group: intraday-backtest
@@ -63,12 +75,13 @@ jobs:
           ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
         run: |
           if [ -n "${{ inputs.years }}" ]; then
-            python scripts/backtest_intraday.py --fetch --feed "${{ inputs.feed }}" --years "${{ inputs.years }}"
+            python scripts/backtest_intraday.py --fetch --feed "${{ inputs.feed }}" --years "${{ inputs.years }}" --sample "${{ inputs.sample }}" --bars-dir "${{ inputs.bars_dir }}"
           else
-            python scripts/backtest_intraday.py --fetch --feed "${{ inputs.feed }}"
+            python scripts/backtest_intraday.py --fetch --feed "${{ inputs.feed }}" --sample "${{ inputs.sample }}" --bars-dir "${{ inputs.bars_dir }}"
           fi
 
       - name: Replay the strategies
+        if: ${{ !inputs.skip_analyze }}
         run: |
           python scripts/backtest_intraday.py --analyze
 
@@ -76,7 +89,8 @@ jobs:
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
-          git add -f data/raw/stocks/bars5 data/backtest/intraday_strategies.json
+          git add -f "${{ inputs.bars_dir }}"
+          [ -e data/backtest/intraday_strategies.json ] && git add -f data/backtest/intraday_strategies.json
           git commit -m "Intraday strategy test (research data, not for main)" || echo "No changes"
 
           branch=$(git rev-parse --abbrev-ref HEAD)
