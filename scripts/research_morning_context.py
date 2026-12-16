@@ -6,9 +6,11 @@ whole) so that scripts/backtest_morning_context.py can test whether a
 morning refresh of the list would pick better stocks.
 
 From Alpaca (keys in ALPACA_API_KEY_ID / ALPACA_API_SECRET_KEY):
-  - hourly bars from 3 PM the day before to 9:30 (split-adjusted): the
-    last regular-session hour gives the close; after-hours and premarket
-    give the overnight move, its range and its volume.
+  - hourly bars from 3 PM the day before to 9:00, and one 15-minute bar
+    for 9:00-9:15 (split-adjusted; an hourly bar starting at 9:00 would
+    run past the 9:30 open): the last regular-session hour gives the
+    close; after-hours and premarket give the overnight move, its range
+    and its volume, all known by 9:15.
   - news (Benzinga, through Alpaca) published from 4 PM the day before to
     9:15, with the stocks each story is tagged with and its headline.
 
@@ -55,15 +57,21 @@ def _clients():
 def overnight_bars(client, symbols, previous, day):
     from alpaca.data.enums import Adjustment, DataFeed
     from alpaca.data.requests import StockBarsRequest
-    from alpaca.data.timeframe import TimeFrame
+    from alpaca.data.timeframe import TimeFrame, TimeFrameUnit
 
-    start = pd.Timestamp(f"{previous} 15:00", tz=intraday.NEW_YORK).to_pydatetime()
-    end = pd.Timestamp(f"{day} 09:30", tz=intraday.NEW_YORK).to_pydatetime()
-    frame = client.get_stock_bars(StockBarsRequest(symbol_or_symbols=list(symbols), start=start, end=end, timeframe=TimeFrame.Hour,
-                                                   adjustment=Adjustment.SPLIT, feed=DataFeed.SIP)).df
-    if frame is None or len(frame) == 0:
+    def fetch(start, end, timeframe):
+        frame = client.get_stock_bars(StockBarsRequest(symbol_or_symbols=list(symbols), start=pd.Timestamp(start, tz=intraday.NEW_YORK).to_pydatetime(),
+                                                       end=pd.Timestamp(end, tz=intraday.NEW_YORK).to_pydatetime(), timeframe=timeframe,
+                                                       adjustment=Adjustment.SPLIT, feed=DataFeed.SIP)).df
+        return frame.reset_index() if frame is not None and len(frame) else pd.DataFrame()
+
+    # Bars are labeled by their start: the last hourly bar wanted starts at
+    # 8:00, the last quarter-hour bar at 9:00.
+    parts = [fetch(f"{previous} 15:00", f"{day} 08:59:59", TimeFrame.Hour), fetch(f"{day} 09:00", f"{day} 09:14:59", TimeFrame(15, TimeFrameUnit.Minute))]
+    parts = [p for p in parts if len(p)]
+    if not parts:
         return pd.DataFrame()
-    frame = frame.reset_index()
+    frame = pd.concat(parts, ignore_index=True)
     stamp = pd.to_datetime(frame["timestamp"], utc=True).dt.tz_convert(intraday.NEW_YORK)
     frame["date"] = str(day)
     frame["hour"] = stamp.dt.strftime("%m-%d %H:%M")
