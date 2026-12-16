@@ -1,13 +1,17 @@
 name: Day trading daily update
 
 on:
-  # Every weekday morning, twice, well before the 9:30 AM New York open in
-  # both winter and summer: 10:17 UTC (5:17 AM Eastern in winter, 6:17 in
-  # summer) and again 12:23 UTC (7:23 / 8:23) in case the first run is
-  # skipped or Yahoo was not answering. The second run changes nothing
-  # but the file's timestamp when the first worked. Off the top of the
-  # hour to avoid peak scheduled-workflow load.
+  # Every weekday evening once the day's final prices are in - 23:37 UTC
+  # is 6:37 PM Eastern in winter and 7:37 in summer - so the next
+  # session's list is ready the night before; then twice in the morning,
+  # well before the 9:30 AM open, in case GitHub skipped a run (it does:
+  # neither morning run fired on Tue 2026-12-15, the first day): 10:17
+  # UTC (5:17 AM Eastern in winter, 6:17 in summer) and 12:23 UTC. A
+  # later run for the same session replaces its list with the same one
+  # when nothing has changed. Off the top of the hour to avoid peak
+  # scheduled-workflow load.
   schedule:
+    - cron: "37 23 * * 1-5"
     - cron: "17 10 * * 1-5"
     - cron: "23 12 * * 1-5"
   workflow_dispatch:
