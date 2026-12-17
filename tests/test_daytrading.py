@@ -299,12 +299,22 @@ def test_the_daily_build_writes_the_feed_the_page_data_and_the_log(tmp_path, mon
     assert len(page["stocks"][0]["history"]) == 90 and page["stocks"][0]["history"][-1][0] == "2026-12-11"
     assert page["record"] == {"picks": 0, "days": 0} and len(page["market"]) > 100
     assert len(pd.read_csv(tmp_path / "log" / "log.csv")) == config.DAYTRADING_LIST_SIZE
-    # Started mid-session on the 14th with that day's half-made bar in hand: the bar is set aside.
+    # A scheduled run starting late, mid-session on the 14th, leaves the list published before the open alone.
+    feed_file = tmp_path / "feed" / "todaysstocks.csv"
+    before = feed_file.read_text()
     extra = prices[prices["date"] == prices["date"].max()].assign(date=pd.Timestamp("2026-12-14"))
     stock_data.save(pd.concat([prices, extra]), raw / "history.parquet")
     monkeypatch.setattr("sys.argv", args + ["--now", "2026-12-14 11:00"])
     build.main()
-    assert set(pd.read_csv(tmp_path / "feed" / "todaysstocks.csv")["for_date"]) == {"2026-12-14"}
+    assert feed_file.read_text() == before
+    # With no list yet for the day it still builds one, setting aside the half-made bar in hand.
+    feed_file.unlink()
+    build.main()
+    assert set(pd.read_csv(feed_file)["for_date"]) == {"2026-12-14"}
+    # Before the open, a later run may still replace the morning's list.
+    monkeypatch.setattr("sys.argv", args + ["--now", "2026-12-14 09:10"])
+    build.main()
+    assert pd.read_csv(feed_file)["generated_at"].iloc[0].startswith("2026-12-14T09:10")
     # Started after the close but before the day's final prices are in: nothing is written.
     monkeypatch.setattr("sys.argv", args + ["--now", "2026-12-14 17:10"])
     with pytest.raises(SystemExit, match="session is over"):

@@ -142,6 +142,14 @@ def main():
     # prices are in.
     if for_date == today and now.hour >= 16:
         raise SystemExit(f"Today's session is over and its final prices are not all in until about 6 PM New York time. Run again then for {daytrading.sessions_after(today, 1)[0]:%Y-%m-%d}'s list.")
+    # GitHub starts scheduled runs hours late at times. Once the session is
+    # under way, a list already published for it stays as it is: a program
+    # may be trading from it, and the log grades the list read before the open.
+    published = os.path.join(args.feed_dir, "todaysstocks.csv")
+    if for_date == today and now.hour * 60 + now.minute >= 9 * 60 + 30 and os.path.exists(published):
+        if set(pd.read_csv(published, usecols=["for_date"])["for_date"].astype(str)) == {f"{today:%Y-%m-%d}"}:
+            print(f"The list for {today:%Y-%m-%d} was published before the open; the session has started, so it is left as it is.")
+            return
 
     reports_path = os.path.join(args.raw_dir, "earnings.csv")
     reports = pd.read_csv(reports_path) if os.path.exists(reports_path) else None
