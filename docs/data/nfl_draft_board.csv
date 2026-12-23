@@ -7,37 +7,37 @@ consensus_rank,rank,CNG,player_name,College,Pos,Ht,Wt,Cls,TRK,source_url,consens
 6,6,--,Dylan Stewart,South Carolina,EDGE,"6'5""",245,JR,UC,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,6.0,1,{'DraftTek': 6.0}
 7,7,--,Chris Cole,Georgia,OLB,"6'3""",235,JR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,7.0,1,{'DraftTek': 7.0}
 8,8,--,Jordan Seaton,LSU,OT,"6'5""",330,JR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,8.0,1,{'DraftTek': 8.0}
-9,9,--,Ashton Hampton,Clemson,CB,"6'1""",200,JR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,9.0,1,{'DraftTek': 9.0}
+9,9,--,Ashton Hampton,Clemson,CB,"6'1""",200,JR,UC,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,9.0,1,{'DraftTek': 9.0}
 10,10,--,Xavier Gilliam,Tennessee,DL3T,"6'2""",305,RSO,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,10.0,1,{'DraftTek': 10.0}
-11,11,▲ +10,Austin Simmons,Missouri,QB,"6'4""",215,RJR,UC,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,11.0,1,{'DraftTek': 11.0}
+11,11,--,Austin Simmons,Missouri,QB,"6'4""",215,RJR,UC,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,11.0,1,{'DraftTek': 11.0}
 12,12,--,Jadan Baugh,Florida,RB,"6'1""",230,JR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,12.0,1,{'DraftTek': 12.0}
 13,13,--,Will Echoles,Ole Miss,DL3T,"6'3""",310,JR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,13.0,1,{'DraftTek': 13.0}
 14,14,--,C.J. Carr,Notre Dame,QB,"6'2""",210,RSO,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,14.0,1,{'DraftTek': 14.0}
 15,15,--,Ellis Robinson IV,Georgia,CB,"6'0""",180,RSO,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,15.0,1,{'DraftTek': 15.0}
 16,16,--,Boubacar Traore,Notre Dame,EDGE,"6'4""",250,RJR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,16.0,1,{'DraftTek': 16.0}
 17,17,--,Trevor Lauck,Iowa,OT,"6'5""",310,RJR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,17.0,1,{'DraftTek': 17.0}
-18,18,--,Darian Mensah,Miami (FL),QB,"6'3""",205,RJR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,18.0,1,{'DraftTek': 18.0}
-19,19,--,A.J. Holmes Jr.,Texas Tech,DL3T,"6'2""",300,RSR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,19.0,1,{'DraftTek': 19.0}
-20,20,--,K.J. Bolden,Georgia,S,"6'0""",185,JR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,20.0,1,{'DraftTek': 20.0}
-21,21,--,Kade Pieper,Iowa,OG,"6'3""",300,RJR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,21.0,1,{'DraftTek': 21.0}
-22,22,--,Greg Johnson,Minnesota,OC,"6'5""",325,SR,UC,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,22.0,1,{'DraftTek': 22.0}
-23,23,--,Nick Marsh,Indiana,WR,"6'3""",203,JR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,23.0,1,{'DraftTek': 23.0}
-24,24,--,Trey'Dez Green,LSU,TE,"6'6""",240,JR,UC,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,24.0,1,{'DraftTek': 24.0}
-25,25,--,Kyngstonn Viliamu-Asa,Notre Dame,ILB,"6'3""",230,JR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,25.0,1,{'DraftTek': 25.0}
-26,26,--,Kelley Jones,Mississippi State,CB,"6'4""",205,RJR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,26.0,1,{'DraftTek': 26.0}
-27,27,--,Reed Harris,Arizona State,WR,"6'4""",217,RJR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,27.0,1,{'DraftTek': 27.0}
-28,28,--,Trevor Goosby,Texas,OT,"6'7""",312,RJR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,28.0,1,{'DraftTek': 28.0}
-29,29,--,Yhonzae Pierre,Alabama,EDGE,"6'3""",248,RJR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,29.0,1,{'DraftTek': 29.0}
+18,18,--,A.J. Holmes Jr.,Texas Tech,DL3T,"6'2""",300,RSR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,18.0,1,{'DraftTek': 18.0}
+19,19,--,K.J. Bolden,Georgia,S,"6'0""",185,JR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,19.0,1,{'DraftTek': 19.0}
+20,20,--,Kade Pieper,Iowa,OG,"6'3""",300,RJR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,20.0,1,{'DraftTek': 20.0}
+21,21,--,Greg Johnson,Minnesota,OC,"6'5""",325,SR,UC,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,21.0,1,{'DraftTek': 21.0}
+22,22,▼ -4,Darian Mensah,Miami (FL),QB,"6'3""",205,RJR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,22.0,1,{'DraftTek': 22.0}
+23,23,--,Trey'Dez Green,LSU,TE,"6'6""",240,JR,UC,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,23.0,1,{'DraftTek': 23.0}
+24,24,--,Kyngstonn Viliamu-Asa,Notre Dame,ILB,"6'3""",230,JR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,24.0,1,{'DraftTek': 24.0}
+25,25,--,Kelley Jones,Mississippi State,CB,"6'4""",205,RJR,UC,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,25.0,1,{'DraftTek': 25.0}
+26,26,--,Reed Harris,Arizona State,WR,"6'4""",217,RJR,UC,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,26.0,1,{'DraftTek': 26.0}
+27,27,--,Trevor Goosby,Texas,OT,"6'7""",312,RJR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,27.0,1,{'DraftTek': 27.0}
+28,28,--,Yhonzae Pierre,Alabama,EDGE,"6'3""",248,RJR,UC,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,28.0,1,{'DraftTek': 28.0}
+29,29,▲ +10,Trinidad Chambliss,Ole Miss,QB,"6'0""",200,RSR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,29.0,1,{'DraftTek': 29.0}
 30,30,--,Jelani McDonald,Texas,S,"6'2""",199,SR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,30.0,1,{'DraftTek': 30.0}
 31,31,--,Zereoue Williams,Utah,OT,"6'8""",305,RSR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,31.0,1,{'DraftTek': 31.0}
 32,32,--,Lance Heard,Kentucky,OT,"6'5""",330,SR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,32.0,1,{'DraftTek': 32.0}
-33,33,--,Jamari Johnson,Oregon,TE,"6'5""",257,RJR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,33.0,1,{'DraftTek': 33.0}
-34,34,--,Cayden Green,Missouri,OT,"6'5""",324,SR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,34.0,1,{'DraftTek': 34.0}
-35,35,--,Will Heldt,Clemson,EDGE,"6'5""",260,SR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,35.0,1,{'DraftTek': 35.0}
-36,36,--,Devan Thompkins,Alabama,DL3T,"6'5""",300,RSR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,36.0,1,{'DraftTek': 36.0}
-37,37,--,David Stone,Oklahoma,DL3T,"6'3""",310,JR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,37.0,1,{'DraftTek': 37.0}
-38,38,--,Ty Benefield,LSU,S,"6'2""",204,SR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,38.0,1,{'DraftTek': 38.0}
-39,39,--,Trinidad Chambliss,Ole Miss,QB,"6'0""",200,RSR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,39.0,1,{'DraftTek': 39.0}
+33,33,▼ -10,Nick Marsh,Indiana,WR,"6'3""",203,JR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,33.0,1,{'DraftTek': 33.0}
+34,34,--,Jamari Johnson,Oregon,TE,"6'5""",257,RJR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,34.0,1,{'DraftTek': 34.0}
+35,35,--,Cayden Green,Missouri,OT,"6'5""",324,SR,UC,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,35.0,1,{'DraftTek': 35.0}
+36,36,--,Will Heldt,Clemson,EDGE,"6'5""",260,SR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,36.0,1,{'DraftTek': 36.0}
+37,37,--,Devan Thompkins,Alabama,DL3T,"6'5""",300,RSR,SR,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,37.0,1,{'DraftTek': 37.0}
+38,38,--,David Stone,Oklahoma,DL3T,"6'3""",310,JR,UC,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,38.0,1,{'DraftTek': 38.0}
+39,39,--,Ty Benefield,LSU,S,"6'2""",204,SR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,39.0,1,{'DraftTek': 39.0}
 40,40,--,Cam Coleman,Texas,WR,"6'3""",201,JR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,40.0,1,{'DraftTek': 40.0}
 41,41,--,A'Mauri Washington,Oregon,DL1T,"6'3""",330,SR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,41.0,1,{'DraftTek': 41.0}
 42,42,--,Tae Johnson,Notre Dame,S,"6'2""",195,RSO,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,42.0,1,{'DraftTek': 42.0}
@@ -63,16 +63,16 @@ consensus_rank,rank,CNG,player_name,College,Pos,Ht,Wt,Cls,TRK,source_url,consens
 62,62,--,Rasheem Biles,Texas,OLB,"6'1""",220,SR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,62.0,1,{'DraftTek': 62.0}
 63,63,--,Deuce Alexander,Ole Miss,WR,"6'0""",180,RJR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,63.0,1,{'DraftTek': 63.0}
 64,64,--,Justin Scott,Miami (FL),DL3T,"6'3""",304,JR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,64.0,1,{'DraftTek': 64.0}
-65,65,--,Fred Johnson,South Carolina,ILB,"6'3""",241,RSO,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,65.0,1,{'DraftTek': 65.0}
-66,66,--,Jaylen McClain,Ohio State,S,"6'0""",201,JR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,66.0,1,{'DraftTek': 66.0}
+65,65,--,Fred Johnson,South Carolina,ILB,"6'3""",241,RSO,UC,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,65.0,1,{'DraftTek': 65.0}
+66,66,--,Jaylen McClain,Ohio State,S,"6'0""",201,JR,UC,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,66.0,1,{'DraftTek': 66.0}
 67,67,--,Jyaire Hill,Michigan,CB,"6'2""",190,RJR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,67.0,1,{'DraftTek': 67.0}
-68,68,--,Sebastian Cheeks,Wisconsin,EDGE,"6'3""",243,SR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,68.0,1,{'DraftTek': 68.0}
+68,68,--,Sebastian Cheeks,Wisconsin,EDGE,"6'3""",243,SR,SR,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,68.0,1,{'DraftTek': 68.0}
 69,69,--,Melvin Siani,Texas,OT,"6'6""",313,RJR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,69.0,1,{'DraftTek': 69.0}
 70,70,--,Tavion Gadson,Kentucky,DL3T,"6'5""",298,RJR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,70.0,1,{'DraftTek': 70.0}
 71,71,--,Bear Alexander,Oregon,DL3T,"6'3""",302,RSR,SR,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,71.0,1,{'DraftTek': 71.0}
 72,72,--,Samuel Omosigho,UCLA,ILB,"6'1""",235,SR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,72.0,1,{'DraftTek': 72.0}
 73,73,--,Ryan Coleman-Williams,Alabama,WR,"6'0""",178,JR,UC,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,73.0,1,{'DraftTek': 73.0}
-74,74,--,Jayden Maiava,USC,QB,"6'4""",230,RSR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,74.0,1,{'DraftTek': 74.0}
+74,74,--,Jayden Maiava,USC,QB,"6'4""",230,RSR,SR,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,74.0,1,{'DraftTek': 74.0}
 75,75,--,Zabien Brown,Alabama,CB,"6'0""",192,JR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,75.0,1,{'DraftTek': 75.0}
 76,76,--,Teitum Tuioti,Oregon,EDGE,"6'2""",263,SR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,76.0,1,{'DraftTek': 76.0}
 77,77,--,Wayshawn Parker,Utah,RB,"5'10""",205,JR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,77.0,1,{'DraftTek': 77.0}
@@ -90,7 +90,7 @@ consensus_rank,rank,CNG,player_name,College,Pos,Ht,Wt,Cls,TRK,source_url,consens
 89,89,--,Jalen Mayo,Houston,CB,"6'2""",190,RSR,SR,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,89.0,1,{'DraftTek': 89.0}
 90,90,--,Bray Hubbard,Alabama,S,"6'2""",213,SR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,90.0,1,{'DraftTek': 90.0}
 91,91,--,Junior Sherrill,Vanderbilt,WR,"5'11""",203,SR,UC,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,91.0,1,{'DraftTek': 91.0}
-92,92,--,Vicari Swain,South Carolina,CB,"6'0""",193,RJR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,92.0,1,{'DraftTek': 92.0}
+92,92,--,Vicari Swain,South Carolina,CB,"6'0""",193,RJR,UC,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,92.0,1,{'DraftTek': 92.0}
 93,93,--,Jordan Hall,Georgia,DL1T,"6'3""",320,SR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,93.0,1,{'DraftTek': 93.0}
 94,94,--,Isaac Brown,Louisville,RB,"5'9""",190,JR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,94.0,1,{'DraftTek': 94.0}
 95,95,--,Suntarine Perkins,Ole Miss,OLB,"6'1""",220,SR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,95.0,1,{'DraftTek': 95.0}
@@ -106,11 +106,11 @@ consensus_rank,rank,CNG,player_name,College,Pos,Ht,Wt,Cls,TRK,source_url,consens
 105,105,--,Koron Hayward,TCU,EDGE,"6'5""",245,SR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,105.0,1,{'DraftTek': 105.0}
 106,106,--,Mateen Ibirogba,Texas Tech,DL3T,"6'3""",296,RSR,SR,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,106.0,1,{'DraftTek': 106.0}
 107,107,--,Koi Perich,Oregon,S,"6'1""",200,JR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,107.0,1,{'DraftTek': 107.0}
-108,108,--,Jayden Jackson,Oklahoma,DL1T,"6'2""",322,JR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,108.0,1,{'DraftTek': 108.0}
-109,109,--,T.J. Dottery,LSU,ILB,"6'2""",232,SR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,109.0,1,{'DraftTek': 109.0}
+108,108,▲ +25,Marquise Lightfoot,Miami (FL),EDGE,"6'5""",235,JR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,108.0,1,{'DraftTek': 108.0}
+109,109,--,T.J. Dottery,LSU,ILB,"6'2""",232,SR,SR,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,109.0,1,{'DraftTek': 109.0}
 110,110,--,Brice Pollock,Texas Tech,CB,"6'0""",195,SR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,110.0,1,{'DraftTek': 110.0}
 111,111,--,Mario Craver,Texas A&M,WRS,"5'9""",165,JR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,111.0,1,{'DraftTek': 111.0}
-112,112,--,P.J. Williams,SMU,OT,"6'5""",313,RSR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,112.0,1,{'DraftTek': 112.0}
+112,112,--,P.J. Williams,SMU,OT,"6'5""",313,RSR,SH,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,112.0,1,{'DraftTek': 112.0}
 113,113,--,C.J. Heard,Vanderbilt,S,"5'11""",210,JR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,113.0,1,{'DraftTek': 113.0}
 114,114,--,L.J. Martin,BYU,RB,"6'2""",220,SR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,114.0,1,{'DraftTek': 114.0}
 115,115,--,Evan Tengesdahl,Cincinnati,OG,"6'3""",320,RJR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,115.0,1,{'DraftTek': 115.0}
@@ -131,20 +131,20 @@ consensus_rank,rank,CNG,player_name,College,Pos,Ht,Wt,Cls,TRK,source_url,consens
 130,130,--,Brendan Sorsby,Transfer,QB,"6'3""",235,RSR,SR,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,130.0,1,{'DraftTek': 130.0}
 131,131,--,Iapani Laloulu,Oregon,OC,"6'2""",329,SR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,131.0,1,{'DraftTek': 131.0}
 132,132,--,Luke Talich,Notre Dame,S,"6'3""",222,SR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,132.0,1,{'DraftTek': 132.0}
-133,133,--,Marquise Lightfoot,Miami (FL),EDGE,"6'5""",235,JR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,133.0,1,{'DraftTek': 133.0}
-134,134,--,D.J. McKinney,Notre Dame,CB,"6'2""",180,RSR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,134.0,1,{'DraftTek': 134.0}
-135,135,--,Howard Sampson,Texas Tech,OT,"6'8""",340,RSR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,135.0,1,{'DraftTek': 135.0}
-136,136,--,Mike Matthews,Tennessee,WR,"6'1""",200,JR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,136.0,1,{'DraftTek': 136.0}
-137,137,--,Tawfiq Thomas,Georgia Tech,DL3T,"6'4""",315,SR,SR,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,137.0,1,{'DraftTek': 137.0}
-138,138,--,Raylen Wilson,Georgia,ILB,"6'1""",235,SR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,138.0,1,{'DraftTek': 138.0}
-139,139,--,Jabari Mack,Louisville,CB,"6'1""",185,SR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,139.0,1,{'DraftTek': 139.0}
-140,140,--,Corey Myrick,Clemson,S,"6'2""",200,JR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,140.0,1,{'DraftTek': 140.0}
-141,141,--,Dylan Riley,Boise State,RB,"5'10""",192,JR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,141.0,1,{'DraftTek': 141.0}
-142,142,--,Isaiah Sategna III,Oklahoma,WRS,"5'10""",182,RSR,SR,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,142.0,1,{'DraftTek': 142.0}
-143,143,--,Whit Weeks,LSU,ILB,"6'2""",225,SR,UC,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,143.0,1,{'DraftTek': 143.0}
-144,144,--,Peyton Bowen,Oklahoma,S,"6'0""",201,SR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,144.0,1,{'DraftTek': 144.0}
-145,145,--,Gunner Stockton,Georgia,QB,"6'1""",215,RSR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,145.0,1,{'DraftTek': 145.0}
-146,146,--,Justice Haynes,Georgia Tech,RB,"5'10""",210,SR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,146.0,1,{'DraftTek': 146.0}
-147,147,--,Elliot Washington II,Clemson,CB,"5'11""",200,SR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,147.0,1,{'DraftTek': 147.0}
-148,148,--,Benjamin Brahmer,Penn State,TE,"6'6""",255,SR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,148.0,1,{'DraftTek': 148.0}
-149,150,--,Jermaine Mathews Jr.,Ohio State,CB,"5'11""",190,SR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,150.0,1,{'DraftTek': 150.0}
+133,133,--,D.J. McKinney,Notre Dame,CB,"6'2""",180,RSR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,133.0,1,{'DraftTek': 133.0}
+134,134,--,Howard Sampson,Texas Tech,OT,"6'8""",340,RSR,SR,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,134.0,1,{'DraftTek': 134.0}
+135,135,--,Mike Matthews,Tennessee,WR,"6'1""",200,JR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,135.0,1,{'DraftTek': 135.0}
+136,136,--,Tawfiq Thomas,Georgia Tech,DL3T,"6'4""",315,SR,SR,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,136.0,1,{'DraftTek': 136.0}
+137,137,--,Raylen Wilson,Georgia,ILB,"6'1""",235,SR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,137.0,1,{'DraftTek': 137.0}
+138,138,--,Jabari Mack,Louisville,CB,"6'1""",185,SR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,138.0,1,{'DraftTek': 138.0}
+139,139,--,Dylan Riley,Boise State,RB,"5'10""",192,JR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,139.0,1,{'DraftTek': 139.0}
+140,140,--,Isaiah Sategna III,Oklahoma,WRS,"5'10""",182,RSR,SR,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,140.0,1,{'DraftTek': 140.0}
+141,141,--,Whit Weeks,LSU,ILB,"6'2""",225,SR,UC,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,141.0,1,{'DraftTek': 141.0}
+142,142,--,Peyton Bowen,Oklahoma,S,"6'0""",201,SR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,142.0,1,{'DraftTek': 142.0}
+143,143,--,Gunner Stockton,Georgia,QB,"6'1""",215,RSR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,143.0,1,{'DraftTek': 143.0}
+144,144,--,Justice Haynes,Georgia Tech,RB,"5'10""",210,SR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,144.0,1,{'DraftTek': 144.0}
+145,145,--,Elliot Washington II,Clemson,CB,"5'11""",200,SR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,145.0,1,{'DraftTek': 145.0}
+146,146,--,Benjamin Brahmer,Penn State,TE,"6'6""",255,SR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,146.0,1,{'DraftTek': 146.0}
+147,148,--,Jermaine Mathews Jr.,Ohio State,CB,"5'11""",190,SR,UC,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,148.0,1,{'DraftTek': 148.0}
+148,149,--,Anto Saka,Texas A&M,EDGE,"6'3""",255,RSR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,149.0,1,{'DraftTek': 149.0}
+149,150,--,Jett Jefferson,Mississippi State,CB,"6'1""",200,JR,,https://www.drafttek.com/2027-NFL-Draft-Big-Board/Top-NFL-Draft-Prospects-2027-Page-1.asp,150.0,1,{'DraftTek': 150.0}
