@@ -1874,3 +1874,14 @@ date,season,game_id,home_id,away_id,home_team,away_team,neutral,home_win_probabi
 2026-12-23,2027,401921738,9,70,Arizona State,Idaho,False,0.9024,14.5,81.8,67.3,v1,72.0,60.0
 2026-12-23,2027,401928827,2523,195,Robert Morris,Ohio,False,0.3563,-4.1,71.7,75.9,v1,74.0,92.0
 2026-12-23,2027,401929173,68,167,Boise State,New Mexico,True,0.5188,0.5,84.3,83.8,v1,61.0,73.0
+2026-12-28,2027,401906799,344,2097,Mississippi State,Campbell,False,0.8897,13.7,83.8,70.1,v1,,
+2026-12-28,2027,401906814,201,2433,Oklahoma,UL Monroe,False,0.981,23.2,85.2,62.0,v1,,
+2026-12-28,2027,401909749,12,2916,Arizona,Incarnate Word,False,0.9996,37.5,95.3,57.8,v1,,
+2026-12-28,2027,401911388,295,2127,Old Dominion,Charleston Southern,False,0.8395,11.1,77.8,66.7,v1,,
+2026-12-28,2027,401911400,96,2241,Kentucky,Gardner-Webb,False,0.9976,31.5,89.1,57.5,v1,,
+2026-12-28,2027,401917946,2110,56,Central Arkansas,Stetson,False,0.9109,15.1,85.8,70.7,v1,,
+2026-12-28,2027,401921041,145,2296,Ole Miss,Jackson State,False,0.9988,34.1,88.1,54.0,v1,,
+2026-12-28,2027,401921138,2641,2400,Texas Tech,Mississippi Valley State,False,0.9993,35.9,82.4,46.5,v1,,
+2026-12-28,2027,401921814,99,265,LSU,Washington State,False,0.9658,20.4,88.6,68.2,v1,,
+2026-12-28,2027,401922258,2627,2697,Tarleton State,West Florida,False,0.7382,7.1,77.6,70.5,v1,,
+2026-12-28,2027,401924726,264,172,Washington,Cornell,False,0.8242,10.4,86.0,75.6,v1,,
