@@ -1874,17 +1874,17 @@ date,season,game_id,home_id,away_id,home_team,away_team,neutral,home_win_probabi
 2026-12-23,2027,401921738,9,70,Arizona State,Idaho,False,0.9024,14.5,81.8,67.3,v1,72.0,60.0
 2026-12-23,2027,401928827,2523,195,Robert Morris,Ohio,False,0.3563,-4.1,71.7,75.9,v1,74.0,92.0
 2026-12-23,2027,401929173,68,167,Boise State,New Mexico,True,0.5188,0.5,84.3,83.8,v1,61.0,73.0
-2026-12-28,2027,401906799,344,2097,Mississippi State,Campbell,False,0.8897,13.7,83.8,70.1,v1,,
-2026-12-28,2027,401906814,201,2433,Oklahoma,UL Monroe,False,0.981,23.2,85.2,62.0,v1,,
-2026-12-28,2027,401909749,12,2916,Arizona,Incarnate Word,False,0.9996,37.5,95.3,57.8,v1,,
-2026-12-28,2027,401911388,295,2127,Old Dominion,Charleston Southern,False,0.8395,11.1,77.8,66.7,v1,,
-2026-12-28,2027,401911400,96,2241,Kentucky,Gardner-Webb,False,0.9976,31.5,89.1,57.5,v1,,
-2026-12-28,2027,401917946,2110,56,Central Arkansas,Stetson,False,0.9109,15.1,85.8,70.7,v1,,
-2026-12-28,2027,401921041,145,2296,Ole Miss,Jackson State,False,0.9988,34.1,88.1,54.0,v1,,
-2026-12-28,2027,401921138,2641,2400,Texas Tech,Mississippi Valley State,False,0.9993,35.9,82.4,46.5,v1,,
-2026-12-28,2027,401921814,99,265,LSU,Washington State,False,0.9658,20.4,88.6,68.2,v1,,
-2026-12-28,2027,401922258,2627,2697,Tarleton State,West Florida,False,0.7382,7.1,77.6,70.5,v1,,
-2026-12-28,2027,401924726,264,172,Washington,Cornell,False,0.8242,10.4,86.0,75.6,v1,,
+2026-12-28,2027,401906799,344,2097,Mississippi State,Campbell,False,0.8897,13.7,83.8,70.1,v1,89.0,67.0
+2026-12-28,2027,401906814,201,2433,Oklahoma,UL Monroe,False,0.981,23.2,85.2,62.0,v1,69.0,60.0
+2026-12-28,2027,401909749,12,2916,Arizona,Incarnate Word,False,0.9996,37.5,95.3,57.8,v1,91.0,61.0
+2026-12-28,2027,401911388,295,2127,Old Dominion,Charleston Southern,False,0.8395,11.1,77.8,66.7,v1,84.0,83.0
+2026-12-28,2027,401911400,96,2241,Kentucky,Gardner-Webb,False,0.9976,31.5,89.1,57.5,v1,73.0,60.0
+2026-12-28,2027,401917946,2110,56,Central Arkansas,Stetson,False,0.9109,15.1,85.8,70.7,v1,79.0,77.0
+2026-12-28,2027,401921041,145,2296,Ole Miss,Jackson State,False,0.9988,34.1,88.1,54.0,v1,94.0,49.0
+2026-12-28,2027,401921138,2641,2400,Texas Tech,Mississippi Valley State,False,0.9993,35.9,82.4,46.5,v1,93.0,55.0
+2026-12-28,2027,401921814,99,265,LSU,Washington State,False,0.9658,20.4,88.6,68.2,v1,86.0,63.0
+2026-12-28,2027,401922258,2627,2697,Tarleton State,West Florida,False,0.7382,7.1,77.6,70.5,v1,77.0,70.0
+2026-12-28,2027,401924726,264,172,Washington,Cornell,False,0.8242,10.4,86.0,75.6,v1,85.0,64.0
 2026-12-29,2027,401906768,333,2535,Alabama,Samford,False,0.9839,24.0,99.2,75.2,v1,,
 2026-12-29,2027,401906778,57,112358,Florida,Long Island University,False,0.9986,33.6,93.1,59.5,v1,,
 2026-12-29,2027,401906790,61,2454,Georgia,North Florida,False,0.9776,22.5,94.9,72.4,v1,,
@@ -1983,3 +1983,44 @@ date,season,game_id,home_id,away_id,home_team,away_team,neutral,home_win_probabi
 2026-12-30,2027,401927749,235,151,Memphis,East Carolina,False,0.9687,20.9,90.5,69.6,v1,,
 2026-12-30,2027,401927750,242,218,Rice,Temple,False,0.6072,3.0,82.6,79.5,v1,,
 2026-12-30,2027,401927751,202,58,Tulsa,South Florida,False,0.6491,4.3,80.7,76.5,v1,,
+2026-12-31,2027,401905211,232,111,Charleston,Northeastern,False,0.7393,7.2,86.9,79.7,v1,,
+2026-12-31,2027,401905212,2619,2405,Stony Brook,Monmouth,False,0.7613,8.0,71.9,63.9,v1,,
+2026-12-31,2027,401905213,2729,2182,William & Mary,Drexel,False,0.8073,9.7,83.7,74.0,v1,,
+2026-12-31,2027,401905214,2210,2448,Elon,North Carolina A&T,False,0.7652,8.1,77.2,69.1,v1,,
+2026-12-31,2027,401905215,350,2097,UNC Wilmington,Campbell,False,0.7934,9.2,86.0,76.8,v1,,
+2026-12-31,2027,401905603,166,2229,New Mexico State,Florida International,False,0.5991,2.8,78.2,75.4,v1,,
+2026-12-31,2027,401905604,55,2393,Jacksonville State,Middle Tennessee,False,0.5382,1.1,72.2,71.1,v1,,
+2026-12-31,2027,401905605,338,98,Kennesaw State,Western Kentucky,False,0.5326,0.9,79.1,78.2,v1,,
+2026-12-31,2027,401905606,2534,2623,Sam Houston,Missouri State,False,0.9325,16.7,79.9,63.2,v1,,
+2026-12-31,2027,401911547,2197,2546,Eastern Illinois,Southeast Missouri State,False,0.3998,-2.8,70.9,73.7,v1,,
+2026-12-31,2027,401911711,88,2634,Southern Indiana,Tennessee State,False,0.2665,-7.0,70.1,77.1,v1,,
+2026-12-31,2027,401911957,2026,2653,App State,Troy,False,0.8045,9.6,72.8,63.2,v1,,
+2026-12-31,2027,401911958,324,2348,Coastal Carolina,Louisiana Tech,False,0.5087,0.2,66.2,66.0,v1,,
+2026-12-31,2027,401911959,290,309,Georgia Southern,Louisiana,False,0.6474,4.2,73.9,69.7,v1,,
+2026-12-31,2027,401911960,2247,2572,Georgia State,Southern Miss,False,0.7514,7.6,82.9,75.3,v1,,
+2026-12-31,2027,401911961,256,2032,James Madison,Arkansas State,False,0.6537,4.4,85.4,80.9,v1,,
+2026-12-31,2027,401911962,276,6,Marshall,South Alabama,False,0.8313,10.7,79.4,68.7,v1,,
+2026-12-31,2027,401911963,295,2433,Old Dominion,UL Monroe,False,0.9159,15.4,80.7,65.2,v1,,
+2026-12-31,2027,401913426,331,253,Eastern Washington,Southern Utah,False,0.7927,9.1,80.3,71.2,v1,,
+2026-12-31,2027,401913427,70,3101,Idaho,Utah Tech,False,0.7323,6.9,82.1,75.1,v1,,
+2026-12-31,2027,401913428,149,2458,Montana,Northern Colorado,False,0.6279,3.7,72.7,69.0,v1,,
+2026-12-31,2027,401913429,147,2502,Montana State,Portland State,False,0.6985,5.8,75.6,69.8,v1,,
+2026-12-31,2027,401913430,2692,2464,Weber State,Northern Arizona,False,0.4526,-1.3,79.4,80.7,v1,,
+2026-12-31,2027,401917386,27,13,UC Riverside,Cal Poly,False,0.5364,1.0,82.2,81.1,v1,,
+2026-12-31,2027,401917387,2239,28,Cal State Fullerton,UC San Diego,False,0.8298,10.7,89.2,78.5,v1,,
+2026-12-31,2027,401917388,299,300,Long Beach State,UC Irvine,False,0.2766,-6.6,70.8,77.5,v1,,
+2026-12-31,2027,401917389,2856,2540,California Baptist,UC Santa Barbara,False,0.227,-8.4,64.5,72.9,v1,,
+2026-12-31,2027,401917390,3084,2934,Utah Valley,Cal State Bakersfield,False,0.7391,7.2,80.3,73.1,v1,,
+2026-12-31,2027,401917391,16,2463,Sacramento State,Cal State Northridge,False,0.4515,-1.4,82.0,83.3,v1,,
+2026-12-31,2027,401917911,288,2698,Lipscomb,West Georgia,False,0.792,9.1,87.8,78.7,v1,,
+2026-12-31,2027,401917947,2110,526,Central Arkansas,Florida Gulf Coast,False,0.7191,6.5,80.5,74.0,v1,,
+2026-12-31,2027,401917960,2511,2046,Queens University,Austin Peay,False,0.726,6.7,86.3,79.6,v1,,
+2026-12-31,2027,401917975,2000,2454,Abilene Christian,North Florida,False,0.6695,4.9,85.1,80.2,v1,,
+2026-12-31,2027,401920582,156,269,Creighton,Marquette,False,0.4457,-1.5,71.5,73.0,v1,,
+2026-12-31,2027,401920583,2086,41,Butler,UConn,False,0.2033,-9.3,70.4,79.6,v1,,
+2026-12-31,2027,401920885,250,294,UT Arlington,Jacksonville,False,0.7393,7.2,79.0,71.8,v1,,
+2026-12-31,2027,401921113,91,2453,Bellarmine,North Alabama,False,0.7342,7.0,78.2,71.2,v1,,
+2026-12-31,2027,401922259,2697,2198,West Florida,Eastern Kentucky,False,0.5865,2.4,78.3,75.9,v1,,
+2026-12-31,2027,401924727,2250,172,Gonzaga,Cornell,False,0.9908,26.4,96.2,69.8,v1,,
+2026-12-31,2027,401927752,2226,2429,Florida Atlantic,Charlotte,False,0.4819,-0.5,76.8,77.3,v1,,
+2026-12-31,2027,401927753,2724,249,Wichita State,North Texas,False,0.864,12.3,77.1,64.7,v1,,
