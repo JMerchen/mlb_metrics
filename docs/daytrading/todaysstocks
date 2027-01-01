@@ -1,51 +1,51 @@
 for_date,rank,symbol,name,sector,confidence,expected_range_pct,range_low_pct,range_high_pct,range_vs_usual,earnings_day,stop_guide_pct,target_guide_pct,size_weight,avg_dollar_volume_m,last_close,lean,generated_at,list,in_play_rank,range_vs_last_month
-2026-12-31,1,MRNA,Moderna,Health Care,93.9,5.08,3.26,8.47,0.68,no,1.67,3.78,0.69,2569,259.88,none,2026-12-30T22:51:04-0500,both,23,0.7
-2026-12-31,2,SNDK,Sandisk,Information Technology,93.6,5.04,3.24,8.4,0.62,no,1.66,3.75,0.7,9515,85.55,none,2026-12-30T22:51:04-0500,both,33,0.68
-2026-12-31,3,BE,Bloom Energy,Industrials,91.2,4.78,3.07,7.96,0.53,no,1.57,3.55,0.74,2624,210.36,none,2026-12-30T22:51:04-0500,both,16,0.72
-2026-12-31,4,COHR,Coherent Corp.,Information Technology,91.0,4.76,3.06,7.92,0.59,no,1.57,3.53,0.74,1769,244.52,none,2026-12-30T22:51:04-0500,both,32,0.69
-2026-12-31,5,SKYD,Skydance,Communication Services,88.3,4.53,2.91,7.54,0.95,no,1.49,3.37,0.78,178,8.13,none,2026-12-30T22:51:04-0500,both,1,0.89
-2026-12-31,6,OKTA,"Okta, Inc.",Information Technology,87.6,4.48,2.88,7.45,0.84,no,1.47,3.33,0.79,839,254.05,none,2026-12-30T22:51:04-0500,both,19,0.71
-2026-12-31,7,COIN,Coinbase,Financials,82.3,4.15,2.67,6.9,0.72,no,1.37,3.09,0.85,969,93.3,none,2026-12-30T22:51:04-0500,both,8,0.75
-2026-12-31,8,MU,Micron Technology,Information Technology,79.2,4.0,2.57,6.64,0.67,no,1.31,2.97,0.88,27540,698.22,none,2026-12-30T22:51:04-0500,both,25,0.7
-2026-12-31,9,LITE,Lumentum,Information Technology,78.9,3.98,2.56,6.62,0.48,no,1.31,2.96,0.89,2200,620.41,none,2026-12-30T22:51:04-0500,both,15,0.73
-2026-12-31,10,DDOG,Datadog,Information Technology,78.1,3.94,2.54,6.55,0.73,no,1.3,2.93,0.89,1016,202.44,none,2026-12-30T22:51:04-0500,both,38,0.66
-2026-12-31,11,CIEN,Ciena,Information Technology,76.2,3.86,2.49,6.41,0.56,no,1.27,2.87,0.91,833,261.11,none,2026-12-30T22:51:04-0500,both,31,0.69
-2026-12-31,12,FLEX,Flex Ltd.,Information Technology,74.8,3.8,2.45,6.32,0.69,no,1.25,2.83,0.93,435,85.99,none,2026-12-30T22:51:04-0500,both,4,0.77
-2026-12-31,13,TER,Teradyne,Information Technology,73.3,3.74,2.41,6.21,0.65,no,1.23,2.78,0.94,722,217.18,none,2026-12-30T22:51:04-0500,both,17,0.72
-2026-12-31,14,SMCI,Supermicro,Information Technology,72.7,3.72,2.39,6.17,0.59,no,1.22,2.76,0.95,706,26.07,none,2026-12-30T22:51:04-0500,both,26,0.7
-2026-12-31,15,MRVL,Marvell Technology,Information Technology,71.2,3.66,2.36,6.08,0.59,no,1.21,2.72,0.96,3809,157.96,none,2026-12-30T22:51:04-0500,both,29,0.7
-2026-12-31,16,HOOD,Robinhood Markets,Financials,71.1,3.66,2.35,6.07,0.68,no,1.2,2.72,0.96,1292,70.28,none,2026-12-30T22:51:04-0500,both,5,0.77
-2026-12-31,17,STX,Seagate Technology,Information Technology,70.9,3.65,2.35,6.06,0.57,no,1.2,2.71,0.97,2119,606.58,none,2026-12-30T22:51:04-0500,both,22,0.7
-2026-12-31,18,P,Everpure,Information Technology,68.2,3.55,2.29,5.9,0.64,no,1.17,2.64,0.99,316,139.17,none,2026-12-30T22:51:04-0500,both,7,0.75
-2026-12-31,19,LRCX,Lam Research,Information Technology,67.6,3.53,2.28,5.86,0.71,no,1.16,2.62,1.0,2254,175.84,none,2026-12-30T22:51:04-0500,both,3,0.78
-2026-12-31,20,INTC,Intel,Information Technology,67.6,3.53,2.27,5.86,0.6,no,1.16,2.62,1.0,5101,56.57,none,2026-12-30T22:51:04-0500,both,12,0.74
-2026-12-31,21,WDC,Western Digital,Information Technology,67.5,3.53,2.27,5.85,0.53,no,1.16,2.62,1.0,2087,352.82,none,2026-12-30T22:51:04-0500,both,34,0.68
-2026-12-31,22,AMD,Advanced Micro Devices,Information Technology,67.2,3.52,2.27,5.84,0.68,no,1.16,2.61,1.0,10682,473.05,none,2026-12-30T22:51:04-0500,both,35,0.68
-2026-12-31,23,CRWD,CrowdStrike,Information Technology,66.6,3.5,2.25,5.8,0.71,no,1.15,2.6,1.01,2696,272.1,none,2026-12-30T22:51:04-0500,both,30,0.69
-2026-12-31,24,DELL,Dell Technologies,Information Technology,65.5,3.46,2.23,5.74,0.6,no,1.14,2.57,1.02,2322,359.36,none,2026-12-30T22:51:04-0500,both,27,0.7
-2026-12-31,25,MPWR,Monolithic Power Systems,Information Technology,63.0,3.38,2.18,5.6,0.71,no,1.11,2.51,1.04,1049,1405.98,none,2026-12-30T22:51:04-0500,both,28,0.7
-2026-12-31,26,AXON,Axon Enterprise,Industrials,62.0,3.35,2.16,5.55,0.62,no,1.1,2.49,1.05,550,433.06,none,2026-12-30T22:51:04-0500,both,21,0.71
-2026-12-31,27,APP,AppLovin,Communication Services,61.4,3.33,2.15,5.52,0.57,no,1.1,2.48,1.06,2381,495.14,none,2026-12-30T22:51:04-0500,both,39,0.62
-2026-12-31,28,AKAM,Akamai Technologies,Information Technology,61.1,3.32,2.14,5.5,0.69,no,1.09,2.47,1.06,624,125.32,none,2026-12-30T22:51:04-0500,both,11,0.75
-2026-12-31,29,FTNT,Fortinet,Information Technology,60.4,3.3,2.13,5.47,0.83,no,1.09,2.45,1.07,1142,214.82,none,2026-12-30T22:51:04-0500,both,36,0.67
-2026-12-31,30,RDDT,Reddit,Communication Services,60.4,3.3,2.13,5.47,0.58,no,1.09,2.45,1.07,445,107.59,none,2026-12-30T22:51:04-0500,both,13,0.74
-2026-12-31,31,AMAT,Applied Materials,Information Technology,60.2,3.29,2.12,5.46,0.73,no,1.08,2.45,1.07,2228,291.13,none,2026-12-30T22:51:04-0500,both,9,0.75
-2026-12-31,32,PANW,Palo Alto Networks,Information Technology,59.5,3.27,2.11,5.43,0.73,no,1.08,2.43,1.08,3687,522.92,none,2026-12-30T22:51:04-0500,both,24,0.7
-2026-12-31,33,VRT,Vertiv,Industrials,58.2,3.23,2.08,5.36,0.61,no,1.06,2.4,1.09,919,180.58,none,2026-12-30T22:51:04-0500,both,6,0.75
-2026-12-31,34,ORCL,Oracle Corporation,Information Technology,57.9,3.23,2.08,5.35,0.68,no,1.06,2.4,1.09,3858,113.42,none,2026-12-30T22:51:04-0500,both,14,0.74
-2026-12-31,35,RKT,Rocket Companies,Financials,54.4,3.12,2.01,5.17,0.65,no,1.03,2.32,1.13,755,14.61,none,2026-12-30T22:51:04-0500,both,2,0.82
-2026-12-31,36,FFIV,"F5, Inc.",Information Technology,52.8,3.08,1.98,5.1,0.87,no,1.01,2.29,1.15,565,465.82,none,2026-12-30T22:51:04-0500,both,40,0.61
-2026-12-31,37,KLAC,KLA Corporation,Information Technology,52.8,3.08,1.98,5.1,0.66,no,1.01,2.29,1.15,1487,137.29,none,2026-12-30T22:51:04-0500,both,20,0.71
-2026-12-31,38,CHTR,Charter Communications,Communication Services,52.7,3.08,1.98,5.09,0.65,no,1.01,2.28,1.15,510,179.2,none,2026-12-30T22:51:04-0500,both,37,0.66
-2026-12-31,39,ON,ON Semiconductor,Information Technology,52.1,3.06,1.97,5.06,0.66,no,1.01,2.27,1.15,564,66.52,none,2026-12-30T22:51:04-0500,both,10,0.75
-2026-12-31,40,CSGP,CoStar Group,Real Estate,50.2,3.01,1.94,4.98,0.67,no,0.99,2.23,1.17,143,30.96,none,2026-12-30T22:51:04-0500,both,18,0.71
-2026-12-31,41,GLW,Corning Inc.,Information Technology,49.9,3.0,1.93,4.96,0.53,no,0.99,2.23,1.18,719,104.44,none,2026-12-30T22:51:04-0500,movers,,0.77
-2026-12-31,42,FSLR,First Solar,Information Technology,49.6,2.99,1.93,4.95,0.63,no,0.98,2.22,1.18,340,146.54,none,2026-12-30T22:51:04-0500,movers,,0.75
-2026-12-31,43,FICO,Fair Isaac,Information Technology,49.3,2.98,1.92,4.94,0.62,no,0.98,2.22,1.18,370,604.73,none,2026-12-30T22:51:04-0500,movers,,0.78
-2026-12-31,44,NVDA,Nvidia,Information Technology,49.2,2.98,1.92,4.93,0.91,no,0.98,2.21,1.19,34243,136.67,none,2026-12-30T22:51:04-0500,movers,,0.73
-2026-12-31,45,HPE,Hewlett Packard Enterprise,Information Technology,49.0,2.97,1.92,4.92,0.61,no,0.98,2.21,1.19,799,49.44,none,2026-12-30T22:51:04-0500,movers,,0.69
-2026-12-31,46,HPQ,HP Inc.,Information Technology,48.1,2.95,1.9,4.88,0.7,no,0.97,2.19,1.2,373,32.01,none,2026-12-30T22:51:04-0500,movers,,0.73
-2026-12-31,47,MCHP,Microchip Technology,Information Technology,47.1,2.92,1.88,4.83,0.7,no,0.96,2.17,1.21,948,65.9,none,2026-12-30T22:51:04-0500,movers,,0.71
-2026-12-31,48,TWLO,Twilio,Information Technology,46.8,2.91,1.88,4.82,0.57,no,0.96,2.16,1.21,367,177.04,none,2026-12-30T22:51:04-0500,movers,,0.7
-2026-12-31,49,GNRC,Generac,Industrials,46.7,2.91,1.88,4.82,0.64,no,0.96,2.16,1.21,192,238.77,none,2026-12-30T22:51:04-0500,movers,,0.74
-2026-12-31,50,NCLH,Norwegian Cruise Line Holdings,Consumer Discretionary,46.4,2.9,1.87,4.8,0.68,no,0.95,2.16,1.22,292,17.97,none,2026-12-30T22:51:04-0500,movers,,0.75
+2027-01-04,1,MRNA,Moderna,Health Care,92.7,4.93,3.17,8.22,0.66,no,1.62,3.66,0.69,2216,255.01,none,2026-12-31T22:59:20-0500,both,26,0.69
+2027-01-04,2,SNDK,Sandisk,Information Technology,92.2,4.88,3.14,8.13,0.6,no,1.61,3.63,0.7,9187,83.77,none,2026-12-31T22:59:20-0500,both,31,0.68
+2027-01-04,3,BE,Bloom Energy,Industrials,86.8,4.42,2.84,7.35,0.49,no,1.45,3.28,0.77,2441,205.54,none,2026-12-31T22:59:20-0500,both,8,0.72
+2027-01-04,4,COHR,Coherent Corp.,Information Technology,86.4,4.4,2.83,7.31,0.54,no,1.45,3.27,0.78,1664,239.46,none,2026-12-31T22:59:20-0500,both,37,0.65
+2027-01-04,5,DDOG,Datadog,Information Technology,85.9,4.36,2.8,7.25,0.81,no,1.43,3.24,0.78,1031,200.73,none,2026-12-31T22:59:20-0500,both,21,0.71
+2027-01-04,6,OKTA,"Okta, Inc.",Information Technology,84.8,4.29,2.76,7.14,0.8,no,1.41,3.19,0.8,816,248.97,none,2026-12-31T22:59:20-0500,both,29,0.69
+2027-01-04,7,LITE,Lumentum,Information Technology,78.5,3.96,2.55,6.58,0.47,no,1.3,2.94,0.86,2130,605.44,none,2026-12-31T22:59:20-0500,both,4,0.74
+2027-01-04,8,MU,Micron Technology,Information Technology,78.2,3.95,2.54,6.56,0.66,no,1.3,2.94,0.87,27058,680.03,none,2026-12-31T22:59:20-0500,both,23,0.7
+2027-01-04,9,CIEN,Ciena,Information Technology,77.2,3.91,2.51,6.49,0.57,no,1.29,2.9,0.88,818,254.4,none,2026-12-31T22:59:20-0500,both,22,0.71
+2027-01-04,10,COIN,Coinbase,Financials,76.2,3.86,2.48,6.41,0.67,no,1.27,2.87,0.89,953,94.46,none,2026-12-31T22:59:20-0500,both,24,0.7
+2027-01-04,11,WDC,Western Digital,Information Technology,69.9,3.61,2.33,6.0,0.54,no,1.19,2.68,0.95,1931,346.05,none,2026-12-31T22:59:20-0500,both,17,0.71
+2027-01-04,12,SMCI,Supermicro,Information Technology,69.8,3.61,2.33,5.99,0.57,no,1.19,2.68,0.95,687,25.65,none,2026-12-31T22:59:20-0500,both,30,0.68
+2027-01-04,13,SKYD,Skydance,Communication Services,69.4,3.6,2.32,5.97,0.75,no,1.18,2.67,0.95,182,8.03,none,2026-12-31T22:59:20-0500,both,13,0.72
+2027-01-04,14,TER,Teradyne,Information Technology,68.2,3.55,2.29,5.9,0.62,no,1.17,2.64,0.96,697,215.25,none,2026-12-31T22:59:20-0500,both,25,0.69
+2027-01-04,15,RDDT,Reddit,Communication Services,68.0,3.55,2.28,5.88,0.62,no,1.17,2.64,0.96,457,104.87,none,2026-12-31T22:59:20-0500,both,2,0.8
+2027-01-04,16,STX,Seagate Technology,Information Technology,67.0,3.51,2.26,5.83,0.54,no,1.16,2.61,0.97,2026,599.93,none,2026-12-31T22:59:20-0500,both,28,0.69
+2027-01-04,17,AXON,Axon Enterprise,Industrials,66.3,3.49,2.25,5.79,0.64,no,1.15,2.59,0.98,534,423.08,none,2026-12-31T22:59:20-0500,both,7,0.73
+2027-01-04,18,MRVL,Marvell Technology,Information Technology,65.9,3.48,2.24,5.77,0.56,no,1.14,2.58,0.98,3671,155.54,none,2026-12-31T22:59:20-0500,both,34,0.67
+2027-01-04,19,HOOD,Robinhood Markets,Financials,65.6,3.47,2.23,5.75,0.64,no,1.14,2.58,0.99,1277,69.96,none,2026-12-31T22:59:20-0500,both,10,0.72
+2027-01-04,20,P,Everpure,Information Technology,65.3,3.46,2.23,5.73,0.62,no,1.14,2.57,0.99,301,136.02,none,2026-12-31T22:59:20-0500,both,5,0.73
+2027-01-04,21,AMD,Advanced Micro Devices,Information Technology,64.9,3.44,2.22,5.71,0.67,no,1.13,2.56,0.99,10459,466.37,none,2026-12-31T22:59:20-0500,both,35,0.66
+2027-01-04,22,FLEX,Flex Ltd.,Information Technology,64.9,3.44,2.22,5.71,0.62,no,1.13,2.56,0.99,436,85.97,none,2026-12-31T22:59:20-0500,both,16,0.71
+2027-01-04,23,CRWD,CrowdStrike,Information Technology,64.5,3.43,2.21,5.69,0.69,no,1.13,2.55,1.0,2610,269.57,none,2026-12-31T22:59:20-0500,both,27,0.69
+2027-01-04,24,INTC,Intel,Information Technology,64.0,3.41,2.2,5.66,0.58,no,1.12,2.54,1.0,4907,55.52,none,2026-12-31T22:59:20-0500,both,15,0.71
+2027-01-04,25,CHTR,Charter Communications,Communication Services,61.6,3.34,2.15,5.53,0.71,no,1.1,2.48,1.03,464,177.66,none,2026-12-31T22:59:20-0500,both,14,0.72
+2027-01-04,26,DELL,Dell Technologies,Information Technology,61.0,3.32,2.14,5.5,0.57,no,1.09,2.46,1.03,2225,357.6,none,2026-12-31T22:59:20-0500,both,33,0.68
+2027-01-04,27,LRCX,Lam Research,Information Technology,59.8,3.28,2.11,5.44,0.66,no,1.08,2.44,1.04,2155,172.29,none,2026-12-31T22:59:20-0500,both,9,0.72
+2027-01-04,28,MPWR,Monolithic Power Systems,Information Technology,58.8,3.25,2.1,5.39,0.69,no,1.07,2.42,1.05,1029,1383.47,none,2026-12-31T22:59:20-0500,both,32,0.68
+2027-01-04,29,APP,AppLovin,Communication Services,58.7,3.25,2.09,5.38,0.56,no,1.07,2.41,1.05,2296,493.24,none,2026-12-31T22:59:20-0500,both,38,0.63
+2027-01-04,30,NCLH,Norwegian Cruise Line Holdings,Consumer Discretionary,58.4,3.24,2.09,5.37,0.76,no,1.07,2.41,1.06,292,17.06,none,2026-12-31T22:59:20-0500,both,1,0.84
+2027-01-04,31,FTNT,Fortinet,Information Technology,57.5,3.21,2.07,5.33,0.8,no,1.06,2.39,1.06,1144,213.67,none,2026-12-31T22:59:20-0500,both,36,0.66
+2027-01-04,32,PANW,Palo Alto Networks,Information Technology,57.5,3.21,2.07,5.32,0.71,no,1.06,2.39,1.06,3595,514.17,none,2026-12-31T22:59:20-0500,both,12,0.72
+2027-01-04,33,VRT,Vertiv,Industrials,54.9,3.14,2.02,5.2,0.59,no,1.03,2.33,1.09,886,176.13,none,2026-12-31T22:59:20-0500,both,6,0.73
+2027-01-04,34,ORCL,Oracle Corporation,Information Technology,54.8,3.13,2.02,5.19,0.66,no,1.03,2.33,1.09,3778,111.04,none,2026-12-31T22:59:20-0500,both,19,0.71
+2027-01-04,35,AKAM,Akamai Technologies,Information Technology,54.1,3.12,2.01,5.16,0.65,no,1.02,2.31,1.1,612,122.62,none,2026-12-31T22:59:20-0500,both,11,0.72
+2027-01-04,36,AMAT,Applied Materials,Information Technology,53.6,3.1,2.0,5.14,0.68,no,1.02,2.3,1.1,2146,286.24,none,2026-12-31T22:59:20-0500,both,18,0.71
+2027-01-04,37,KLAC,KLA Corporation,Information Technology,53.4,3.09,1.99,5.12,0.66,no,1.02,2.3,1.11,1402,134.24,none,2026-12-31T22:59:20-0500,both,20,0.71
+2027-01-04,38,GLW,Corning Inc.,Information Technology,51.1,3.03,1.95,5.02,0.53,no,1.0,2.25,1.13,695,102.44,none,2026-12-31T22:59:20-0500,both,3,0.78
+2027-01-04,39,FFIV,"F5, Inc.",Information Technology,49.3,2.98,1.92,4.94,0.84,no,0.98,2.22,1.15,551,466.28,none,2026-12-31T22:59:20-0500,movers,,0.6
+2027-01-04,40,TWLO,Twilio,Information Technology,49.2,2.98,1.92,4.93,0.59,no,0.98,2.21,1.15,356,174.38,none,2026-12-31T22:59:20-0500,movers,,0.72
+2027-01-04,41,HPE,Hewlett Packard Enterprise,Information Technology,48.7,2.97,1.91,4.91,0.61,no,0.98,2.2,1.15,760,48.69,none,2026-12-31T22:59:20-0500,movers,,0.7
+2027-01-04,42,ON,ON Semiconductor,Information Technology,47.6,2.93,1.89,4.86,0.63,no,0.97,2.18,1.17,549,65.46,none,2026-12-31T22:59:20-0500,movers,,0.72
+2027-01-04,43,ANET,Arista Networks,Information Technology,46.2,2.9,1.87,4.8,0.65,no,0.95,2.15,1.18,1476,228.02,none,2026-12-31T22:59:20-0500,movers,,0.69
+2027-01-04,44,NTAP,NetApp,Information Technology,43.2,2.82,1.82,4.66,0.71,no,0.93,2.09,1.21,351,202.35,none,2026-12-31T22:59:20-0500,movers,,0.67
+2027-01-04,45,GNRC,Generac,Industrials,43.1,2.81,1.81,4.66,0.61,no,0.93,2.09,1.22,186,235.59,none,2026-12-31T22:59:20-0500,movers,,0.73
+2027-01-04,46,PLTR,Palantir Technologies,Information Technology,42.4,2.79,1.8,4.62,0.62,no,0.92,2.08,1.22,3490,210.54,none,2026-12-31T22:59:20-0500,movers,,0.74
+2027-01-04,47,TPL,Texas Pacific Land Corporation,Energy,42.3,2.79,1.8,4.62,0.63,no,0.92,2.08,1.22,163,275.18,none,2026-12-31T22:59:20-0500,movers,,0.77
+2027-01-04,48,RKT,Rocket Companies,Financials,41.6,2.77,1.79,4.59,0.58,no,0.91,2.06,1.23,748,14.38,none,2026-12-31T22:59:20-0500,movers,,0.74
+2027-01-04,49,SWKS,Skyworks Solutions,Information Technology,41.0,2.76,1.78,4.56,0.59,no,0.91,2.05,1.24,226,76.51,none,2026-12-31T22:59:20-0500,movers,,0.66
+2027-01-04,50,FICO,Fair Isaac,Information Technology,40.7,2.75,1.77,4.55,0.57,no,0.9,2.04,1.24,363,599.32,none,2026-12-31T22:59:20-0500,movers,,0.72
